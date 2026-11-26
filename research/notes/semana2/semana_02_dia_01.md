@@ -239,7 +239,7 @@ Estas preguntas constituyen líneas de estudio pendientes y no hipótesis valida
 
 [1] M. V. Luzón, N. Rodríguez-Barroso, A. Argente-Garrido, D. Jiménez-López, J. M. Moyano, J. Del Ser, W. Ding y F. Herrera, «A Tutorial on Federated Learning from Theory to Practice: Foundations, Software Frameworks, Exemplary Use Cases, and Selected Trends», *IEEE/CAA Journal of Automatica Sinica*, vol. 11, n.º 4, pp. 824–850, 2024. DOI: [10.1109/JAS.2024.124215](https://doi.org/10.1109/JAS.2024.124215).
 
-[2] Q. Yang, Y. Liu, Y. Cheng, Y. Kang, T. Chen y H. Yu, *Federated Learning*. Morgan & Claypool Publishers, 2019. ISBN electrónico de la copia consultada: 9781687336983. DOI: [10.2200/S00960ED2V01Y201910AIM043](https://doi.org/10.2200/S00960ED2V01Y201910AIM043).
+[2] Q. Yang, Y. Liu, Y. Cheng, Y. Kang, T. Chen y H. Yu, *Federated Learning*. Morgan & Claypool Publishers, 2019. ISBN electrónico de la copia consultada: 9781681736983. DOI: [10.2200/S00960ED2V01Y201910AIM043](https://doi.org/10.2200/S00960ED2V01Y201910AIM043).
 
 [3] B. McMahan, E. Moore, D. Ramage, S. Hampson y B. Agüera y Arcas, «Communication-Efficient Learning of Deep Networks from Decentralized Data», *Proceedings of the 20th International Conference on Artificial Intelligence and Statistics*, PMLR, vol. 54, pp. 1273–1282, 2017. URL: [publicación original](https://proceedings.mlr.press/v54/mcmahan17a.html). arXiv: [1602.05629](https://arxiv.org/abs/1602.05629).
 

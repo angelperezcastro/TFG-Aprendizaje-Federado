@@ -2,7 +2,9 @@
   title = {Federated {{Learning}}},
   author = {Yang, Qiang and Liu, Yang and Cheng, Yong and Kang, Yan and Chen, Tianjian and Yu, Han},
   year = 2019,
-  publisher = {Morgan \& Claypool Publishers}
+  publisher = {Morgan \& Claypool Publishers},
+  doi = {10.2200/S00960ED2V01Y201910AIM043},
+  isbn = {978-1-68173-698-3}
 }
 
 @article{luzonTutorialFederatedLearning2024,
@@ -19,4 +21,20 @@
   doi = {10.1109/JAS.2024.124215},
   urldate = {2026-11-24},
   langid = {english}
+}
+
+@inproceedings{pmlr-v54-mcmahan17a,
+  title = {Communication-Efficient Learning of Deep Networks from Decentralized Data},
+  booktitle = {Proceedings of the 20th International Conference on Artificial Intelligence and Statistics},
+  author = {McMahan, Brendan and Moore, Eider and Ramage, Daniel and Hampson, Seth and {Ag{\"u}era y Arcas}, Blaise},
+  editor = {Singh, Aarti and Zhu, Jerry},
+  year = 2017,
+  month = apr,
+  series = {Proceedings of Machine Learning Research},
+  volume = {54},
+  eprint = {1602.05629},
+  pages = {1273--1282},
+  publisher = {PMLR},
+  abstract = {Modern mobile devices have access to a wealth of data suitable for learning models, which in turn can greatly improve the user experience on the device. For example, language models can improve speech recognition and text entry, and image models can automatically select good photos. However, this rich data is often privacy sensitive, large in quantity, or both, which may preclude logging to the data center and training there using conventional approaches. We advocate an alternative that leaves the training data distributed on the mobile devices, and learns a shared model by aggregating locally-computed updates. We term this decentralized approach Federated Learning. We present a practical method for the federated learning of deep networks based on iterative model averaging, and conduct an extensive empirical evaluation, considering five different model architectures and four datasets. These experiments demonstrate the approach is robust to the unbalanced and non-IID data distributions that are a defining characteristic of this setting. Communication costs are the principal constraint, and we show a reduction in required communication rounds by 10-100x as compared to synchronized stochastic gradient descent.},
+  archiveprefix = {arXiv}
 }
