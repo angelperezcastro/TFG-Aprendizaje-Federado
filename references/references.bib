@@ -19,8 +19,40 @@
   pages = {824--850},
   issn = {2329-9266, 2329-9274},
   doi = {10.1109/JAS.2024.124215},
+  url = {https://ieeexplore.ieee.org/document/10475194/},
   urldate = {2026-11-24},
   langid = {english}
+}
+
+@inproceedings{NEURIPS2020_564127c0,
+  title = {Tackling the Objective Inconsistency Problem in Heterogeneous Federated Optimization},
+  booktitle = {Advances in Neural Information Processing Systems},
+  author = {Wang, Jianyu and Liu, Qinghua and Liang, Hao and Joshi, Gauri and Poor, H. Vincent},
+  editor = {Larochelle, H. and Ranzato, M. and Hadsell, R. and Balcan, M.F. and Lin, H.},
+  year = 2020,
+  volume = {33},
+  eprint = {2007.07481},
+  pages = {7611--7623},
+  publisher = {Curran Associates, Inc.},
+  url = {https://papers.neurips.cc/paper_files/paper/2020/hash/564127c03caab942e503ee6f810f54fd-Abstract.html},
+  archiveprefix = {arXiv}
+}
+
+@inproceedings{pmlr-v119-karimireddy20a,
+  title = {{{SCAFFOLD}}: {{Stochastic}} Controlled Averaging for Federated Learning},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning},
+  author = {Karimireddy, Sai Praneeth and Kale, Satyen and Mohri, Mehryar and Reddi, Sashank and Stich, Sebastian and Suresh, Ananda Theertha},
+  editor = {Daum{\'e}, III, Hal and Singh, Aarti},
+  year = 2020,
+  month = jul,
+  series = {Proceedings of Machine Learning Research},
+  volume = {119},
+  eprint = {1910.06378},
+  pages = {5132--5143},
+  publisher = {PMLR},
+  url = {https://proceedings.mlr.press/v119/karimireddy20a.html},
+  abstract = {Federated learning is a key scenario in modern large-scale machine learning where the data remains distributed over a large number of clients and the task is to learn a centralized model without transmitting the client data. The standard optimization algorithm used in this setting is Federated Averaging (FedAvg) due to its low communication cost. We obtain a tight characterization of the convergence of FedAvg and prove that heterogeneity (non-iid-ness) in the client's data results in a `drift' in the local updates resulting in poor performance. As a solution, we propose a new algorithm (SCAFFOLD) which uses control variates (variance reduction) to correct for the `client drift'. We prove that SCAFFOLD requires significantly fewer communication rounds and is not affected by data heterogeneity or client sampling. Further, we show that (for quadratics) SCAFFOLD can take advantage of similarity in the client's data yielding even faster convergence. The latter is the first result to quantify the usefulness of local-steps in distributed optimization.},
+  archiveprefix = {arXiv}
 }
 
 @inproceedings{pmlr-v54-mcmahan17a,
@@ -35,6 +67,7 @@
   eprint = {1602.05629},
   pages = {1273--1282},
   publisher = {PMLR},
+  url = {https://proceedings.mlr.press/v54/mcmahan17a.html},
   abstract = {Modern mobile devices have access to a wealth of data suitable for learning models, which in turn can greatly improve the user experience on the device. For example, language models can improve speech recognition and text entry, and image models can automatically select good photos. However, this rich data is often privacy sensitive, large in quantity, or both, which may preclude logging to the data center and training there using conventional approaches. We advocate an alternative that leaves the training data distributed on the mobile devices, and learns a shared model by aggregating locally-computed updates. We term this decentralized approach Federated Learning. We present a practical method for the federated learning of deep networks based on iterative model averaging, and conduct an extensive empirical evaluation, considering five different model architectures and four datasets. These experiments demonstrate the approach is robust to the unbalanced and non-IID data distributions that are a defining characteristic of this setting. Communication costs are the principal constraint, and we show a reduction in required communication rounds by 10-100x as compared to synchronized stochastic gradient descent.},
   archiveprefix = {arXiv}
 }
