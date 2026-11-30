@@ -6,9 +6,9 @@
 
 ## 1. Fuentes de referencia
 
-- Luzón et al. (2024), *A Tutorial on Federated Learning from Theory to Practice: Foundations, Software Frameworks, Exemplary Use Cases, and Selected Trends*, sección II, ecuación (1), p. 826.
+- Luzón et al. (2024), *A Tutorial on Federated Learning from Theory to Practice: Foundations, Software Frameworks, Exemplary Use Cases, and Selected Trends*, sección II, ecuación (1), p. 826; sección III-D, p. 828, sobre las limitaciones de privacidad, y pp. 828–829 para los mecanismos adicionales de protección.
 - Yang et al. (2019), *Federated Learning*, sección 4.3.1, *Federated Optimization*, ecuación (4.2), p. 56, y ecuación (4.3), p. 57.
-- McMahan et al. (2017), *Communication-Efficient Learning of Deep Networks from Decentralized Data*, sección 2, para la agregación de modelos de FedAvg.
+- McMahan et al. (2017), *Communication-Efficient Learning of Deep Networks from Decentralized Data*, sección 2, para la agregación de modelos de FedAvg: desarrollo en la página 4 del PDF y algoritmo 1 en la página 5 del PDF. Estas posiciones dentro del archivo se distinguen de la paginación editorial del artículo, pp. 1273–1282.
 
 El objetivo de estos apuntes es formalizar el proceso de aprendizaje federado, definir sus funciones objetivo local y global, y establecer una notación matemática que permita estudiar posteriormente el efecto de las diferencias en el entrenamiento local de los clientes.
 
@@ -16,7 +16,7 @@ El objetivo de estos apuntes es formalizar el proceso de aprendizaje federado, d
 
 El aprendizaje federado (FL, por sus siglas en inglés) es un paradigma de aprendizaje automático distribuido en el que varios participantes colaboran en el entrenamiento de un modelo sin necesidad de centralizar sus datos de entrenamiento. Cada cliente utiliza sus propios datos para entrenar un modelo local y comparte información derivada de dicho entrenamiento, como los parámetros del modelo o sus actualizaciones.
 
-Entre sus principales motivaciones se encuentran la protección de los datos, las restricciones de acceso a información distribuida entre distintas entidades y los costes asociados a la transferencia de datos. Mantener los datos originales en los clientes reduce su exposición directa, aunque no garantiza por sí solo la privacidad, puesto que las actualizaciones compartidas pueden revelar información sobre los datos de entrenamiento.
+Entre sus principales motivaciones se encuentran la protección de los datos, las restricciones de acceso a información distribuida entre distintas entidades y los costes asociados a la transferencia de datos. Mantener los datos originales en los clientes reduce su exposición directa, aunque no garantiza por sí solo la privacidad, puesto que las actualizaciones compartidas pueden revelar información sobre los datos de entrenamiento (Luzón et al., 2024, sección III-D, p. 828). Los mecanismos adicionales de protección se describen en esa sección, pp. 828–829.
 
 En una arquitectura cliente-servidor síncrona, el entrenamiento se organiza en rondas de comunicación. En el escenario considerado, todos los clientes seleccionados para una ronda parten de una misma versión del modelo global, realizan entrenamiento local y devuelven sus modelos o actualizaciones al servidor. Este agrega las contribuciones recibidas de los participantes previstos para la ronda, obtiene un nuevo modelo global y lo distribuye para iniciar la siguiente iteración.
 
@@ -210,7 +210,7 @@ $$
 \delta_k^t=w_k^t-w^t.
 $$
 
-En una ronda con participación de los tres clientes, una agregación de modelos ponderada por muestras, como la empleada en FedAvg (McMahan et al., 2017, sección 2), daría lugar a:
+En una ronda con participación de los tres clientes, una agregación de modelos ponderada por muestras, como la empleada en FedAvg (McMahan et al., 2017, sección 2, desarrollo en p. 4 del PDF y algoritmo 1 en p. 5 del PDF), daría lugar a:
 
 $$
 w^{t+1}=\sum_{k=1}^{3}p_kw_k^t
@@ -237,10 +237,10 @@ Estas preguntas constituyen líneas de estudio pendientes y no hipótesis valida
 
 ## 9. Referencias bibliográficas
 
-[1] M. V. Luzón, N. Rodríguez-Barroso, A. Argente-Garrido, D. Jiménez-López, J. M. Moyano, J. Del Ser, W. Ding y F. Herrera, «A Tutorial on Federated Learning from Theory to Practice: Foundations, Software Frameworks, Exemplary Use Cases, and Selected Trends», *IEEE/CAA Journal of Automatica Sinica*, vol. 11, n.º 4, pp. 824–850, 2024. DOI: [10.1109/JAS.2024.124215](https://doi.org/10.1109/JAS.2024.124215).
+[1] M. V. Luzón, N. Rodríguez-Barroso, A. Argente-Garrido, D. Jiménez-López, J. M. Moyano, J. Del Ser, W. Ding y F. Herrera, «A Tutorial on Federated Learning from Theory to Practice: Foundations, Software Frameworks, Exemplary Use Cases, and Selected Trends», *IEEE/CAA Journal of Automatica Sinica*, vol. 11, n.º 4, pp. 824–850, 2024. DOI: [10.1109/JAS.2024.124215](https://doi.org/10.1109/JAS.2024.124215). Clave BibTeX: `luzonTutorialFederatedLearning2024`.
 
-[2] Q. Yang, Y. Liu, Y. Cheng, Y. Kang, T. Chen y H. Yu, *Federated Learning*. Morgan & Claypool Publishers, 2019. ISBN electrónico de la copia consultada: 9781681736983. DOI: [10.2200/S00960ED2V01Y201910AIM043](https://doi.org/10.2200/S00960ED2V01Y201910AIM043).
+[2] Q. Yang, Y. Liu, Y. Cheng, Y. Kang, T. Chen y H. Yu, *Federated Learning*. Morgan & Claypool Publishers, 2019. ISBN electrónico de la copia consultada: 9781681736983. DOI: [10.2200/S00960ED2V01Y201910AIM043](https://doi.org/10.2200/S00960ED2V01Y201910AIM043). Clave BibTeX: `2019YangFederated`.
 
-[3] B. McMahan, E. Moore, D. Ramage, S. Hampson y B. Agüera y Arcas, «Communication-Efficient Learning of Deep Networks from Decentralized Data», *Proceedings of the 20th International Conference on Artificial Intelligence and Statistics*, PMLR, vol. 54, pp. 1273–1282, 2017. URL: [publicación original](https://proceedings.mlr.press/v54/mcmahan17a.html). arXiv: [1602.05629](https://arxiv.org/abs/1602.05629).
+[3] B. McMahan, E. Moore, D. Ramage, S. Hampson y B. Agüera y Arcas, «Communication-Efficient Learning of Deep Networks from Decentralized Data», *Proceedings of the 20th International Conference on Artificial Intelligence and Statistics*, PMLR, vol. 54, pp. 1273–1282, 2017. URL: [publicación original](https://proceedings.mlr.press/v54/mcmahan17a.html). arXiv: [1602.05629](https://arxiv.org/abs/1602.05629). Clave BibTeX: `pmlr-v54-mcmahan17a`.
 
 Nota bibliográfica: se mantiene 2019 para Yang et al.; el año de publicación se distingue de la indicación © 2020 de la copia identificada. Según la verificación externa comunicada por el usuario, realizada con los PDF originales disponibles en el proyecto de ChatGPT, se han comprobado Luzón et al. (2024), sección II, ecuación (1), p. 826, y Yang et al. (2019), sección 4.3.1, ecuación (4.2), p. 56, y ecuación (4.3), p. 57.
