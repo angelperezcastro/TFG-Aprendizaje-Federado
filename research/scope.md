@@ -40,6 +40,18 @@ Esta pregunta es una **orientación de estudio**, no una hipótesis validada ni 
 - No se atribuye a este TFG una idea novedosa antes de estudiar los artículos originales relevantes, incluido FedNova.
 - Está pendiente consultar a José María Moyano Murillo el alcance, los métodos candidatos y si se requiere una modificación algorítmica o cabe una contribución empírica rigurosa.
 
-**Documentos relacionados:** `research/notes/2026-11-25-heterogeneidad.md`, `research/notes/2026-11-26-fedavg.md`, `research/notes/2026-11-27-consolidacion-semana1.md`, `research/questions.md`.
+**Documentos relacionados:** `research/notes/semana1/2026-11-25-heterogeneidad.md`, `research/notes/semana1/2026-11-26-fedavg.md`, `research/notes/semana1/2026-11-27-consolidacion-semana1.md`, `research/questions.md`.
 
 **Fuentes de fundamento:** Yang et al. (2019), *Federated Learning*, cap. 4, §4.3.2, pp. 58–60; Luzón et al. (2024), §§III y V, pp. 826–829 y 831–832. Estas fuentes justifican conceptos generales, no una contribución novedosa ni un método definitivo.
+
+## Seguimiento tras la semana 2 — 30/11/2026
+
+Se actualiza el conocimiento documentado, **sin modificar el alcance científico ni aprobar el diseño**. Los apuntes no certifican por sí solos aprendizaje personal o lecturas completadas. El ajuste de calendario se registra en `research/decisions.md`.
+
+- **Objetivo y agregación:** se ha documentado el objetivo global ponderado por muestras y su diferencia respecto a la regla de agregación. Los pesos globales y los normalizados entre participantes coinciden con participación completa; con participación parcial, la normalización no garantiza por sí sola insesgadez.
+- **Trabajo local:** las notas formalizan SGD sin momentum y distinguen pasos, épocas y ejemplos procesados, incluido el tratamiento del último minibatch. Esos supuestos didácticos no constituyen una elección definitiva de optimizador.
+- **Optimización:** los ejemplos distinguen deriva local e inconsistencia del objetivo. La reponderación proporcional al número de pasos es una aproximación bajo condiciones explícitas, no una identidad general ni una prueba de superioridad de un método.
+- **Tiempo:** se distinguen tiempo de pared, CPU y tiempo virtual. Los modelos de duración, espera y ocupación temporal son idealizados; una ronda más corta no garantiza menor tiempo hasta una calidad común.
+- **Diseño considerado:** la matriz IID aproximado/non-IID × trabajo igual/desigual y la participación completa inicial son propuestas de control pendientes. SCAFFOLD se incorpora como literatura sobre deriva local, sin seleccionarlo como baseline ni sustituir los candidatos anteriores.
+
+**Evidencia:** `research/notes/semana2/semana_02_dia_05.md`, §§3–8 y 10, remite a los desarrollos y fuentes de los días 1–4. FedAvg tiene consulta parcial documentada; FedNova y SCAFFOLD, lectura introductoria, con estudio detallado pendiente. Continúan pendientes la consulta al tutor, la contribución, el protocolo, la factibilidad CPU y la validación del modelo temporal. No hay implementación ni resultados experimentales.

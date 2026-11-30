@@ -1,6 +1,6 @@
 # MEMORIA DE CONTINUIDAD — PROYECTO TFG
 
-Última actualización: 23 de noviembre de 2026. Este archivo es la referencia de continuidad del proyecto; reemplaza su contenido solo con decisiones verificadas.
+Última actualización: 30 de noviembre de 2026. Este archivo es la referencia de continuidad del proyecto; actualizar su estado solo con evidencias y decisiones verificadas.
 
 ## Identidad
 - Universidad de Sevilla (ETSII), Ingeniería Informática - Ingeniería del Software, 2026-27, TFG de 12 ECTS.
@@ -8,7 +8,7 @@
 - Tema: aprendizaje federado síncrono con heterogeneidad computacional; distintos pasos de entrenamiento local por cliente; estudiar agregación y compromiso entre calidad, convergencia, tiempo y coste.
 - FedAvg, FedProx y FedNova son candidatos de análisis; no se ha aprobado ningún algoritmo original ni framework definitivo.
 - CPU principal Ryzen 3 3100, RAM 16 GB, GPU sin verificar; priorizar pocos clientes/modelos pequeños.
-- 23/11/2026–10/05/2027: 121 jornadas × 3 horas = 363 h; 48 días de fin de semana libres. Festivos entre semana se cuentan salvo replanificación.
+- Calendario base 23/11/2026–10/05/2027: 121 jornadas × 3 horas = 363 h previstas; 48 días de fin de semana libres. Festivos entre semana se cuentan salvo replanificación. No es un registro de horas efectivamente trabajadas.
 
 ## Fases originales que deben conservarse
 1. Fundamentos (23/11–11/12): 45 h.
@@ -20,7 +20,7 @@
 
 Hitos: 08/01 propuesta mínima o validación pendiente; 19/02 prototipo; 26/02 protocolo experimental congelado; 02/04 experimentos principales cerrados; 23/04 memoria v1; 30/04 contenido congelado; 07/05 TFG terminado; 10/05 comprobación/depósito cuando proceda. Tutor cada 14 días como máximo.
 
-## Cronograma de herramientas (planeado, NO instalado)
+## Cronograma base de herramientas (fechas previstas, no certificación de instalación)
 - 23/11/2026: Codex + repositorio privado + `AGENTS.md`.
 - 24/11/2026: Zotero + Better BibTeX.
 - 27/11/2026: `scope.md`, `decisions.md`, `questions.md` para contexto.
@@ -37,11 +37,11 @@ Hitos: 08/01 propuesta mínima o validación pendiente; 19/02 prototipo; 26/02 p
 - 05/04/2027: activar skill `thesis-review` al trabajar la memoria LaTeX.
 
 ## Arquitectura de Codex
-Codex utiliza reglas persistentes `AGENTS.md`; procedimientos acotados en `.agents/skills/{literature-audit,experiment-audit,thesis-review}/SKILL.md`; conexión bibliográfica mediante OpenAlex MCP, arxiv-mcp-server y eventual Zotero MCP si tiene valor; Git y código Python/PyTorch en el repositorio. No instalar servicios MCP redundantes ni agentes multiagente. Solicitar permiso explícito para instalaciones, scripts externos y permisos de escritura.
+El repositorio contiene `AGENTS.md`, cinco skills locales en `.agents/skills/` y un historial Git de trabajo documental con Codex. La arquitectura prevista contempla conexiones bibliográficas mediante OpenAlex MCP, arxiv-mcp-server y eventual Zotero MCP si tiene valor, y futuro código Python/PyTorch. Su descripción no acredita que estén configurados ni probados. No instalar servicios MCP redundantes ni agentes multiagente. Solicitar permiso explícito para instalaciones, scripts externos y permisos de escritura.
 
 ## Estrategia de tokens y contexto
 - Recuperar siempre contexto mínimo: `AGENTS.md`, `research/scope.md`, `research/decisions.md`, `research/questions.md`.
-- Bibliografía en Zotero, `.bib` exportado, matriz CSV verificada; documentos científicos con DOI y lectura por fragmentos.
+- Bibliografía: `.bib` con cinco entradas y matriz CSV por completar. Los apuntes registran importaciones en Zotero; no se ha inspeccionado Zotero en este saneamiento. Consultar documentos científicos con DOI y lectura por fragmentos.
 - Buscar archivos/símbolos concretos en el repositorio; no cargar todo el contexto ni transcripciones largas.
 - Skills activadas por tarea y bajo demanda, no simultáneamente.
 - Registrar decisiones y experimentos de manera compacta, versionada y verificable.
@@ -65,8 +65,20 @@ Codex utiliza reglas persistentes `AGENTS.md`; procedimientos acotados en `.agen
 - No modificar resultados por estética ni eliminar casos negativos sin causa técnica documentada.
 - Reutilizar instrucciones del tutor, su tutorial, libro y plantilla LaTeX como prioridades.
 
-## Estado actual (23/11/2026)
-Plan PDF v2 generado. AGENTS.md, tres SKILL.md, context files y documentación inicial PREPARADOS para copiar al repositorio. No se ha ejecutado Codex, instalado herramientas, creado repo Git, conectado MCP ni producido resultados. Verificar cualquier cambio de estado antes de declararlo hecho.
+## Estado actual (30/11/2026 — inicio de semana 3, día 11)
+
+- **Calendario:** la semana 3 se inicia el 30/11/2026 por indicación del usuario; su inicio originalmente planificado era el 07/12/2026. El adelanto documental no modifica por sí mismo los hitos ni acredita horas reales o aprendizaje personal completado.
+- **Semana 1:** cuatro apuntes en `research/notes/semana1/`, sobre fundamentos, heterogeneidad, FedAvg y consolidación. Antes de las correcciones documentales del 30/11 se comprobó que los cuatro conservaban el texto de sus versiones en Git, normalizando saltos de línea.
+- **Semana 2:** cinco apuntes en `research/notes/semana2/` sobre objetivo local/global, SGD y unidades de trabajo, deriva local e inconsistencia del objetivo, stragglers y tiempo. La síntesis y su trazabilidad están en `semana_02_dia_05.md`; los ejemplos son didácticos, no experimentos.
+- **Semana 3, día 1 (día 11):** apunte en `research/notes/semana3/semana_03_dia_01.md`, planificado para el 07/12 y realizado el 30/11/2026. Registra fuentes estudiadas y autoevaluaciones comunicadas por el usuario (6,1/10 inicial y 9/10 de refuerzo), con la justificación de influencia efectiva como punto a explicitar. No certifica la finalización de todas las lecturas anteriores. Seguimiento del tutor previsto para el 07/12/2026, sin envío ni respuesta acreditados.
+- **Cierre documental del día 11:** el usuario confirma el contraste de los localizadores de Yang y Luzón en los PDF originales mediante ChatGPT, no directamente mediante Codex. El apunte incorpora la síntesis de los diez temas originales de autoevaluación, sin transcripciones literales ni cambios de calificación. La denominación exacta de agregación es sección V, apartado c), *Aggregation Strategy*, p. 832, PDF 9.
+- **Memoria:** `research/notes/semana2/fundamentos_memoria_borrador.md`, v0.2, es un borrador pendiente de revisión personal y maquetación. No están disponibles en el repositorio el PDF de planificación citado ni la plantilla LaTeX.
+- **Bibliografía y lectura:** cinco entradas en `references/references.bib`; matriz de literatura solo con cabecera. FedAvg tiene consulta parcial documentada; FedNova y SCAFFOLD, lectura introductoria. Sus lecturas detalladas, algoritmos y resultados teóricos siguen pendientes. La existencia de notas y soluciones no certifica la realización de todas las lecturas o autoevaluaciones.
+- **Límites:** sin código experimental, benchmarks, resultados ni contribución novedosa demostrada. No se seleccionan algoritmos ni framework. No consta envío o respuesta a las preguntas del tutor; su último estado documentado era no enviadas ni respondidas.
+
+### Continuidad tras el saneamiento
+
+Consultar `research/scope.md`, `research/decisions.md` y `research/questions.md` para los criterios y pendientes. Fuera de la autoevaluación del día 11 comunicada por el usuario, queda por confirmar la finalización de las demás actividades personales de aprendizaje y la consulta al tutor; también falta completar el estado del arte y, posteriormente, decidir contribución y protocolo. La factibilidad CPU y el modelo temporal necesitan validación. El saneamiento y el día 11 se agrupan para su cierre documental: la instrucción del usuario autoriza commit selectivo y push tras validar y revisar el índice. Se mantiene la recomendación de aplazar el versionado de `.serena/.gitignore` y `.serena/project.yml` hasta justificar una configuración compartida; quedan excluidos y sin cambios.
 
 ## Enmienda 2.1 — herramientas de calidad de IA (23/11/2026)
 - **15/01/2027:** activar skill propia `minimal-code`, inspirada en los principios de Ponytail: evitar sobreingeniería y dependencias redundantes preservando corrección, tests, seguridad y trazabilidad. El plugin oficial de Ponytail se evalúa tras inspección; todavía NO instalado.
@@ -76,7 +88,7 @@ Plan PDF v2 generado. AGENTS.md, tres SKILL.md, context files y documentación i
 - **09/04/2027:** activar reglas selectivas de Anti-Slop dentro de `thesis-review` para claridad académica, sin inventar fuentes ni alterar resultados, y sin evadir detectores.
 - **OmniRoute:** explícitamente descartado por ahora; no se programan instalaciones ni credenciales nuevas.
 - **Política:** medir cualquier posible ahorro de tokens, tiempo o código en tareas equivalentes. Las cifras de README externos no son evidencia del rendimiento en Codex ni del TFG.
-- **Estado real:** todas las incorporaciones son futuras y no probadas en este entorno; el ZIP contiene instrucciones propias, no binarios ni instalaciones de terceros.
+- **Estado a 30/11/2026:** las cinco skills locales existen como archivos. Las fechas de esta enmienda son las previstas originalmente; su presencia no prueba activación, instalación de los plugins citados ni eficacia. Este saneamiento no instala herramientas ni verifica conexiones externas.
 
 ### Nuevo orden de trabajo
 Bibliografía y estado del arte -> hipótesis y tutor -> implementación mínima con Ponytail/principios -> pytest/Ruff -> Thermos-style deep review -> experimentos verificables -> Anti-Slop académico para revisión final. Graphify solo si aparece una necesidad concreta; OmniRoute no.

@@ -11,7 +11,7 @@
 
 **Destinatario:** José María Moyano Murillo (`jmoyano1@us.es`).
 
-**Estado:** preparadas durante el día 4; **no enviadas ni respondidas** a fecha de elaboración de esta actualización. Existe un recordatorio para el lunes 30/11/2026. Estas preguntas no deben tratarse como decisiones del tutor.
+**Estado actualizado a 30/11/2026:** preparadas durante el día 4; el último estado documentado era **no enviadas ni respondidas**. El envío estaba previsto para el lunes 30/11/2026, pero no consta su realización ni respuesta en el repositorio. Estas preguntas no deben tratarse como decisiones del tutor.
 
 1. **Delimitación del problema.** ¿Conviene estudiar específicamente clientes que ejecutan diferentes cantidades de pasos locales dentro de una misma ronda síncrona, manteniendo inicialmente controladas las demás fuentes de heterogeneidad?
 2. **Métodos de referencia.** ¿Considera adecuado empezar revisando FedAvg, FedProx y FedNova, o recomienda otros métodos de agregación más relevantes para este escenario?
@@ -20,6 +20,8 @@
 5. **Medición de eficiencia.** Si los experimentos se ejecutan mediante simulación en una única máquina, ¿considera válido utilizar un modelo de tiempo simulado para representar clientes con distintas velocidades computacionales, distinguiéndolo del tiempo físico medido?
 
 **Prioridad de la consulta:** 1, 2 y 3 fijan el alcance y la naturaleza del TFG; 4 y 5 determinan opciones metodológicas.
+
+**Seguimiento previsto:** 07/12/2026, mantenido al documentar el día 11 realizado el 30/11/2026. Esta fecha no acredita envío, reunión confirmada ni respuesta del tutor; el envío originalmente previsto para el 30/11 conserva el estado histórico anterior.
 
 ## Cuestiones técnicas para la revisión bibliográfica y el diseño
 
@@ -39,4 +41,18 @@
 |---|---|---|---|---|
 | Pendiente | 1–5 | Sin respuesta registrada | No cambiar el alcance por ahora | Abierto |
 
-**Documentos vinculados:** `research/scope.md`, `research/decisions.md`, `research/notes/2026-11-26-fedavg.md`, `research/notes/2026-11-27-consolidacion-semana1.md`.
+**Documentos vinculados:** `research/scope.md`, `research/decisions.md`, `research/notes/semana1/2026-11-26-fedavg.md`, `research/notes/semana1/2026-11-27-consolidacion-semana1.md`.
+
+## Seguimiento tras la semana 2 — 30/11/2026
+
+La siguiente distinción refleja avances documentales, no acredita aprendizaje personal completado ni respuestas del tutor.
+
+| Tema | Qué está documentado | Qué queda abierto |
+|---|---|---|
+| Objetivo y participación | Diferencia entre pesos globales y pesos de agregación de participantes. | ¿Qué política de selección y aceptación permite una comparación justa y cómo se tratará su posible sesgo? |
+| Pasos y épocas | Relación con tamaño de datos, minibatch y último lote, bajo una actualización por lote. | ¿Qué unidad y presupuesto se fijarán para comparar métodos, y qué registros medirán el trabajo real? |
+| Deriva e inconsistencia | Ejemplos cuadráticos y distinción entre aproximación por gradientes iniciales y dinámica exacta. | ¿Qué supuestos y límites establecen los artículos originales de FedAvg, SCAFFOLD y FedNova, y qué queda fuera de ellos? |
+| Tiempo y calidad | Modelos idealizados de ronda y distinción entre tiempo de pared, CPU y virtual; primer alcance de un umbral común. | ¿Cómo calibrar velocidades y comunicación, definir costes y umbrales y tratar casos que no alcancen la calidad dentro del presupuesto? |
+| Aislamiento de factores | Matriz propuesta IID aproximado/non-IID × trabajo igual/desigual. | ¿Qué controles y particiones se aprobarán, y cómo separar velocidad heterogénea con trabajo igual del trabajo desigual? |
+
+**Fuente:** `research/notes/semana2/semana_02_dia_05.md`, §§3–10, con trazabilidad a los días 1–4. FedNova y SCAFFOLD solo tienen lectura introductoria documentada; la lectura detallada de estos y de FedAvg sigue pendiente. La matriz de literatura aún no contiene fichas. Continúan abiertas la contribución mínima, la factibilidad CPU y todas las decisiones experimentales; no se deduce una propuesta original de los ejercicios.

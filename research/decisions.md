@@ -24,7 +24,7 @@ Añadir aquí las decisiones confirmadas y su fecha; no convertir hipótesis en 
 
 | Categoría | Acuerdo de trabajo o criterio | Fundamento / evidencia | Estado |
 |---|---|---|---|
-| Documentación | Conservar las respuestas originales de aprendizaje y sus versiones corregidas; crear un índice bibliográfico separado. | Apuntes de los días 2–4 y `research/notes/2026-11-27-consolidacion-semana1.md`. | Acuerdo documental de esta jornada; no modifica resultados |
+| Documentación | Conservar las respuestas originales de aprendizaje y sus versiones corregidas; crear un índice bibliográfico separado. | Apuntes de los días 2–4 y `research/notes/semana1/2026-11-27-consolidacion-semana1.md`. | Acuerdo documental de esta jornada; no modifica resultados |
 | Bibliografía | Citar páginas impresas y distinguir fundamento teórico de hipótesis o inferencia metodológica. | Yang (2019), algoritmo 4.1 y ecuación (4.6), pp. 59–60; Luzón (2024), §§III y V. | Criterio de integridad científica |
 | Alcance | Mantener HFL síncrono cliente-servidor como punto de partida, sin fijarlo todavía como diseño definitivo. | Delimitación conceptual del día 3. | Provisional; pendiente de tutor |
 | Agregación | Usar FedAvg ponderado por muestras como concepto estudiado, sin asumir que la ponderación depende de pasos locales. | Ejercicio manual del día 4; Yang (2019), ecuación (4.6). | Fundamento teórico estudiado; no es selección experimental |
@@ -41,4 +41,25 @@ Añadir aquí las decisiones confirmadas y su fecha; no convertir hipótesis en 
 - Fórmula y justificación de tiempo virtual; métricas y protocolo de validación.
 - Naturaleza de la contribución científica: estudio empírico o modificación algorítmica.
 
-**Próxima revisión prevista:** tras el correo del lunes 30/11/2026 y la respuesta de José María. Registrar la respuesta con fecha antes de convertir una propuesta en decisión.
+**Próximo seguimiento con el tutor previsto:** 07/12/2026, según la indicación al documentar el día 11. El envío de la consulta estaba previsto para el 30/11/2026; no consta su realización ni respuesta en el repositorio. La revisión científica sigue pendiente de indicaciones verificables de José María. Registrar la respuesta con fecha antes de convertir una propuesta en decisión.
+
+## 30/11/2026 — saneamiento e incorporación del seguimiento de semana 2
+
+| Categoría | Registro verificable o criterio | Evidencia / estado |
+|---|---|---|
+| Calendario | Iniciar semana 3 (día 11) el 30/11/2026, frente al 07/12/2026 originalmente previsto. | Indicación expresa del usuario; no altera automáticamente hitos ni certifica horas reales. |
+| Evidencia de aprendizaje | Distinguir apuntes, ejercicios y borrador disponibles de lecturas, autoevaluaciones y aprendizaje personal verificados. | `research/notes/semana2/semana_02_dia_05.md`, §§1 y 11; no registrar toda la semana como aprendizaje completado. |
+| Fundamentos | Separar objetivo global y agregación, pesos globales y de participantes, y unidades de trabajo local. | Síntesis de semana 2, §§3–4; fundamentos documentados, no elecciones experimentales. |
+| Interpretación científica | Distinguir deriva local e inconsistencia del objetivo; explicitar los supuestos de las aproximaciones y modelos temporales. | Síntesis de semana 2, §§5–6; ejemplos didácticos, sin resultados empíricos ni superioridad demostrada. |
+| Estado del diseño | Mantener como propuestas la matriz IID/non-IID × trabajo igual/desigual y la participación completa inicial. | Síntesis de semana 2, §8; SCAFFOLD es literatura pertinente, no baseline seleccionado. Los métodos y frameworks siguen pendientes. |
+| Integridad documental | Conservar los cuatro apuntes de semana 1 en `research/notes/semana1/` y corregir sus referencias internas. | Texto comparado con HEAD antes de editar: sin pérdidas, normalizando saltos de línea. Las correcciones posteriores se limitan a formato, bibliografía y seguimiento. |
+| Bibliografía | Unificar la editorial de Yang et al. (2019) como Morgan & Claypool Publishers para la edición identificada. | Entrada `2019YangFederated` de `references/references.bib` y metadatos contrastados documentados en semana 2; sin nueva verificación externa en esta sesión. |
+| Configuración local | Recomendar aplazar el versionado de `.serena/.gitignore` y `.serena/project.yml`. | El primero excluye caché y configuración local; el segundo no define servidores de lenguaje ni comando de activación. No se justifica aún como configuración compartida. Ambos quedan sin cambios ni seguimiento. |
+
+**Pendientes:** consulta y validación del tutor, lecturas detalladas de los artículos, matriz de literatura, revisión personal del borrador, factibilidad CPU y protocolo experimental. No se aprueba hipótesis, contribución, algoritmo ni framework. Durante el saneamiento inicial no se realizó commit ni push.
+
+### Cierre del día 11 — 30/11/2026
+
+- Registrar la verificación de localizadores de Yang y Luzón realizada mediante ChatGPT sobre los PDF originales, según confirmación del usuario; no atribuir inspección directa a Codex. El apunte del día 11 contiene el detalle y la denominación exacta sección V, apartado c), *Aggregation Strategy*.
+- Incorporar los diez temas comunicados de la autoevaluación como síntesis de los enunciados originales, sin transcripción literal; conservar 6,1/10 y 9/10 y la observación sobre la justificación de influencia efectiva en la pregunta 8.
+- Autorizar, por instrucción expresa de cierre, un único commit selectivo del saneamiento y el día 11 y `git push origin main` tras validar y revisar el índice. Excluir Serena y archivos ajenos; mantener el seguimiento del tutor el 07/12/2026 y no adelantar el día 12.

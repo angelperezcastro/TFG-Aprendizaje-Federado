@@ -52,6 +52,7 @@ Además, aunque evita centralizar los datos originales, no garantiza por sí mis
 
 ---
 
+```mermaid
 flowchart TD
     S["Servidor central: modelo global w_t"]
     D["Selecciona clientes y distribuye el modelo"]
@@ -94,6 +95,7 @@ flowchart TD
     style C fill:#DDF3E5,stroke:#3B9364,color:#164A30
     style W fill:#FFF0CE,stroke:#C58C29,color:#684500
     style G fill:#DCEBFF,stroke:#3777B8,color:#173A5B
+```
 
 
 ##### ¿Qué ocurre cuando un cliente termina su entrenamiento local antes que los demás en una federación síncrona? (8.5/10)
@@ -135,3 +137,12 @@ Este problema puede agravarse si existe heterogeneidad estadística, ya que los 
 8. **Sincronización:** mecanismo que coordina el avance de las rondas federadas. En una federación síncrona, el servidor espera las actualizaciones requeridas de los clientes participantes antes de realizar la agregación y continuar con la siguiente ronda.
 9. **Heterogeneidad computacional:** diferencias entre los recursos y capacidades de procesamiento de los clientes, como velocidad de cálculo, memoria o disponibilidad, que pueden provocar distintos tiempos de entrenamiento.
 10. **Heterogeneidad estadística:** diferencias entre las distribuciones de datos de los clientes. Por ejemplo, que algunos clientes tengan predominantemente muestras de determinadas clases y otros de clases distintas. Puede dificultar la optimización y la convergencia del modelo global.
+
+## 5. Referencias de apoyo y trazabilidad
+
+Referencias incorporadas en el saneamiento del 30/11/2026 a partir de los metadatos y la trazabilidad ya documentados en el repositorio. No se atribuye con ello una nueva lectura o verificación de los PDF originales ni se alteran las respuestas iniciales y sus correcciones.
+
+- Luzón et al. (2024). *A Tutorial on Federated Learning from Theory to Practice: Foundations, Software Frameworks, Exemplary Use Cases, and Selected Trends*. IEEE/CAA Journal of Automatica Sinica, 11(4), 824–850. DOI: 10.1109/JAS.2024.124215. Clave: `luzonTutorialFederatedLearning2024`. Fundamentos y flujo federado: §§II y III-A, pp. 825–827; limitaciones de privacidad: §III-D, pp. 828–829.
+- Yang et al. (2019). *Federated Learning*. Morgan & Claypool Publishers. DOI: 10.2200/S00960ED2V01Y201910AIM043. ISBN electrónico: 9781681736983. Clave: `2019YangFederated`. Arquitectura y entrenamiento: §§4.2–4.3, pp. 51–60.
+
+Procedencia: [consolidación de semana 1, §§2–3](2026-11-27-consolidacion-semana1.md), [trazabilidad de semana 2, §§7 y 10](../semana2/semana_02_dia_05.md) y [metadatos BibTeX](../../../references/references.bib). Los ejemplos del apunte son didácticos, no resultados experimentales.

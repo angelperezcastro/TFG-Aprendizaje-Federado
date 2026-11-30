@@ -20,7 +20,7 @@ Este documento **no sustituye** las respuestas originales ni las correcciones in
 
 ### [Y19] Yang et al. (2019)
 
-Yang, Q., Liu, Y., Cheng, Y., Kang, Y., Chen, T. y Yu, H. (2019). *Federated Learning*. Springer.
+Yang, Q., Liu, Y., Cheng, Y., Kang, Y., Chen, T. y Yu, H. (2019). *Federated Learning*. Morgan & Claypool Publishers. Editorial unificada el 30/11/2026 según la entrada `2019YangFederated` de `references/references.bib` y los metadatos contrastados documentados en semana 2.
 
 - Capítulo 1, §§1.1–1.2, **pp. 1–5**: motivación y fundamentos generales.
 - Capítulo 4, §4.2, **pp. 51–54**: arquitectura de aprendizaje federado horizontal y participación de clientes.
@@ -107,6 +107,8 @@ Las **cinco preguntas para el tutor**, listas para el recordatorio del lunes 30/
 - Los documentos `research/scope.md`, `research/decisions.md` y `research/questions.md` **ya existen**: durante el paso 3 se deben actualizar de forma conservadora, no recrear ni sobrescribir sin revisar.
 
 ### Acciones previstas para el paso 3
+
+**Seguimiento del 30/11/2026:** los hallazgos anteriores conservan el estado de la auditoría original. En este saneamiento se ha cercado el diagrama con un bloque Mermaid y añadido referencias de apoyo con procedencia explícita al apunte inicial; también se ha unificado la editorial de Yang. Los cuatro apuntes trasladados a `research/notes/semana1/` conservaban el texto de HEAD antes de esas correcciones, normalizando saltos de línea. El traslado y las correcciones se incluyen en el cierre selectivo posterior del saneamiento y el día 11.
 
 1. Registrar en `scope.md` que el alcance sigue siendo **provisional y sin validación del tutor**.
 2. Añadir a `decisions.md` únicamente decisiones de **organización documental o aprendizaje verificadas**; conservar FedAvg/FedProx/FedNova como candidatos.
