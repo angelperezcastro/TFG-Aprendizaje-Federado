@@ -1,6 +1,6 @@
 # MEMORIA DE CONTINUIDAD — PROYECTO TFG
 
-Última actualización: 30 de noviembre de 2026. Este archivo es la referencia de continuidad del proyecto; actualizar su estado solo con evidencias y decisiones verificadas.
+Última actualización: 1 de diciembre de 2026. Este archivo es la referencia de continuidad del proyecto; actualizar su estado solo con evidencias y decisiones verificadas.
 
 ## Identidad
 - Universidad de Sevilla (ETSII), Ingeniería Informática - Ingeniería del Software, 2026-27, TFG de 12 ECTS.
@@ -65,20 +65,21 @@ El repositorio contiene `AGENTS.md`, cinco skills locales en `.agents/skills/` y
 - No modificar resultados por estética ni eliminar casos negativos sin causa técnica documentada.
 - Reutilizar instrucciones del tutor, su tutorial, libro y plantilla LaTeX como prioridades.
 
-## Estado actual (30/11/2026 — inicio de semana 3, día 11)
+## Estado actual (01/12/2026 — semana 3, día 12)
 
 - **Calendario:** la semana 3 se inicia el 30/11/2026 por indicación del usuario; su inicio originalmente planificado era el 07/12/2026. El adelanto documental no modifica por sí mismo los hitos ni acredita horas reales o aprendizaje personal completado.
 - **Semana 1:** cuatro apuntes en `research/notes/semana1/`, sobre fundamentos, heterogeneidad, FedAvg y consolidación. Antes de las correcciones documentales del 30/11 se comprobó que los cuatro conservaban el texto de sus versiones en Git, normalizando saltos de línea.
 - **Semana 2:** cinco apuntes en `research/notes/semana2/` sobre objetivo local/global, SGD y unidades de trabajo, deriva local e inconsistencia del objetivo, stragglers y tiempo. La síntesis y su trazabilidad están en `semana_02_dia_05.md`; los ejemplos son didácticos, no experimentos.
 - **Semana 3, día 1 (día 11):** apunte en `research/notes/semana3/semana_03_dia_01.md`, planificado para el 07/12 y realizado el 30/11/2026. Registra fuentes estudiadas y autoevaluaciones comunicadas por el usuario (6,1/10 inicial y 9/10 de refuerzo), con la justificación de influencia efectiva como punto a explicitar. No certifica la finalización de todas las lecturas anteriores. Seguimiento del tutor previsto para el 07/12/2026, sin envío ni respuesta acreditados.
 - **Cierre documental del día 11:** el usuario confirma el contraste de los localizadores de Yang y Luzón en los PDF originales mediante ChatGPT, no directamente mediante Codex. El apunte incorpora la síntesis de los diez temas originales de autoevaluación, sin transcripciones literales ni cambios de calificación. La denominación exacta de agregación es sección V, apartado c), *Aggregation Strategy*, p. 832, PDF 9.
+- **Semana 3, día 2 (día 12):** apunte en `research/notes/semana3/semana_03_dia_02.md`, planificado para el 08/12 y realizado el 01/12/2026. Desarrolla definición, categorías, coordinación y formalizaciones recuperadas, con 16 preguntas y respuestas completas. Evaluación inicial comunicada: 6,3/10; las preguntas 11–16 son refuerzo resuelto, sin respuestas individuales ni nota de refuerzo. Se registra comprensión declarada de las correcciones, distinta del dominio verificado. Localizadores de Yang, pp. 3–10, contrastados mediante ChatGPT según el usuario; sin inspección directa del PDF por Codex.
 - **Memoria:** `research/notes/semana2/fundamentos_memoria_borrador.md`, v0.2, es un borrador pendiente de revisión personal y maquetación. No están disponibles en el repositorio el PDF de planificación citado ni la plantilla LaTeX.
 - **Bibliografía y lectura:** cinco entradas en `references/references.bib`; matriz de literatura solo con cabecera. FedAvg tiene consulta parcial documentada; FedNova y SCAFFOLD, lectura introductoria. Sus lecturas detalladas, algoritmos y resultados teóricos siguen pendientes. La existencia de notas y soluciones no certifica la realización de todas las lecturas o autoevaluaciones.
 - **Límites:** sin código experimental, benchmarks, resultados ni contribución novedosa demostrada. No se seleccionan algoritmos ni framework. No consta envío o respuesta a las preguntas del tutor; su último estado documentado era no enviadas ni respondidas.
 
 ### Continuidad tras el saneamiento
 
-Consultar `research/scope.md`, `research/decisions.md` y `research/questions.md` para los criterios y pendientes. Fuera de la autoevaluación del día 11 comunicada por el usuario, queda por confirmar la finalización de las demás actividades personales de aprendizaje y la consulta al tutor; también falta completar el estado del arte y, posteriormente, decidir contribución y protocolo. La factibilidad CPU y el modelo temporal necesitan validación. El saneamiento y el día 11 se agrupan para su cierre documental: la instrucción del usuario autoriza commit selectivo y push tras validar y revisar el índice. Se mantiene la recomendación de aplazar el versionado de `.serena/.gitignore` y `.serena/project.yml` hasta justificar una configuración compartida; quedan excluidos y sin cambios.
+Consultar `research/scope.md`, `research/decisions.md` y `research/questions.md` para los criterios y pendientes. Las evaluaciones comunicadas de los días 11 y 12 no certifican la finalización de las demás actividades personales ni las lecturas detalladas pendientes. Falta la consulta al tutor, completar el estado del arte y, posteriormente, decidir contribución y protocolo. La factibilidad CPU y el modelo temporal necesitan validación. El saneamiento y el día 11 quedaron versionados en `925cb8a550a0c22c8f1ccc77ebfc45278d13fb1a`. Al iniciar el día 12, HEAD es `416860f415c751eec1a4dfa5fc75c05ae4d65c68`, su único sucesor en ese intervalo, que añadió los dos archivos de Serena sin alterar los archivos de investigación anteriores; no se modifican ni se preparan en esta jornada. La instrucción de cierre del día 12 autoriza commit selectivo de su apunte y esta memoria tras validar y revisar el índice, seguido de push sin forzar y comprobación de sincronización. Se mantiene el seguimiento del tutor previsto para el 07/12/2026, sin comunicación ni aprobación acreditadas.
 
 ## Enmienda 2.1 — herramientas de calidad de IA (23/11/2026)
 - **15/01/2027:** activar skill propia `minimal-code`, inspirada en los principios de Ponytail: evitar sobreingeniería y dependencias redundantes preservando corrección, tests, seguridad y trazabilidad. El plugin oficial de Ponytail se evalúa tras inspección; todavía NO instalado.
