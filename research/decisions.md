@@ -78,3 +78,17 @@ Se mantienen los criterios científicos y las decisiones pendientes anteriores; 
 | Decisión pendiente | Contribución, algoritmos, modelos, datos, framework, indicadores, métricas y protocolo. | No hay nuevas decisiones aprobadas por el tutor. Seguimiento previsto 07/12/2026. |
 
 La separación de factores, tamaños, evidencia y relojes y la exclusión inicial de privacidad avanzada se conservan según scope.md. No se presentan como acuerdos nuevos del tutor. Las actividades de semana 4 se registran como pendientes, sin ejecutarlas.
+
+## 02/12/2026 — día 16: identificación y matriz exploratoria aprobada
+
+Jornada planificada para el 14/12/2026 y realizada anticipadamente; no modifica los hitos. Evidencias y procedencias en el [apunte del día 16](notes/semana4/semana_04_dia_01.md). Las previsiones de semana 4 de la entrada anterior describían el estado al día 15.
+
+| Tipo de registro | Información nueva | Estado / límite |
+|---|---|---|
+| Herramientas | OpenAlex MCP oficial configurado por Streamable HTTP global y OAuth, habilitado; 19 herramientas y nueve llamadas satisfactorias a `search_works`, `get_work` y `get_my_account`, según el usuario. `literature-audit` usada y validada para identificación y matriz. | Validación funcional limitada a esas operaciones; cuota restante no verificable. Sin nuevas llamadas durante el cierre. |
+| Criterio bibliográfico | Conservar AISTATS 2017, MLSys 2020 y NeurIPS 2020 frente a metadatos mezclados de preprints o versiones posteriores; distinguir DOI arXiv y editorial. Zotero/Better BibTeX depurados según el usuario; ISBN de Yang `978-1-68173-698-3` conservado. | Seis claves únicas verificadas localmente; fuentes primarias prevalecen. No modificación de BibTeX en este cierre. |
+| Decisión documental aprobada | Incorporar las tres filas revisadas de FedAvg, FedProx y FedNova con claves Better BibTeX, sin alterar las 15 columnas ni los tres registros anteriores. | Aplicado y validado. Estado exacto: `exploratoria; revision_preliminar_aprobada; estudio_tecnico_individual_pendiente`. Revisión humana y externa comunicada por el usuario; no aprobación metodológica del tutor. |
+| Interpretación preliminar propia | La normalización de actualizaciones no constituye por sí sola una política óptima de asignación del presupuesto local. | Cuestión de diseño abierta; no contribución novedosa ni resultado experimental del TFG. |
+| Cierre y continuidad | Nota diaria y contexto mínimo; día 17 dedicado a FedAvg, incluida su participación parcial, y actualización de ficha tras revisión. | Sin cambios de alcance ni baselines definitivos. Cuestionario sin respuestas individuales ni calificación. Sin commit ni push, pendientes de autorización posterior. |
+
+Se conservan los criterios metodológicos anteriores y los pendientes del tutor; no se vuelven a aprobar hipótesis, protocolo, framework o contribución por cerrar documentalmente la jornada.

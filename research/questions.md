@@ -71,3 +71,15 @@ Se conservan todas las preguntas anteriores y las cinco destinadas al tutor. Las
 | Contribución y tutor | ¿Qué contribución sencilla y justificable queda tras revisar antecedentes: caracterización empírica o modificación? ¿Qué alcance, candidatos, protocolo, métricas, simulación y naturaleza de contribución debe validar el tutor? |
 
 Estas preguntas consolidan efectos de FedAvg, formalización de FedNova, deriva, límites de normalización, modelado y distribución de capacidades, calibración, presupuestos, métricas y umbrales, información adicional, participación, interacción estadística, baselines y contribución. Continúan abiertas; no se inventan evidencia ni respuestas del tutor. Se mantiene el seguimiento previsto para el **07/12/2026**.
+
+## Precisiones tras la revisión exploratoria del día 16 — 02/12/2026
+
+La [matriz](papers/literature-matrix.csv) contiene ahora seis registros: tres candidatas indirectas conservadas y tres fichas de originales con revisión preliminar aprobada y estudio técnico individual pendiente. Este estado actualiza el seguimiento documental, sin reescribir los estados históricos anteriores. Se mantienen las preguntas generales; solo se añaden estas precisiones, recuperadas en el [apunte del día 16](notes/semana4/semana_04_dia_01.md):
+
+| Cuestión concreta | Estudio pendiente |
+|---|---|
+| FedAvg: ¿cómo se relacionan el conjunto seleccionado y el sumatorio sobre K del algoritmo 1, y cuál es la convención operativa de ponderación con participación parcial? | Prioridad del día 17: original, normalización e implementación de referencia; actualizar la ficha tras revisión. |
+| FedProx: ¿qué efectos proceden del término proximal y cuáles de conservar trabajo parcial, y qué cambia entre el muestreo teórico y el experimental? | Precisar durante el día 18, sin atribuir conjuntamente los mecanismos a una única causa. |
+| FedNova: ¿qué política adicional de asignación del presupuesto local debe especificarse además de normalizar actualizaciones, y cómo se compararía bajo un presupuesto común? | Día 19 y diseño posterior; no confundir consistencia, convergencia por rondas y eficiencia temporal física o simulada. |
+
+Las tres continúan abiertas. La cuota restante de OpenAlex tampoco es verificable con las operaciones probadas; es una limitación operativa, no una pregunta científica. El cierre documental no selecciona baselines ni contribución y no sustituye la evaluación personal o la validación del tutor.
