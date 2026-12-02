@@ -63,3 +63,18 @@ Añadir aquí las decisiones confirmadas y su fecha; no convertir hipótesis en 
 - Registrar la verificación de localizadores de Yang y Luzón realizada mediante ChatGPT sobre los PDF originales, según confirmación del usuario; no atribuir inspección directa a Codex. El apunte del día 11 contiene el detalle y la denominación exacta sección V, apartado c), *Aggregation Strategy*.
 - Incorporar los diez temas comunicados de la autoevaluación como síntesis de los enunciados originales, sin transcripción literal; conservar 6,1/10 y 9/10 y la observación sobre la justificación de influencia efectiva en la pregunta 8.
 - Autorizar, por instrucción expresa de cierre, un único commit selectivo del saneamiento y el día 11 y `git push origin main` tras validar y revisar el índice. Excluir Serena y archivos ajenos; mantener el seguimiento del tutor el 07/12/2026 y no adelantar el día 12.
+
+## 02/12/2026 — día 15 y auditoría de fundamentos
+
+Se mantienen los criterios científicos y las decisiones pendientes anteriores; no se vuelven a registrar como elecciones nuevas. Fuente: [semana 3, día 5](notes/semana3/semana_03_dia_05.md), especialmente §§8 y 20–23.
+
+| Tipo de registro | Contenido verificable o propuesta | Estado / validación |
+|---|---|---|
+| Decisión documental | Integrar la auditoría y el cierre semanal en el apunte del día 15 y resumirlos en la memoria; conservar apuntes históricos y corregir el README desactualizado. | Organización de esta jornada; sin cambio científico. Preparación inicial sin commit ni push; cierre documental ratificado por instrucción expresa del usuario y versionado selectivo autorizado tras validar y revisar el índice. |
+| Convención local de notación | Hoy $p_i^t$ representa el peso explícito de participantes y $q_i^t$ el coeficiente efectivo aproximado; se documenta su equivalencia con $q_i^t$ y $\alpha_i^t$ anteriores. | Convención del nuevo apunte; no modificación masiva del historial. |
+| Recomendación | Comenzar con simulación controlada por coste y reproducibilidad, distinguiendo tiempo físico y virtual. | Provisional; calibración, factibilidad y validación del tutor pendientes. No framework seleccionado. |
+| Propuesta metodológica | Contrastar políticas por pasos y por tiempo, con comparaciones separadas por rondas, trabajo total, tiempo, calidad o comunicación; control explícito de datos y velocidades. | Pendiente de diseño y tutor; no se exige igualar todos los presupuestos simultáneamente. |
+| Hipótesis | H2–H4 permiten orientar caracterización y exploración; H1 es principalmente consecuencia del modelo temporal. | Sin contraste experimental ni novedad demostrada; originales y revisión humana pendientes. |
+| Decisión pendiente | Contribución, algoritmos, modelos, datos, framework, indicadores, métricas y protocolo. | No hay nuevas decisiones aprobadas por el tutor. Seguimiento previsto 07/12/2026. |
+
+La separación de factores, tamaños, evidencia y relojes y la exclusión inicial de privacidad avanzada se conservan según scope.md. No se presentan como acuerdos nuevos del tutor. Las actividades de semana 4 se registran como pendientes, sin ejecutarlas.

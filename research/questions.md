@@ -56,3 +56,18 @@ La siguiente distinción refleja avances documentales, no acredita aprendizaje p
 | Aislamiento de factores | Matriz propuesta IID aproximado/non-IID × trabajo igual/desigual. | ¿Qué controles y particiones se aprobarán, y cómo separar velocidad heterogénea con trabajo igual del trabajo desigual? |
 
 **Fuente:** `research/notes/semana2/semana_02_dia_05.md`, §§3–10, con trazabilidad a los días 1–4. FedNova y SCAFFOLD solo tienen lectura introductoria documentada; la lectura detallada de estos y de FedAvg sigue pendiente. La matriz de literatura aún no contiene fichas. Continúan abiertas la contribución mínima, la factibilidad CPU y todas las decisiones experimentales; no se deduce una propuesta original de los ejercicios.
+
+## Consolidación de cuestiones al día 15 — 02/12/2026
+
+Se conservan todas las preguntas anteriores y las cinco destinadas al tutor. Las referencias candidatas de la matriz no son fichas de publicaciones revisadas: son tres identificaciones indirectas mediante Yang. El [día 15](notes/semana3/semana_03_dia_05.md), §§8 y 11–15, concreta los siguientes pendientes sin responderlos artificialmente.
+
+| Grupo de cuestiones | Continuidad con lo anterior y precisiones pendientes |
+|---|---|
+| Trabajo desigual y objetivos | ¿En qué condiciones FedAvg modifica la dinámica respecto al objetivo deseado? ¿Cómo separa FedNova dirección y escala, qué supuestos y limitaciones tienen las normalizaciones existentes y cómo se relacionan deriva e inconsistencia? Mantener la revisión original pendiente. |
+| Capacidad y calibración | ¿Cómo representar velocidades efectivas y elegir su distribución y escala absoluta? ¿Usar extremos, CV u otros descriptores? ¿Cómo calibrar tiempo virtual y analizar sensibilidad frente a mediciones, red y carga? |
+| Presupuestos, calidad y ajuste | ¿Qué baselines corresponden a cada comparación y cómo dar ajuste comparable? ¿Cómo fijar umbrales, métricas conjuntas tiempo-calidad y parada antes de experimentar? ¿Cómo registrar calidad bajo presupuesto y objetivos no alcanzados? |
+| Información, participación y espera | ¿Qué metadatos o estados extra requiere cada método? ¿Cómo tratar cero pasos, participación parcial y selección? ¿Coinciden los clientes agregados y los que determinan la barrera, o hay timeouts que añaden costes? |
+| Interacciones y atribución | ¿Cómo separar velocidad, volumen, pasos y distribución de datos? ¿Qué controles de trabajo total permiten interpretar B frente a C? ¿Qué cambia al introducir non-IID conservando comparables los demás factores? |
+| Contribución y tutor | ¿Qué contribución sencilla y justificable queda tras revisar antecedentes: caracterización empírica o modificación? ¿Qué alcance, candidatos, protocolo, métricas, simulación y naturaleza de contribución debe validar el tutor? |
+
+Estas preguntas consolidan efectos de FedAvg, formalización de FedNova, deriva, límites de normalización, modelado y distribución de capacidades, calibración, presupuestos, métricas y umbrales, información adicional, participación, interacción estadística, baselines y contribución. Continúan abiertas; no se inventan evidencia ni respuestas del tutor. Se mantiene el seguimiento previsto para el **07/12/2026**.

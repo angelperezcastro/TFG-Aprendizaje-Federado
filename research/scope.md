@@ -55,3 +55,21 @@ Se actualiza el conocimiento documentado, **sin modificar el alcance científico
 - **Diseño considerado:** la matriz IID aproximado/non-IID × trabajo igual/desigual y la participación completa inicial son propuestas de control pendientes. SCAFFOLD se incorpora como literatura sobre deriva local, sin seleccionarlo como baseline ni sustituir los candidatos anteriores.
 
 **Evidencia:** `research/notes/semana2/semana_02_dia_05.md`, §§3–8 y 10, remite a los desarrollos y fuentes de los días 1–4. FedAvg tiene consulta parcial documentada; FedNova y SCAFFOLD, lectura introductoria, con estudio detallado pendiente. Continúan pendientes la consulta al tutor, la contribución, el protocolo, la factibilidad CPU y la validación del modelo temporal. No hay implementación ni resultados experimentales.
+
+## Síntesis preliminar al día 15 — 02/12/2026
+
+El alcance científico general anterior se conserva. El [apunte de semana 3, día 5](notes/semana3/semana_03_dia_05.md) formaliza el escenario y audita fundamentos; sus ejemplos no son experimentos y su existencia no acredita dominio personal ni aprobación del tutor.
+
+**Pregunta preliminar complementaria:** ¿Cómo afectan las diferencias de capacidad computacional y de trabajo local al proceso de agregación en sistemas de aprendizaje federado síncrono, y qué estrategias permiten mejorar el compromiso entre convergencia, rendimiento predictivo y eficiencia temporal?
+
+**Título propuesto, no oficial ni aprobado:** *Estudio de estrategias de agregación en aprendizaje federado síncrono bajo heterogeneidad computacional y trabajo local desigual*. No sustituye un título registrado.
+
+| Categoría | Estado al terminar la documentación de fundamentos |
+|---|---|
+| Elementos consolidados del tema | FL síncrono bajo heterogeneidad computacional y trabajo local desigual; calidad, convergencia y eficiencia temporal. Se conserva HFL cliente-servidor como escenario de trabajo preliminar. |
+| Recomendaciones y propuestas | Simulación controlada con velocidades efectivas; participación completa sin abandonos como simplificación; comenzar con IID y tamaños iguales; comparar pasos fijos y presupuesto temporal, incluyendo controles de trabajo total; posterior robustez non-IID. |
+| Modelo matemático y temporal | Objetivo ponderado por muestras, SGD y agregación como fundamentos; coeficientes efectivos solo bajo aproximación; máximo temporal con supuestos y distinción entre agregados y quienes determinan la espera. Modelo sin calibración ni implementación. |
+| Hipótesis y evaluación candidatas | H1 como consecuencia del modelo temporal; H2–H4 como caracterización o exploración pendientes. Tiempo hasta calidad, calidad bajo presupuesto y Pareto son perspectivas candidatas, no protocolo definitivo. |
+| Decisiones pendientes | Dataset, modelo, número de clientes, partición, distribución de velocidades, framework, baselines, hiperparámetros, umbrales, presupuestos, evaluación, contribución y novedad. |
+
+La privacidad avanzada sigue fuera del alcance experimental inicial; esto no confiere garantías de privacidad al sistema. La revisión directa detallada de FedAvg, FedProx y FedNova y la consulta al tutor siguen pendientes. Seguimiento previsto: **07/12/2026**, sin respuesta ni validación registrada. No se aprueba hipótesis, método o contribución mediante esta actualización.
