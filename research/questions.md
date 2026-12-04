@@ -109,3 +109,16 @@ La [nota del día 18](notes/semana4/semana_04_dia_03.md), §§4–6 y 10–14, c
 Las cuestiones sobre normalización, consistencia y presupuesto local se retomarán en el día 19: objetivos en §16.6 de la nota, sin comenzar FedNova en este cierre. La comparación con FedAvg/FedProx y sus ejemplos no selecciona baselines ni protocolo.
 
 Se mantienen autoevaluación, implementación/reproducción, tutor y contribución pendientes. Las valoraciones 9,6/10 y 9,8/10 corresponden al informe y propuesta de FedProx; no certifican competencias. El seguimiento del tutor del 07/12/2026 sigue sin envío o respuesta acreditados.
+
+## Seguimiento tras el estudio técnico de FedNova — 04/12/2026, día 19
+
+La comparación de [FedAvg](notes/semana4/semana_04_dia_02.md), [FedProx](notes/semana4/semana_04_dia_03.md) y [FedNova](notes/semana4/semana_04_dia_04.md) delimita una orientación preliminar: estudiar el compromiso entre asignación de trabajo local, consistencia del objetivo y eficiencia temporal. Las prioridades siguientes ordenan la búsqueda posterior para evitar duplicar soluciones existentes. Su resolución previa en la literatura y la contribución definitiva están por determinar.
+
+| Prioridad preliminar | Cuestiones por investigar |
+|---|---|
+| Alta | Asignación adaptativa de pasos locales, presupuestos temporales de ronda, escalado global adaptativo, heterogeneidad computacional dinámica y tiempo hasta alcanzar una calidad objetivo. |
+| Secundaria | Deriva local residual, correlación entre capacidad y distribución de datos, participación parcial informativa, clientes con cero pasos y costes adicionales de comunicación. |
+
+**Pendientes de FedNova.** Precisar el muestreo de los experimentos sintéticos, cero pasos, extracciones repetidas, escala dependiente de la selección y discretización de presupuestos aleatorios. Verificar semillas, checkpoints y correspondencia del código público con ejecuciones históricas. Quedan abiertas las cotas para solvers generales y el telescopado con escala variable. La comprobación de (69) y (142) queda acotada a la auditoría técnica de §6.6 y no se eleva a prioridad de investigación.
+
+**Pendientes científicos y académicos.** Autoevaluación individual, implementación, reproducción experimental, factibilidad en CPU, calibración temporal, selección de baselines, protocolo, validación metodológica del tutor y contribución definitiva. El seguimiento del tutor del 07/12/2026 sigue sin envío o respuesta acreditados.

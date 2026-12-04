@@ -120,3 +120,16 @@ Jornada planificada para el 16/12/2026. Cierre documental autorizado tras aproba
 | Continuidad y permisos | Preparar objetivos del día 19 en §16.6, sin estudiar aún FedNova; mantener una conversación por semana salvo problemas de contexto, rendimiento o cambio de fase. | Cierre documental del día 18, sin cerrar semana 4. No staging, commit ni push; versionado requiere autorización posterior. |
 
 Permanecen pendientes calibración temporal, factibilidad CPU, protocolo, baselines y contribución; no se transforman recomendaciones ni ejemplos en decisiones científicas aprobadas.
+
+## 04/12/2026 — día 19: estudio técnico de FedNova y cierre documental
+
+Jornada planificada para el 17/12/2026 en la planificación v2.1. El usuario aprueba la actualización científica y autoriza el cierre documental. Evidencia y resultados exactos en la [ficha de FedNova](notes/semana4/semana_04_dia_04.md), §§6–14. Remisiones a [FedAvg](notes/semana4/semana_04_dia_02.md) y [FedProx](notes/semana4/semana_04_dia_03.md).
+
+| Tipo | Registro y alcance |
+|---|---|
+| Cierre documental | Integrar el registro diario sin tocar el núcleo técnico. La nota previa tenía 743 líneas, 38 bloques matemáticos, 14 apartados, cinco ejercicios, una comprobación crítica adicional y diez preguntas con soluciones. La matriz ya aprobada se conserva íntegra. |
+| Comparación acumulada | FedAvg es la referencia convencional y el trabajo desigual puede reponderar su dirección. FedProx combina parciales y proximalidad, con posible amortiguación y cambio de escala. FedNova normaliza por el solver y separa escala de pesos estadísticos. La deriva, la asignación del trabajo y el tiempo físico siguen siendo cuestiones distintas. Los tres se mantienen como baselines candidatos prioritarios. |
+| Controles candidatos | Participación completa inicial y SGD común. Diseño IID/non-IID × trabajo igual/desigual. Igualar participantes, datos, minibatches y trabajo al comparar agregación. Variar pesos con escala fija y escala con pesos fijos. Separar proximalidad y aceptación de parciales. Recalcular el normalizador si cambia el solver y controlar conjuntamente tasa, trabajo y parámetros proximales. |
+| Presupuestos candidatos | Contabilizar ajuste de hiperparámetros y comparar por rondas, pasos, ejemplos procesados y tiempo hasta calidad común. La consistencia del objetivo y la eficiencia temporal se evaluarán por separado. Protocolo y selección definitiva pendientes. |
+| Auditoría propia y prioridades | Las observaciones de §6.6 sobre (69) y (142) quedan registradas con alcance acotado. El teorema 3 completo y la originalidad siguen por determinar. La auditoría no se convierte en prioridad de búsqueda. Las prioridades bibliográficas acordadas como preliminares figuran en [preguntas](questions.md). |
+| Evaluación y continuidad | Las valoraciones de 9,7/10 y 9,9/10 evalúan documentos. Autoevaluación, implementación, reproducción, calibración temporal, factibilidad en CPU, validación del tutor y contribución pendientes. Se mantiene una conversación por semana salvo problemas de contexto, rendimiento o cambio importante de fase. Objetivos del día 20 en §14.3 de la ficha. Versionado del día 19 pendiente de autorización. |
