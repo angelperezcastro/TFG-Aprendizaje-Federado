@@ -93,3 +93,19 @@ Las cuestiones generales de presupuestos, semillas, repeticiones, incertidumbre,
 La cuestión ya registrada sobre separar proximalidad, retención de trabajo parcial y muestreo en FedProx pasa a ser prioridad del día 18. Su estudio previsto incluye mu, inexactitud local, condiciones de convergencia y comparación con FedAvg; se conserva como tarea futura, no realizada en el cierre. La preparación completa figura en §16.5 de la nota.
 
 Autoevaluación individual, protocolo definitivo, validación del tutor y contribución científica siguen pendientes. Las valoraciones externas de los documentos no responden las preguntas del tutor ni acreditan dominio del estudiante; se mantiene el seguimiento previsto para el 07/12/2026 sin respuesta registrada.
+
+## Seguimiento tras el estudio técnico de FedProx — 04/12/2026, día 18
+
+La [nota del día 18](notes/semana4/semana_04_dia_03.md), §§4–6 y 10–14, caracteriza documentalmente proximalidad, aceptación de parciales, inexactitud y los dos esquemas de muestreo. La pregunta anterior sobre cuánto aporta cada mecanismo sigue abierta empíricamente: no hay implementación ni reproducción. Los ejemplos de punto fijo son didácticos y no demuestran novedad.
+
+| Cuestión existente o precisión | Qué sigue por comprobar |
+|---|---|
+| Participación y agregación | Reemplazo, probabilidades de inclusión y normalización tras descartes; no trasladar la teoría al esquema experimental sin justificarlo. |
+| Trabajo parcial e inexactitud | Cómo produce parciales la implementación con E=1, cómo medir gamma y qué relación operativa tiene con trabajo; U[1,E] no resuelve por sí sola el caso E=1. |
+| Convergencia y ajuste | Cómo justificar expectativas con selección/tolerancias aleatorias; relación mu/eta, límites de adaptación de mu y presupuesto comparable de ajuste. |
+| Reproducción y datos | Precisiones de Sent140, generación de tamaños, semillas y repeticiones; inventario completo sin duplicar en §14.5 de la nota. |
+| Calidad y tiempo | Reproducir el promedio de exactitud reportado bajo sus criterios; no asumir presupuestos iguales ni ahorro temporal. Calibración y factibilidad CPU continúan abiertas. |
+
+Las cuestiones sobre normalización, consistencia y presupuesto local se retomarán en el día 19: objetivos en §16.6 de la nota, sin comenzar FedNova en este cierre. La comparación con FedAvg/FedProx y sus ejemplos no selecciona baselines ni protocolo.
+
+Se mantienen autoevaluación, implementación/reproducción, tutor y contribución pendientes. Las valoraciones 9,6/10 y 9,8/10 corresponden al informe y propuesta de FedProx; no certifican competencias. El seguimiento del tutor del 07/12/2026 sigue sin envío o respuesta acreditados.

@@ -106,3 +106,17 @@ Jornada planificada para el 15/12/2026. El usuario aprueba la actualización cie
 | Evaluación y continuidad | Revisiones externas 9,6/10 del informe y 9,8/10 de la propuesta; autoevaluación individual pendiente. Día 18 dedicado a FedProx, con actualización de matriz tras revisión. | Sin aprendizaje personal certificado, implementación, reproducción ni validación metodológica del tutor. Sin staging, commit o push; requieren autorización posterior. |
 
 Se mantienen pendientes calibración temporal, factibilidad CPU, protocolo, baselines y contribución. Las autorizaciones de versionado de jornadas anteriores no se extienden a esta.
+
+## 04/12/2026 — día 18: estudio técnico de FedProx y cierre documental
+
+Jornada planificada para el 16/12/2026. Cierre documental autorizado tras aprobar la actualización científica. Evidencia: [nota de FedProx](notes/semana4/semana_04_dia_03.md), §§3–14 y 16. Se reutilizan la lectura oficial y las verificaciones previas, sin nueva auditoría bibliográfica.
+
+| Tipo de registro | Información nueva o precisión | Estado / límite |
+|---|---|---|
+| Decisión documental | Integrar el cierre en la nota y actualizar solo contexto mínimo. Antes del cierre: 1295 líneas, 16 apartados y 78 bloques matemáticos; conservar núcleo técnico, ejercicios y autoevaluación. | Matriz aprobada intacta durante este paso; la actualización anterior solo afectó FedProx, con precisión sobre E=1. Sin cambios en BibTeX, alcance o nota de FedAvg. |
+| Conclusiones y atribución | Aceptación de parciales y proximalidad son mecanismos distintos; garantías condicionadas y muestreo teórico/experimental diferentes. Los puntos fijos y coeficientes aproximados son desarrollos didácticos propios. | No hay normalización explícita general ni garantía de eliminar desplazamiento; rondas y el 22 % de exactitud no prueban ahorro temporal. Detalles en la nota, no demostraciones duplicadas aquí. |
+| Recomendaciones, no decisiones definitivas | Mantener FedProx como candidato prioritario; ablaciones de aceptación/proximalidad; igualar participantes, pasos, pesos, datos, órdenes de minibatches y solver para aislar proximalidad; controlar mu/eta y presupuesto de ajuste. | Se conserva el diseño factorial provisional; gamma no sustituye pasos. Separar estabilización, normalización, consistencia y tiempo. Protocolo y selección definitiva pendientes. |
+| Evaluación y pendientes | Según el usuario, 9,6/10 del informe y 9,8/10 de la propuesta; autoevaluación individual pendiente. Incertidumbres operativas y de reproducción en §14.5 de la nota y seguimiento en questions.md. | Son valoraciones documentales, sin dominio individual certificado, implementación, experimentos ni validación del tutor. |
+| Continuidad y permisos | Preparar objetivos del día 19 en §16.6, sin estudiar aún FedNova; mantener una conversación por semana salvo problemas de contexto, rendimiento o cambio de fase. | Cierre documental del día 18, sin cerrar semana 4. No staging, commit ni push; versionado requiere autorización posterior. |
+
+Permanecen pendientes calibración temporal, factibilidad CPU, protocolo, baselines y contribución; no se transforman recomendaciones ni ejemplos en decisiones científicas aprobadas.
