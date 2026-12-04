@@ -83,3 +83,13 @@ La [matriz](papers/literature-matrix.csv) contiene ahora seis registros: tres ca
 | FedNova: ¿qué política adicional de asignación del presupuesto local debe especificarse además de normalizar actualizaciones, y cómo se compararía bajo un presupuesto común? | Día 19 y diseño posterior; no confundir consistencia, convergencia por rondas y eficiencia temporal física o simulada. |
 
 Las tres continúan abiertas. La cuota restante de OpenAlex tampoco es verificable con las operaciones probadas; es una limitación operativa, no una pregunta científica. El cierre documental no selecciona baselines ni contribución y no sustituye la evaluación personal o la validación del tutor.
+
+## Seguimiento tras el estudio técnico de FedAvg — 04/12/2026, día 17
+
+Se actualiza el estado de las cuestiones existentes, sin duplicarlas. La [nota del día 17](notes/semana4/semana_04_dia_02.md), §§5 y 15, caracteriza matemáticamente las tres reglas parciales y el contraejemplo de insesgadez; el texto de FedSGD apoya la normalización entre participantes. **Sigue pendiente qué convención se ejecutó históricamente en todos los experimentos.** La ficha de FedAvg de la matriz tiene estudio técnico y revisión preliminar aprobados, con implementación y reproducción pendientes.
+
+Las cuestiones generales de presupuestos, semillas, repeticiones, incertidumbre, calibración temporal y factibilidad CPU continúan abiertas; los detalles no verificados se consultan en §15 de la nota, sin repetir aquí su inventario. No se infiere que IID iguale exactamente las funciones locales ni que una reducción de rondas pruebe menor tiempo.
+
+La cuestión ya registrada sobre separar proximalidad, retención de trabajo parcial y muestreo en FedProx pasa a ser prioridad del día 18. Su estudio previsto incluye mu, inexactitud local, condiciones de convergencia y comparación con FedAvg; se conserva como tarea futura, no realizada en el cierre. La preparación completa figura en §16.5 de la nota.
+
+Autoevaluación individual, protocolo definitivo, validación del tutor y contribución científica siguen pendientes. Las valoraciones externas de los documentos no responden las preguntas del tutor ni acreditan dominio del estudiante; se mantiene el seguimiento previsto para el 07/12/2026 sin respuesta registrada.

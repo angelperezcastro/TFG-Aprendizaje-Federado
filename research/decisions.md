@@ -92,3 +92,17 @@ Jornada planificada para el 14/12/2026 y realizada anticipadamente; no modifica 
 | Cierre y continuidad | Nota diaria y contexto mínimo; día 17 dedicado a FedAvg, incluida su participación parcial, y actualización de ficha tras revisión. | Sin cambios de alcance ni baselines definitivos. Cuestionario sin respuestas individuales ni calificación. Sin commit ni push, pendientes de autorización posterior. |
 
 Se conservan los criterios metodológicos anteriores y los pendientes del tutor; no se vuelven a aprobar hipótesis, protocolo, framework o contribución por cerrar documentalmente la jornada.
+
+## 04/12/2026 — día 17: estudio técnico de FedAvg y cierre documental
+
+Jornada planificada para el 15/12/2026. El usuario aprueba la actualización científica y solicita el cierre documental. Evidencia: [nota técnica del día 17](notes/semana4/semana_04_dia_02.md), especialmente §§5, 10–16. Se reutiliza el estudio realizado; no se repite la revisión bibliográfica.
+
+| Tipo de registro | Información nueva o precisión | Estado / límite |
+|---|---|---|
+| Decisión documental | Conservar el estudio completo en la nota y resumir contexto, conclusiones y pendientes en memoria; cerrar documentalmente el día 17. | Antes del cierre: 1059 líneas, 16 apartados y 59 bloques matemáticos. Núcleo técnico conservado; matriz aprobada intacta durante el cierre. |
+| Conclusiones consolidadas | Pesos explícitos por muestras e influencia efectiva aproximada son distintos; trabajo desigual puede desplazar un punto fijo bajo condiciones, sin cambiar necesariamente el óptimo. | Derivaciones propias del informe, no teoremas de McMahan ni novedad reivindicada. IID no implica objetivos empíricos exactamente iguales. |
+| Participación y métricas | Alternativas parciales caracterizadas y texto de FedSGD favorable a la normalización participante; implementación histórica todavía pendiente. Rondas y cálculos de minibatches no son FLOPs ni tiempo. | No fijar una convención histórica no verificada ni inferir aceleración temporal equivalente. |
+| Recomendaciones, no decisiones definitivas | Se conservan las propuestas anteriores; se concretan C=1 inicial, parcial posterior justificada y diseño 2x2 IID/non-IID × trabajo igual/desigual. Presupuestos, tiempo hasta calidad, semillas, repeticiones e incertidumbre siguen como criterios candidatos. | Separar capacidad, volumen, distribución y pasos; detalles en §§12 y 16.4 de la nota. Protocolo no aprobado. |
+| Evaluación y continuidad | Revisiones externas 9,6/10 del informe y 9,8/10 de la propuesta; autoevaluación individual pendiente. Día 18 dedicado a FedProx, con actualización de matriz tras revisión. | Sin aprendizaje personal certificado, implementación, reproducción ni validación metodológica del tutor. Sin staging, commit o push; requieren autorización posterior. |
+
+Se mantienen pendientes calibración temporal, factibilidad CPU, protocolo, baselines y contribución. Las autorizaciones de versionado de jornadas anteriores no se extienden a esta.
