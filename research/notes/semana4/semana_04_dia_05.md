@@ -514,4 +514,6 @@ La **p. 10 del PDF de planificación v2.1**, consultada en la copia local fuera 
 
 ### 20.5. Verificación del cierre
 
-Se cerró la documentación usando como base el commit del día 19, `69a83ebd0c0f726b66ac9f4ab0cae79e7bf06a1e`. La memoria, decisiones y preguntas enlazan este registro. La matriz y el BibTeX ya aprobados, el alcance y las notas previas se conservaron. Se verificaron por separado los cambios con seguimiento y esta nota nueva. El cierre queda pendiente de autorización para staging, commit y push.
+Se cerró la documentación usando como base el commit del día 19, `69a83ebd0c0f726b66ac9f4ab0cae79e7bf06a1e`. La memoria, decisiones y preguntas enlazan este registro. La matriz y el BibTeX ya aprobados, el alcance y las notas previas se conservaron. Se verificaron por separado los cambios con seguimiento y esta nota nueva. En esa fase, el cierre quedó pendiente de autorización para staging, commit y push.
+
+**Actualización de trazabilidad del día 21 (07/12/2026):** el cierre de semana 4 se publicó posteriormente en `fc04967129ba165f01e7f96dfd2b92c59f73fb0a`, confirmado en Git al iniciar semana 5. Los estados de las fases previas se conservan como históricos. La continuidad actual está en la [nota del día 21](../semana5/semana_05_dia_01.md); esta precisión no altera el contenido científico aprobado ni autoriza el versionado del día 21.

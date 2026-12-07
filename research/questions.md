@@ -21,7 +21,7 @@
 
 **Prioridad de la consulta:** 1, 2 y 3 fijan el alcance y la naturaleza del TFG; 4 y 5 determinan opciones metodológicas.
 
-**Seguimiento previsto:** 07/12/2026, mantenido al documentar el día 11 realizado el 30/11/2026. Esta fecha no acredita envío, reunión confirmada ni respuesta del tutor; el envío originalmente previsto para el 30/11 conserva el estado histórico anterior.
+**Seguimiento actualizado al día 21:** el estudiante confirma el envío del seguimiento el **07/12/2026**. No se ha consultado el mensaje ni se acredita que reproduzca literalmente las cinco preguntas; siguen siendo la referencia preparada. Respuesta y validación pendientes. El envío previsto para el 30/11 conserva su estado histórico; próximo seguimiento previsto 21/12/2026, sin reunión confirmada.
 
 ## Cuestiones técnicas para la revisión bibliográfica y el diseño
 
@@ -135,3 +135,19 @@ La [nota del día 20](notes/semana4/semana_04_dia_05.md), §§15, 17 y 18, conse
 | Reproducción | Averiguar el redondeo de los ensayos principales de FedEff y qué costes de inicialización se contabilizaron. Identificar la revisión exacta del código de FedBalancer y aclarar umbrales, cadencia de evaluación y ejecuciones que no alcanzaron el objetivo. |
 
 Continúan pendientes las autoevaluaciones individuales, implementación, reproducción experimental, factibilidad en CPU, calibración temporal, selección definitiva de baselines, protocolo, contribución y validación del tutor. El seguimiento del 07/12/2026 sigue sin envío ni respuesta acreditados; el plan prevé el siguiente seguimiento el 21/12/2026.
+
+## Actualización del día 21 — 07/12/2026
+
+El estado anterior corresponde al cierre de semana 4. Ahora el estudiante confirma seguimiento enviado el 07/12, con respuesta y validación pendientes. La [nota del día 21](notes/semana5/semana_05_dia_01.md), §§5–15, registra diez candidatos y seis incorporaciones selectivas. Las fichas no son estudios técnicos completos. Zeng y FedaGrac son las lecturas del día 2.
+
+| Cuestión existente | Precisión pendiente tras el cribado |
+|---|---|
+| Antecedente directo | Zeng ya combina asignación temporal y FedNova. ¿Qué evalúa del sistema federado, además del predictor, y cómo resuelve cero épocas, redondeo y red? No reivindicar la combinación básica como original. |
+| Corrección de actualizaciones | ¿Cómo separar calibración de FedaGrac, aproximación de FedLGA y normalización de FedNova bajo participantes, trabajo, escala y ajuste comparables? Auditar estados, garantías y costes antes de implementar. |
+| Participación y consistencia | ¿Qué información exige FedACS sobre solver y entrega, cómo se estima y qué pasa con estimaciones imperfectas o correlación capacidad–datos? |
+| Unidades y temporalidad | ¿Cómo comparar minibatches/capas de ADEL-FL con pasos completos? ¿Qué pesos agrega TALLOP? Distinguir cómputo acumulado, cronometraje de plataforma y tiempos modelados; fijar umbrales, evaluación y objetivos no alcanzados. |
+| Trazabilidad | Confirmar existencia del PDF de Zeng antes de su lectura técnica y versiones exactas de adjuntos locales antes de estudiar cada artículo. Registrar discrepancia de título FedACS v4 y versiones ADEL-FL v2/TALLOP v1 en Zotero. Revisar desde Zotero la expresión matemática del abstract de FedACS y reexportar, sin editar BibTeX manualmente. Sus fuentes remotas están verificadas; el BibTeX no prueba los adjuntos. |
+
+La contribución, el protocolo, las semillas/repeticiones, la factibilidad CPU y la aprobación del tutor siguen abiertos. Mantener los cuatro candidatos secundarios de la nota para contraste posterior; la búsqueda selectiva no establece un vacío científico validado.
+
+**Cierre documental aceptado:** el usuario aprueba la auditoría del día 21 como APTO CON PENDIENTES DOCUMENTADOS (0 críticas, 0 importantes, 3 menores). La respuesta del tutor y la validación científica continúan pendientes. Las anclas de puntuación y la conservación de parámetros/IDs se incorporan como mejoras para futuras evaluaciones y búsquedas, sin reconstruir resultados históricos no conservados; detalle en §§8.1 y 17 de la nota. La próxima jornada se dedica a Zeng y FedaGrac, con verificación previa de adjuntos.

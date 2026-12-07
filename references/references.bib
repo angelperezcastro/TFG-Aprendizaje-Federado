@@ -7,6 +7,41 @@
   isbn = {978-1-68173-698-3}
 }
 
+@misc{anadaTALLOPJointOptimization2026,
+  title = {{{TALLOP}}: {{Joint Optimization}} of {{Local Training}} and {{Communication Compression}} for {{Time-Constrained Federated Learning}}},
+  shorttitle = {{{TALLOP}}},
+  author = {Anada, Honoka and Ou, Yafei and {Takamaeda-Yamazaki}, Shinya},
+  year = 2026,
+  month = oct,
+  number = {arXiv:2610.22996},
+  eprint = {2610.22996},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2610.22996},
+  url = {http://arxiv.org/abs/2610.22996},
+  urldate = {2026-12-07},
+  abstract = {Minimizing the wall-clock time required to reach a target accuracy is crucial in federated learning (FL), where many applications require frequent model updates as data distributions evolve over time. Nevertheless, in heterogeneous environments, slow clients with limited computational and communication capabilities can delay global synchronization, forcing faster clients to wait and increasing the overall training time. To mitigate this straggler effect, recent studies have introduced per-round time constraints and adapted client workloads within the available time. However, these approaches primarily focus on local computation, whereas communication can become a major bottleneck in communication-limited environments, motivating the joint optimization of training workload and communication compression. Although previous studies have explored such joint optimization, determining an effective training--communication balance under a fixed per-round time budget remains challenging, as the resulting model performance depends on both training progress and compression-induced degradation. We therefore propose TALLOP, which jointly optimizes the local training workload and communication compression under per-round time constraints. TALLOP predicts the training loss achievable under different computation budgets from the early-stage mini-batch loss trajectory (LENS), and estimates the degradation caused by communication compression using a compression-error model (CLEN). TALLOP combines these predictions to select the training-communication allocation that minimizes the post-compression loss under the given round time constraint. Experiments in heterogeneous FL environments show that TALLOP generally achieves competitive or improved time-to-accuracy compared with approaches that optimize only local training or neither, although the benefit over training-only adaptation depends on the setting.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Distributed Parallel and Cluster Computing,Computer Science - Machine Learning}
+}
+
+@misc{gorenAdaptiveDeadlineBatch2026,
+  title = {Adaptive {{Deadline}} and {{Batch Layered Synchronized Federated Learning}}},
+  author = {Goren, Asaf and Lang, Natalie and Shlezinger, Nir and Cohen, Alejandro},
+  year = 2026,
+  month = mar,
+  number = {arXiv:2505.23973},
+  eprint = {2505.23973},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2505.23973},
+  url = {http://arxiv.org/abs/2505.23973},
+  urldate = {2026-12-07},
+  abstract = {Federated learning (FL) enables collaborative model training across distributed edge devices while preserving data privacy, and typically operates in a round-based synchronous manner. However, synchronous FL suffers from latency bottlenecks due to device heterogeneity, where slower clients (stragglers) delay or degrade global updates. Prior solutions, such as fixed deadlines, client selection, and layer-wise partial aggregation, alleviate the effect of stragglers, but treat round timing and local workload as static parameters, limiting their effectiveness under strict time constraints. We propose ADEL-FL, a novel framework that jointly optimizes per-round deadlines and user-specific batch sizes for layer-wise aggregation. Our approach formulates a constrained optimization problem minimizing the expected L2 distance to the global optimum under total training time and global rounds. We provide a convergence analysis under exponential compute models and prove that ADEL-FL yields unbiased updates with bounded variance. Extensive experiments demonstrate that ADEL-FL outperforms alternative methods in both convergence rate and final accuracy under heterogeneous conditions.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Machine Learning}
+}
+
 @inproceedings{liFederatedOptimizationHeterogeneous2020,
   title = {Federated {{Optimization}} in {{Heterogeneous Networks}}},
   booktitle = {Proceedings of {{Machine Learning}} and {{Systems}}},
@@ -20,6 +55,23 @@
   urldate = {2026-12-02},
   archiveprefix = {arXiv},
   langid = {english}
+}
+
+@article{liFedLGASystemHeterogeneityFederated2024,
+  title = {{{FedLGA}}: {{Toward System-Heterogeneity}} of {{Federated Learning}} via {{Local Gradient Approximation}}},
+  shorttitle = {{{FedLGA}}},
+  author = {Li, Xingyu and Qu, Zhe and Tang, Bo and Lu, Zhuo},
+  year = 2024,
+  month = jan,
+  journal = {IEEE Transactions on Cybernetics},
+  volume = {54},
+  number = {1},
+  pages = {401--414},
+  issn = {2168-2267, 2168-2275},
+  doi = {10.1109/TCYB.2023.3247365},
+  url = {https://ieeexplore.ieee.org/document/10063977/},
+  urldate = {2026-12-07},
+  copyright = {https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html}
 }
 
 @article{luzonTutorialFederatedLearning2024,
@@ -118,5 +170,57 @@
   url = {https://dl.acm.org/doi/10.1145/3498361.3538917},
   urldate = {2026-12-07},
   isbn = {978-1-4503-9185-6},
+  langid = {english}
+}
+
+@misc{wengHeterogeneityAwareClientSampling2026,
+  title = {Heterogeneity-{{Aware Client Sampling}} for {{Optimal}} and {{Efficient Federated Learning}}},
+  author = {Weng, Shudi and Ren, Chao and Xiao, Ming and Skoglund, Mikael},
+  year = 2026,
+  month = oct,
+  number = {arXiv:2505.11304},
+  eprint = {2505.11304},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2505.11304},
+  url = {http://arxiv.org/abs/2505.11304},
+  urldate = {2026-12-07},
+  abstract = {Federated learning (FL) commonly involves clients with diverse communication and computational capabilities. Such heterogeneity can significantly distort the optimization dynamics and lead to objective inconsistency, where the global model converges to an incorrect stationary point potentially far from the pursued optimum. Despite its critical impact, the joint effect of communication and computation heterogeneity has remained largely unexplored, due to the intrinsic complexity of their interaction. In this paper, we reveal the fundamentally distinct mechanisms through which heterogeneous communication and computation drive inconsistency in FL. To the best of our knowledge, this is the first unified theoretical analysis of general heterogeneous FL, offering a principled understanding of how these two forms of heterogeneity jointly distort the optimization trajectory under arbitrary choices of local solvers. Motivated by these insights, we propose Federated Heterogeneity-Aware Client Sampling, FedACS, a universal method to eliminate all types of objective inconsistency. We theoretically prove that FedACS converges to the correct optimum at a rate of \$O(1/\textbackslash sqrt\textbraceleft R\textbraceright )\$, even in dynamic heterogeneous environments. Extensive experiments across multiple datasets show that FedACS outperforms state-of-the-art and category-specific baselines by 4.3\%-36\%, while reducing communication costs by 22\%-89\% and computation loads by 14\%-105\%, respectively.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning}
+}
+
+@article{wuDeteriorationAccelerationCalibration2023,
+  title = {From {{Deterioration}} to {{Acceleration}}: {{A Calibration Approach}} to {{Rehabilitating Step Asynchronism}} in {{Federated Optimization}}},
+  shorttitle = {From {{Deterioration}} to {{Acceleration}}},
+  author = {Wu, Feijie and Guo, Song and Wang, Haozhao and Zhang, Haobo and Qu, Zhihao and Zhang, Jie and Liu, Ziming},
+  year = 2023,
+  month = may,
+  journal = {IEEE Transactions on Parallel and Distributed Systems},
+  volume = {34},
+  number = {5},
+  pages = {1548--1559},
+  issn = {1045-9219, 1558-2183, 2161-9883},
+  doi = {10.1109/TPDS.2023.3250513},
+  url = {https://ieeexplore.ieee.org/document/10070571/},
+  urldate = {2026-12-07},
+  copyright = {https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html}
+}
+
+@article{zengLocalEpochsInefficiency2022,
+  title = {Local {{Epochs Inefficiency Caused}} by {{Device Heterogeneity}} in {{Federated Learning}}},
+  author = {Zeng, Yan and Wang, Xin and Yuan, Junfeng and Zhang, Jilin and Wan, Jian},
+  editor = {Xiong, Jinbo},
+  year = 2022,
+  month = jan,
+  journal = {Wireless Communications and Mobile Computing},
+  volume = {2022},
+  number = {1},
+  pages = {6887040},
+  issn = {1530-8669, 1530-8677},
+  doi = {10.1155/2022/6887040},
+  url = {https://onlinelibrary.wiley.com/doi/10.1155/2022/6887040},
+  urldate = {2026-12-07},
+  abstract = {Federated learning is a new framework of machine learning, it trains models locally on multiple clients and then uploads local models to the server for model aggregation iteratively until the model converges. In most cases, the local epochs of all clients are set to the same value in federated learning. In practice, the clients are usually heterogeneous, which leads to the inconsistent training speed of clients. The faster clients will remain idle for a long time to wait for the slower clients, which prolongs the model training time. As the time cost of clients' local training can reflect the clients' training speed, and it can be used to guide the dynamic setting of local epochs, we propose a method based on deep learning to predict the training time of models on heterogeneous clients. First, a neural network is designed to extract the influence of different model features on training time. Second, we propose a dimensionality reduction rule to extract the key features which have a great impact on training time based on the influence of model features. Finally, we use the key features extracted by the dimensionality reduction rule to train the time prediction model. Our experiments show that, compared with the current prediction method, our method reduces 30\% of model features and 25\% of training data for the convolutional layer, 20\% of model features and 20\% of training data for the dense layer, while maintaining the same level of prediction error.},
   langid = {english}
 }
