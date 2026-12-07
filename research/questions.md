@@ -122,3 +122,16 @@ La comparación de [FedAvg](notes/semana4/semana_04_dia_02.md), [FedProx](notes/
 **Pendientes de FedNova.** Precisar el muestreo de los experimentos sintéticos, cero pasos, extracciones repetidas, escala dependiente de la selección y discretización de presupuestos aleatorios. Verificar semillas, checkpoints y correspondencia del código público con ejecuciones históricas. Quedan abiertas las cotas para solvers generales y el telescopado con escala variable. La comprobación de (69) y (142) queda acotada a la auditoría técnica de §6.6 y no se eleva a prioridad de investigación.
 
 **Pendientes científicos y académicos.** Autoevaluación individual, implementación, reproducción experimental, factibilidad en CPU, calibración temporal, selección de baselines, protocolo, validación metodológica del tutor y contribución definitiva. El seguimiento del tutor del 07/12/2026 sigue sin envío o respuesta acreditados.
+
+## Seguimiento tras el cierre de la semana 4 — 07/12/2026, día 20
+
+La [nota del día 20](notes/semana4/semana_04_dia_05.md), §§15, 17 y 18, conserva el antecedente directo y las cinco preguntas abiertas. La orientación sigue siendo el compromiso entre trabajo local, consistencia del objetivo y tiempo hasta calidad.
+
+| Prioridad preliminar | Cuestión por resolver |
+|---|---|
+| Antecedente directo | Revisión formal de Zeng et al. (2022), DOI `10.1155/2022/6887040`. El §3.4, la ec. (12) y el algoritmo 2 ya combinan predicción temporal, asignación individual de épocas y FedNova. Distinguir esa propuesta de la evaluación del predictor en §4. |
+| Asignación y normalización | Precisar literatura que combina presupuestos temporales con normalización y escala global adaptativa, y estudiar capacidad dinámica, deriva residual y participación informativa. Mantener como candidatos FedaGrac, FedShuffle, ADEL-FL y los restantes del §9 de la nota. |
+| Comparabilidad | Examinar el efecto de correlacionar capacidad y datos, y cómo seleccionar y aceptar actualizaciones bajo presupuestos controlados. La evidencia disponible en tiempo hasta calidad distingue perfiles sintéticos, trazas y banco físico. Los criterios provisionales se registran en [decisiones](decisions.md). |
+| Reproducción | Averiguar el redondeo de los ensayos principales de FedEff y qué costes de inicialización se contabilizaron. Identificar la revisión exacta del código de FedBalancer y aclarar umbrales, cadencia de evaluación y ejecuciones que no alcanzaron el objetivo. |
+
+Continúan pendientes las autoevaluaciones individuales, implementación, reproducción experimental, factibilidad en CPU, calibración temporal, selección definitiva de baselines, protocolo, contribución y validación del tutor. El seguimiento del 07/12/2026 sigue sin envío ni respuesta acreditados; el plan prevé el siguiente seguimiento el 21/12/2026.
