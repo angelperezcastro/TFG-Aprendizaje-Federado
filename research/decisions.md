@@ -172,3 +172,7 @@ La [nota del día 23](notes/semana5/semana_05_dia_03.md) registra los estudios a
 ## 08/12/2026 — día 24, cierre documental
 
 La [nota del día 24](notes/semana5/semana_05_dia_04.md) conserva A y B como controles, prioriza explorar C, E y F y mantiene D como alternativa. FedCompass queda como antecedente secundario. Auditoría **APTO CON PENDIENTES DOCUMENTADOS** tras resolver tres incidencias menores. 24 de 121 jornadas cerradas documentalmente (19,83 %). Día 24 realizado el 08/12/2026, planificado para el 24/12/2026, con 16 días de adelanto. Contribución y protocolo pendientes.
+
+## 08/12/2026 — cierre documental del día 25 y la semana 5
+
+Registrar SCAFFOLD como revisión dirigida y sustituir las fichas indirectas por FedCS y AdaComm. Retirar FedAsync del escenario principal con su trazabilidad conservada. TALLOP queda en lectura selectiva, FedEff en exploratoria y FedCompass como antecedente externo. Yang y Luzón se mantienen en BibTeX. La [nota del día 25](notes/semana5/semana_05_dia_05.md) conserva el detalle y el balance semanal. Mantener A y B como comparadores, C, E y F como prioridades provisionales y D como alternativa. Cierre **APTO CON PENDIENTES DOCUMENTADOS** tras corregir las tres incidencias menores. Cinco semanas y 25/121 jornadas cerradas (20,66 %). Fecha real 08/12/2026, planificada 25/12/2026, con 17 días de adelanto. Contribución definitiva, originalidad, protocolo y validación del tutor pendientes.

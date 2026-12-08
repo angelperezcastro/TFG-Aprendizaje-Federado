@@ -1,6 +1,6 @@
 # Entorno de Codex y planificación diaria — TFG (versión 2.1)
 
-**Actualización:** 08/12/2026, semana 5, día 4. La [nota del día 24](research/notes/semana5/semana_05_dia_04.md) documenta FedACS, FedLGA y FedShuffleGen y queda cerrada con veredicto **APTO CON PENDIENTES DOCUMENTADOS**. La [nota del día 23](research/notes/semana5/semana_05_dia_03.md) documenta FedBalancer y ADEL-FL y queda cerrada con veredicto **APTO CON PENDIENTES DOCUMENTADOS**. La [nota del día 22](research/notes/semana5/semana_05_dia_02.md) documenta los estudios técnicos asistidos de Zeng y FedaGrac. El día 21 está publicado en `109cb90`; el día 22 queda cerrado con veredicto **APTO CON PENDIENTES DOCUMENTADOS**. Sin experimentos propios ni contribución aprobada.
+**Actualización:** 08/12/2026, semana 5, día 5. La [nota del día 25](research/notes/semana5/semana_05_dia_05.md) reúne la consolidación bibliográfica, el balance semanal y las preguntas para el tutor. El [borrador del estado del arte](research/notes/semana5/estado_del_arte_borrador.md) queda preparado para revisión e integración en la plantilla académica. El día 25 y la semana 5 quedan cerrados documentalmente con veredicto **APTO CON PENDIENTES DOCUMENTADOS**.
 
 La semana 3 (día 11) se inicia el **30/11/2026**, adelantada respecto al **07/12/2026** previsto originalmente. Los documentos existentes acreditan avances documentales; no certifican por sí solos lecturas, autoevaluaciones ni aprendizaje personal completados. Las horas del plan no son horas reales registradas.
 
@@ -20,9 +20,9 @@ El calendario base conserva 25 semanas, 121 jornadas previstas y 363 horas hasta
 
 - La consolidación de `research/notes/semana2/semana_02_dia_05.md` distingue fundamentos, ejercicios didácticos y lecturas pendientes.
 - `research/notes/semana2/fundamentos_memoria_borrador.md` es un borrador provisional, pendiente de revisión personal e integración en la plantilla LaTeX; esta no está en el repositorio.
-- [BibTeX](references/references.bib) y [matriz](research/papers/literature-matrix.csv) contienen 18 entradas y 18 registros, respectivamente, con 15 claves comunes. La matriz conserva 15 columnas. El día 24 incorpora dos estudios técnicos y cuatro antecedentes.
-- 24 de 121 jornadas cerradas documentalmente (19,83 %). Día 24 realizado el 08/12/2026, planificado para el 24/12/2026, con 16 días de adelanto. El recuento refleja cobertura documental. El tablero de GitHub sigue abierto.
-- Seguimiento al tutor enviado el 07/12/2026, según confirmación del estudiante; respuesta y validación científica pendientes. Alcance definitivo, contribución, baselines, framework y protocolo siguen abiertos. El día 25 prevé cerrar la matriz, redactar el estado del arte y preparar preguntas para el tutor.
+- [BibTeX](references/references.bib) y [matriz](research/papers/literature-matrix.csv) contienen 20 entradas y 18 registros, respectivamente, con 18 claves comunes. La matriz tiene 15 columnas y reúne nueve estudios técnicos, cinco revisiones dirigidas y cuatro lecturas selectivas o exploratorias.
+- 25 de 121 jornadas cerradas documentalmente (20,66 %), con cinco semanas cerradas. Día 25 realizado el 08/12/2026, planificado para el 25/12/2026, con 17 días de adelanto. El tablero de GitHub sigue abierto.
+- Seguimiento al tutor enviado el 07/12/2026, según confirmación del estudiante. Las siete preguntas del día 25 están preparadas, sin envío ni respuesta. Siguen pendientes la respuesta al seguimiento, la contribución definitiva, el protocolo, la factibilidad, la reproducción y la autoevaluación personal.
 - OpenAlex y arXiv se utilizaron para la revisión selectiva. CUA pudo observar Zotero, pero la importación automática se detuvo sin modificar la biblioteca por control no fiable; se mantiene la importación manual y no se añadirá Zotero MCP en esta fase. Verificados en el día 22 el PDF editorial de Zeng y el preprint v2 de FedaGrac.
 
 ## Seguridad

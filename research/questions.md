@@ -163,3 +163,7 @@ Quedan por verificar el commit y el coste inicial de FLASH, la simetría de ADEL
 ## 08/12/2026 — pendientes tras el cierre del día 24
 
 La [nota del día 24](notes/semana5/semana_05_dia_04.md) localiza la escala, los supuestos de entrega y la prueba de FedACS, la interfaz de gradiente de FedLGA y el caso de cero pasos en FedShuffleGen. Quedan por contrastar el CV con desacuerdo entre direcciones, la sensibilidad a errores de predicción con trabajo observado o estimado en el normalizador y la factibilidad, reproducción y protocolo. Autoevaluación personal y respuesta del tutor pendientes.
+
+## 08/12/2026 — preguntas preparadas en el día 25
+
+Las [siete preguntas para el tutor](notes/semana5/semana_05_dia_05.md#4-preguntas-preparadas-para-el-tutor) tratan el tipo de contribución, la normalización adaptativa, la robustez de las predicciones, el diseño factorial, los baselines, el reloj virtual en CPU y el alcance mínimo del protocolo. Están preparadas, sin envío ni respuesta. Sigue pendiente la respuesta al seguimiento enviado el 07/12/2026. También quedan pendientes la factibilidad, la reproducción, la autoevaluación personal y la integración del borrador en la plantilla académica.
