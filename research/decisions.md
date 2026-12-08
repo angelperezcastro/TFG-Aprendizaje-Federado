@@ -193,3 +193,9 @@ La auditoría focalizada frente a `1013e5a` confirma las fórmulas y los ejemplo
 La [nota del día 28](notes/semana6/semana_06_dia_03.md), previsto para el 30/12/2026, distingue la identidad de pesos de E de su contraste de sesgo vectorial. Para F formula el efecto de asignación a tiempo común y la interacción bilateral por bloque. Recoge variables, amenazas y controles para revisión. La elección de candidata y el protocolo siguen pendientes.
 
 La auditoría focalizada del 08/12/2026 concluye **APTO CON PENDIENTES DOCUMENTADOS** y cierra documentalmente la jornada 28. Se incorporaron dos precisiones menores sobre inferencia en muestras finitas y comparaciones múltiples. La prioridad científica sigue siendo provisional.
+
+## 08/12/2026 — día 29, exploración provisional de E
+
+La [nota del día 29](notes/semana6/semana_06_dia_04.md), previsto para el 31/12/2026, desarrolla E con exponente uno. Documenta cuándo se compensan errores de trabajo y entrega, cómo aparece el sesgo por entrega informativa y qué controla el oráculo. Las propiedades quedan como controles analíticos para revisión. La elección definitiva sigue pendiente.
+
+La auditoría focalizada del 08/12/2026 concluye **APTO CON PENDIENTES DOCUMENTADOS** y cierra documentalmente la jornada 29. Se verificaron las cuatro propiedades y se precisaron la intersección de fronteras y la cancelación vectorial entre clientes. Continúan pendientes la validación con el tutor y el protocolo experimental.
