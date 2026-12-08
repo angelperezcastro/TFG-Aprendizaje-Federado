@@ -159,3 +159,7 @@ Resuelta la identificación local de ambos PDF y caracterizados los mecanismos e
 ## 08/12/2026 — pendientes tras el cierre del día 23
 
 Quedan por verificar el commit y el coste inicial de FLASH, la simetría de ADEL-FL con lotes enteros y la factibilidad CPU. La [nota del día 23](notes/semana5/semana_05_dia_03.md) conserva los detalles. Sigue pendiente la respuesta del tutor y la autoevaluación personal.
+
+## 08/12/2026 — pendientes tras el cierre del día 24
+
+La [nota del día 24](notes/semana5/semana_05_dia_04.md) localiza la escala, los supuestos de entrega y la prueba de FedACS, la interfaz de gradiente de FedLGA y el caso de cero pasos en FedShuffleGen. Quedan por contrastar el CV con desacuerdo entre direcciones, la sensibilidad a errores de predicción con trabajo observado o estimado en el normalizador y la factibilidad, reproducción y protocolo. Autoevaluación personal y respuesta del tutor pendientes.

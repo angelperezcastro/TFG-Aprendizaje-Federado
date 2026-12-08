@@ -42,6 +42,24 @@
   keywords = {Computer Science - Machine Learning}
 }
 
+@misc{horvathFedShuffleRecipesBetter2022,
+  title = {{{FedShuffle}}: {{Recipes}} for {{Better Use}} of {{Local Work}} in {{Federated Learning}}},
+  shorttitle = {{{FedShuffle}}},
+  author = {Horv{\'a}th, Samuel and Sanjabi, Maziar and Xiao, Lin and Richt{\'a}rik, Peter and Rabbat, Michael},
+  year = 2022,
+  month = sep,
+  number = {arXiv:2204.13169},
+  eprint = {2204.13169},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2204.13169},
+  url = {http://arxiv.org/abs/2204.13169},
+  urldate = {2026-12-08},
+  abstract = {The practice of applying several local updates before aggregation across clients has been empirically shown to be a successful approach to overcoming the communication bottleneck in Federated Learning (FL). Such methods are usually implemented by having clients perform one or more epochs of local training per round while randomly reshuffling their finite dataset in each epoch. Data imbalance, where clients have different numbers of local training samples, is ubiquitous in FL applications, resulting in different clients performing different numbers of local updates in each round. In this work, we propose a general recipe, FedShuffle, that better utilizes the local updates in FL, especially in this regime encompassing random reshuffling and heterogeneity. FedShuffle is the first local update method with theoretical convergence guarantees that incorporates random reshuffling, data imbalance, and client sampling - features that are essential in large-scale cross-device FL. We present a comprehensive theoretical analysis of FedShuffle and show, both theoretically and empirically, that it does not suffer from the objective function mismatch that is present in FL methods that assume homogeneous updates in heterogeneous FL setups, such as FedAvg (McMahan et al., 2017). In addition, by combining the ingredients above, FedShuffle improves upon FedNova (Wang et al., 2020), which was previously proposed to solve this mismatch. Similar to Mime (Karimireddy et al., 2020), we show that FedShuffle with momentum variance reduction (Cutkosky \& Orabona, 2019) improves upon non-local methods under a Hessian similarity assumption.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Distributed Parallel and Cluster Computing,Computer Science - Machine Learning,Mathematics - Optimization and Control,Statistics - Machine Learning}
+}
+
 @inproceedings{liFederatedOptimizationHeterogeneous2020,
   title = {Federated {{Optimization}} in {{Heterogeneous Networks}}},
   booktitle = {Proceedings of {{Machine Learning}} and {{Systems}}},
@@ -74,6 +92,21 @@
   copyright = {https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html}
 }
 
+@inproceedings{luoTacklingSystemStatistical2022,
+  title = {Tackling {{System}} and {{Statistical Heterogeneity}} for {{Federated Learning}} with {{Adaptive Client Sampling}}},
+  booktitle = {{{IEEE INFOCOM}} 2022 - {{IEEE Conference}} on {{Computer Communications}}},
+  author = {Luo, Bing and Xiao, Wenli and Wang, Shiqiang and Huang, Jianwei and Tassiulas, Leandros},
+  year = 2022,
+  month = may,
+  pages = {1739--1748},
+  issn = {2641-9874},
+  doi = {10.1109/INFOCOM48880.2022.9796935},
+  url = {https://ieeexplore.ieee.org/document/9796935},
+  urldate = {2026-12-08},
+  abstract = {Federated learning (FL) algorithms usually sample a fraction of clients in each round (partial participation) when the number of participants is large and the server's communication bandwidth is limited. Recent works on the convergence analysis of FL have focused on unbiased client sampling, e.g., sampling uniformly at random, which suffers from slow wall-clock time for convergence due to high degrees of system heterogeneity and statistical heterogeneity. This paper aims to design an adaptive client sampling algorithm that tackles both system and statistical heterogeneity to minimize the wall-clock convergence time. We obtain a new tractable convergence bound for FL algorithms with arbitrary client sampling probabilities. Based on the bound, we analytically establish the relationship between the total learning time and sampling probabilities, which results in a non-convex optimization problem for training time minimization. We design an efficient algorithm for learning the unknown parameters in the convergence bound and develop a low-complexity algorithm to approximately solve the non-convex problem. Experimental results from both hardware prototype and simulation demonstrate that our proposed sampling scheme significantly reduces the convergence time compared to several baseline sampling schemes. Notably, our scheme in hardware prototype spends 73\% less time than the uniform sampling baseline for reaching the same target loss.},
+  keywords = {Adaptive systems,Approximation algorithms,Collaborative work,Minimization,Probability,Prototypes,Training}
+}
+
 @article{luzonTutorialFederatedLearning2024,
   title = {A {{Tutorial}} on {{Federated Learning}} from {{Theory}} to {{Practice}}: {{Foundations}}, {{Software Frameworks}}, {{Exemplary Use Cases}}, and {{Selected Trends}}},
   shorttitle = {A {{Tutorial}} on {{Federated Learning}} from {{Theory}} to {{Practice}}},
@@ -88,6 +121,20 @@
   doi = {10.1109/JAS.2024.124215},
   url = {https://ieeexplore.ieee.org/document/10475194/},
   urldate = {2026-11-24},
+  langid = {english}
+}
+
+@article{mitraLinearConvergenceFederated2021,
+  title = {Linear {{Convergence}} in {{Federated Learning}}: {{Tackling Client Heterogeneity}} and {{Sparse Gradients}}},
+  shorttitle = {Linear {{Convergence}} in {{Federated Learning}}},
+  author = {Mitra, Aritra and Jaafar, Rayana and Pappas, George J. and Hassani, Hamed},
+  year = 2021,
+  month = dec,
+  journal = {Advances in Neural Information Processing Systems},
+  volume = {34},
+  pages = {14606--14619},
+  url = {https://proceedings.neurips.cc/paper_files/paper/2021/hash/7a6bda9ad6ffdac035c752743b7e9d0e-Abstract.html?utm_source=chatgpt.com},
+  urldate = {2026-12-08},
   langid = {english}
 }
 
@@ -171,6 +218,23 @@
   urldate = {2026-12-07},
   isbn = {978-1-4503-9185-6},
   langid = {english}
+}
+
+@misc{wangLightweightMethodTackling2024,
+  title = {A {{Lightweight Method}} for {{Tackling Unknown Participation Statistics}} in {{Federated Averaging}}},
+  author = {Wang, Shiqiang and Ji, Mingyue},
+  year = 2024,
+  month = apr,
+  number = {arXiv:2306.03401},
+  eprint = {2306.03401},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2306.03401},
+  url = {http://arxiv.org/abs/2306.03401},
+  urldate = {2026-12-08},
+  abstract = {In federated learning (FL), clients usually have diverse participation statistics that are unknown a priori, which can significantly harm the performance of FL if not handled properly. Existing works aiming at addressing this problem are usually based on global variance reduction, which requires a substantial amount of additional memory in a multiplicative factor equal to the total number of clients. An important open problem is to find a lightweight method for FL in the presence of clients with unknown participation rates. In this paper, we address this problem by adapting the aggregation weights in federated averaging (FedAvg) based on the participation history of each client. We first show that, with heterogeneous participation statistics, FedAvg with non-optimal aggregation weights can diverge from the optimal solution of the original FL objective, indicating the need of finding optimal aggregation weights. However, it is difficult to compute the optimal weights when the participation statistics are unknown. To address this problem, we present a new algorithm called FedAU, which improves FedAvg by adaptively weighting the client updates based on online estimates of the optimal weights without knowing the statistics of client participation. We provide a theoretical convergence analysis of FedAU using a novel methodology to connect the estimation error and convergence. Our theoretical results reveal important and interesting insights, while showing that FedAU converges to an optimal solution of the original objective and has desirable properties such as linear speedup. Our experimental results also verify the advantage of FedAU over baseline methods with various participation patterns.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Distributed Parallel and Cluster Computing,Computer Science - Information Theory,Computer Science - Machine Learning,Mathematics - Optimization and Control,Statistics - Machine Learning}
 }
 
 @misc{wengHeterogeneityAwareClientSampling2026,

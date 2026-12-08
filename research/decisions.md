@@ -168,3 +168,7 @@ Registrar los dos estudios asistidos revisados y promover solo sus fichas en la 
 ## 08/12/2026 — día 23, cierre documental
 
 La [nota del día 23](notes/semana5/semana_05_dia_03.md) registra los estudios asistidos y los controles conceptuales. Distinguir reloj físico, virtual y cierre simulado. Auditoría **APTO CON PENDIENTES DOCUMENTADOS** tras corregir cuatro incidencias menores. 23 de 121 jornadas cerradas documentalmente (19,01 %). Día 23 realizado el 08/12/2026, planificado para el 23/12/2026, con 15 días de adelanto. Mantener el protocolo y la contribución pendientes.
+
+## 08/12/2026 — día 24, cierre documental
+
+La [nota del día 24](notes/semana5/semana_05_dia_04.md) conserva A y B como controles, prioriza explorar C, E y F y mantiene D como alternativa. FedCompass queda como antecedente secundario. Auditoría **APTO CON PENDIENTES DOCUMENTADOS** tras resolver tres incidencias menores. 24 de 121 jornadas cerradas documentalmente (19,83 %). Día 24 realizado el 08/12/2026, planificado para el 24/12/2026, con 16 días de adelanto. Contribución y protocolo pendientes.

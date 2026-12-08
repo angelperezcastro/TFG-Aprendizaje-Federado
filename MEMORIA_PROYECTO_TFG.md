@@ -66,7 +66,7 @@ El repositorio contiene `AGENTS.md` y cinco skills locales en `.agents/skills/`.
 - No modificar resultados por estética ni eliminar casos negativos sin causa técnica documentada.
 - Reutilizar instrucciones del tutor, su tutorial, libro y plantilla LaTeX como prioridades.
 
-## Estado actual (08/12/2026 — día 23 cerrado; historial de jornadas conservado)
+## Estado actual (08/12/2026 — día 24 cerrado; historial de jornadas conservado)
 
 - **Calendario:** la semana 3 se inicia el 30/11/2026 por indicación del usuario; su inicio originalmente planificado era el 07/12/2026. El adelanto documental no modifica por sí mismo los hitos ni acredita horas reales o aprendizaje personal completado.
 - **Semana 1:** cuatro apuntes en `research/notes/semana1/`, sobre fundamentos, heterogeneidad, FedAvg y consolidación. Antes de las correcciones documentales del 30/11 se comprobó que los cuatro conservaban el texto de sus versiones en Git, normalizando saltos de línea.
@@ -120,7 +120,9 @@ Consultar `research/scope.md`, `research/decisions.md` y `research/questions.md`
 
 **Día 23.** La [nota del día 23](research/notes/semana5/semana_05_dia_03.md) consolida FedBalancer y ADEL-FL. Android combina latencias físicas con cierres simulados. ADEL-FL requiere justificar la simetría con lotes enteros. Matriz de 14 registros con siete estudios técnicos. Auditoría **APTO CON PENDIENTES DOCUMENTADOS** tras corregir cuatro incidencias menores. Autoevaluación pendiente.
 
-**Cobertura documental actual.** 23 de 121 jornadas cerradas documentalmente (19,01 %). Día 23 realizado el 08/12/2026, planificado para el 23/12/2026, con 15 días de adelanto. Auditoría **APTO CON PENDIENTES DOCUMENTADOS**. La cobertura refleja jornadas documentadas. La tarea del tablero sigue abierta.
+**Día 24.** La [nota del día 24](research/notes/semana5/semana_05_dia_04.md) reúne FedACS, FedLGA y el contraste de FedShuffleGen. A y B son controles de sensibilidad. C, E y F tienen prioridad provisional y D queda como alternativa. Matriz y exportación con 18 entradas y 15 claves comunes. Auditoría **APTO CON PENDIENTES DOCUMENTADOS** tras resolver tres incidencias menores.
+
+**Cobertura documental actual.** 24 de 121 jornadas cerradas documentalmente (19,83 %). Día 24 realizado el 08/12/2026, planificado para el 24/12/2026, con 16 días de adelanto. Auditoría **APTO CON PENDIENTES DOCUMENTADOS**. La cobertura refleja jornadas documentadas. La tarea del tablero sigue abierta.
 
 ## Enmienda 2.1 — herramientas de calidad de IA (23/11/2026)
 - **15/01/2027:** activar skill propia `minimal-code`, inspirada en los principios de Ponytail: evitar sobreingeniería y dependencias redundantes preservando corrección, tests, seguridad y trazabilidad. El plugin oficial de Ponytail se evalúa tras inspección; todavía NO instalado.
