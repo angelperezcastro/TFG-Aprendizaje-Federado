@@ -25,6 +25,23 @@
   keywords = {Computer Science - Distributed Parallel and Cluster Computing,Computer Science - Machine Learning}
 }
 
+@inproceedings{behfarDataAvailabilityCoCorrelationMissing2026,
+  title = {Data-{{Availability Co-Correlation}}: {{A Missing Dimension}} in {{Fair Federated Learning}}},
+  shorttitle = {Data-{{Availability Co-Correlation}}},
+  booktitle = {Proceedings of the 24th {{Annual International Conference}} on {{Mobile Systems}}, {{Applications}} and {{Services Workshops}}},
+  author = {Behfar, Stefan and Mortier, Richard},
+  year = 2026,
+  month = jun,
+  pages = {263--268},
+  publisher = {ACM},
+  address = {University of Cambridge Cambridge United Kingdom},
+  doi = {10.1145/3812836.3814772},
+  url = {https://dl.acm.org/doi/10.1145/3812836.3814772},
+  urldate = {2026-12-08},
+  isbn = {979-8-4007-2712-2},
+  langid = {english}
+}
+
 @misc{gorenAdaptiveDeadlineBatch2026,
   title = {Adaptive {{Deadline}} and {{Batch Layered Synchronized Federated Learning}}},
   author = {Goren, Asaf and Lang, Natalie and Shlezinger, Nir and Cohen, Alejandro},
@@ -60,6 +77,24 @@
   keywords = {Computer Science - Distributed Parallel and Cluster Computing,Computer Science - Machine Learning,Mathematics - Optimization and Control,Statistics - Machine Learning}
 }
 
+@misc{jhunjhunwalaFedExPSpeedingFederated2023,
+  title = {{{FedExP}}: {{Speeding Up Federated Averaging}} via {{Extrapolation}}},
+  shorttitle = {{{FedExP}}},
+  author = {Jhunjhunwala, Divyansh and Wang, Shiqiang and Joshi, Gauri},
+  year = 2023,
+  month = mar,
+  number = {arXiv:2301.09604},
+  eprint = {2301.09604},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2301.09604},
+  url = {http://arxiv.org/abs/2301.09604},
+  urldate = {2026-12-08},
+  abstract = {Federated Averaging (FedAvg) remains the most popular algorithm for Federated Learning (FL) optimization due to its simple implementation, stateless nature, and privacy guarantees combined with secure aggregation. Recent work has sought to generalize the vanilla averaging in FedAvg to a generalized gradient descent step by treating client updates as pseudo-gradients and using a server step size. While the use of a server step size has been shown to provide performance improvement theoretically, the practical benefit of the server step size has not been seen in most existing works. In this work, we present FedExP, a method to adaptively determine the server step size in FL based on dynamically varying pseudo-gradients throughout the FL process. We begin by considering the overparameterized convex regime, where we reveal an interesting similarity between FedAvg and the Projection Onto Convex Sets (POCS) algorithm. We then show how FedExP can be motivated as a novel extension to the extrapolation mechanism that is used to speed up POCS. Our theoretical analysis later also discusses the implications of FedExP in underparameterized and non-convex settings. Experimental results show that FedExP consistently converges faster than FedAvg and competing baselines on a range of realistic FL datasets.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Machine Learning}
+}
+
 @inproceedings{liFederatedOptimizationHeterogeneous2020,
   title = {Federated {{Optimization}} in {{Heterogeneous Networks}}},
   booktitle = {Proceedings of {{Machine Learning}} and {{Systems}}},
@@ -89,6 +124,23 @@
   doi = {10.1109/TCYB.2023.3247365},
   url = {https://ieeexplore.ieee.org/document/10063977/},
   urldate = {2026-12-07},
+  copyright = {https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html}
+}
+
+@article{luoFedVecaFederatedVectorized2024,
+  title = {{{FedVeca}}: {{Federated Vectorized Averaging}} on {{Non-IID Data With Adaptive Bi-Directional Global Objective}}},
+  shorttitle = {{{FedVeca}}},
+  author = {Luo, Ping and Cheng, Jieren and Xiong, N. and Liu, Zhenhao and Wu, Jie},
+  year = 2024,
+  month = nov,
+  journal = {IEEE Transactions on Parallel and Distributed Systems},
+  volume = {35},
+  number = {11},
+  pages = {2102--2113},
+  issn = {1045-9219, 1558-2183, 2161-9883},
+  doi = {10.1109/TPDS.2024.3454203},
+  url = {https://ieeexplore.ieee.org/document/10664503/},
+  urldate = {2026-12-08},
   copyright = {https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html}
 }
 
@@ -218,6 +270,22 @@
   archiveprefix = {arXiv}
 }
 
+@inproceedings{rajalakshmiDiagnosingStepCountAmplification2026,
+  title = {Diagnosing {{Step-Count Amplification}} in {{Federated Learning Under Joint Data}} and {{Computation Heterogeneity}}},
+  booktitle = {2026 10th {{International Conference}} on {{I-SMAC}} ({{IoT}} in {{Social}}, {{Mobile}}, {{Analytics}} and {{Cloud}}) ({{I-SMAC}})},
+  author = {Rajalakshmi, E. and Nirmala, G. and Renuka Devi, S.},
+  year = 2026,
+  month = sep,
+  pages = {1239--1248},
+  publisher = {IEEE},
+  address = {Kirtipur, Nepal},
+  doi = {10.1109/I-SMAC70384.2026.11747791},
+  url = {https://ieeexplore.ieee.org/document/11747791/},
+  urldate = {2026-12-08},
+  copyright = {https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html},
+  isbn = {979-8-3195-4240-3}
+}
+
 @inproceedings{shinFedBalancerDataPace2022,
   title = {{{FedBalancer}}: Data and Pace Control for Efficient Federated Learning on Heterogeneous Clients},
   shorttitle = {{{FedBalancer}}},
@@ -297,6 +365,41 @@
   url = {https://ieeexplore.ieee.org/document/10070571/},
   urldate = {2026-12-07},
   copyright = {https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html}
+}
+
+@misc{wuFastConvergentFederatedLearning2021,
+  title = {Fast-{{Convergent Federated Learning}} with {{Adaptive Weighting}}},
+  author = {Wu, Hongda and Wang, Ping},
+  year = 2021,
+  month = apr,
+  number = {arXiv:2012.00661},
+  eprint = {2012.00661},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2012.00661},
+  url = {http://arxiv.org/abs/2012.00661},
+  urldate = {2026-12-08},
+  abstract = {Federated learning (FL) enables resource-constrained edge nodes to collaboratively learn a global model under the orchestration of a central server while keeping privacy-sensitive data locally. The non-independent-and-identically-distributed (non-IID) data samples across participating nodes slow model training and impose additional communication rounds for FL to converge. In this paper, we propose Federated Adaptive Weighting (FedAdp) algorithm that aims to accelerate model convergence under the presence of nodes with non-IID dataset. We observe the implicit connection between the node contribution to the global model aggregation and data distribution on the local node through theoretical and empirical analysis. We then propose to assign different weights for updating the global model based on node contribution adaptively through each training round. The contribution of participating nodes is first measured by the angle between the local gradient vector and the global gradient vector, and then, weight is quantified by a designed non-linear mapping function subsequently. The simple yet effective strategy can reinforce positive (suppress negative) node contribution dynamically, resulting in communication round reduction drastically. Its superiority over the commonly adopted Federated Averaging (FedAvg) is verified both theoretically and experimentally. With extensive experiments performed in Pytorch and PySyft, we show that FL training with FedAdp can reduce the number of communication rounds by up to 54.1\% on MNIST dataset and up to 45.4\% on FashionMNIST dataset, as compared to FedAvg algorithm.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning}
+}
+
+@misc{xiaoLocalEpochsOptimal2026,
+  title = {Local {{Epochs}} as {{Optimal Stopping}}: {{Theory}} and {{Evidence}} in {{Federated Learning}}},
+  shorttitle = {Local {{Epochs}} as {{Optimal Stopping}}},
+  author = {Xiao, Ke and Wang, Qiyuan and Anagnostopoulos, Christos},
+  year = 2026,
+  month = oct,
+  number = {arXiv:2610.21832},
+  eprint = {2610.21832},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2610.21832},
+  url = {http://arxiv.org/abs/2610.21832},
+  urldate = {2026-12-08},
+  abstract = {How long should each client train before communicating? Federated learning usually answers with a fixed, hand-tuned number of local epochs, yet an extra epoch helps only while the loss it removes outweighs the client drift it adds. We cast local training as finite-horizon optimal stopping: a client trains while the next epoch's expected loss reduction exceeds its priced squared drift. We prove that this one-stage look-ahead threshold is optimal whenever stopping decisions are nested, derive closed forms for geometric and power-law returns, and show that an estimated rule loses utility only through wrong-signed decisions. Epoch-level evidence supports the model's structure (geometric diminishing returns and additive drift) and reveals a simple regularity: the stage of training, not the client, sets the budget. The resulting rule, FedStop, is never more than one point below tuned FedAvg in mean accuracy. Where its budgets vary, it raises worst-decile accuracy by 4-8 points over tuned FedAvg and an adaptive-interval baseline, and every one of these gains remains significant after a Holm correction. Against the client-side stopping rules ALT and FLASH, it has the highest CIFAR-10 worst decile on every seed and is level elsewhere. It stays stable where per-client early stopping collapses, and each stopping decision takes constant time.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Distributed Parallel and Cluster Computing,Computer Science - Machine Learning}
 }
 
 @article{zengLocalEpochsInefficiency2022,

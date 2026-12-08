@@ -73,3 +73,7 @@ El alcance científico general anterior se conserva. El [apunte de semana 3, dí
 | Decisiones pendientes | Dataset, modelo, número de clientes, partición, distribución de velocidades, framework, baselines, hiperparámetros, umbrales, presupuestos, evaluación, contribución y novedad. |
 
 La privacidad avanzada sigue fuera del alcance experimental inicial; esto no confiere garantías de privacidad al sistema. La revisión directa detallada de FedAvg, FedProx y FedNova y la consulta al tutor siguen pendientes. Seguimiento previsto: **07/12/2026**, sin respuesta ni validación registrada. No se aprueba hipótesis, método o contribución mediante esta actualización.
+
+## Priorización provisional del día 26 — 08/12/2026
+
+Dentro del alcance síncrono vigente se prioriza **E**, sensibilidad conjunta a errores de trabajo efectivo y entrega, y después **F**, interacción de la agregación con una política de trabajo por capacidad y plazo. **C** queda como alternativa metodológica. Son oportunidades candidatas, con protocolo, originalidad y validación del tutor pendientes. La priorización admite desarrollar una sola. Véase la [nota del día 26](notes/semana6/semana_06_dia_01.md).

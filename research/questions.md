@@ -167,3 +167,7 @@ La [nota del día 24](notes/semana5/semana_05_dia_04.md) localiza la escala, los
 ## 08/12/2026 — preguntas preparadas en el día 25
 
 Las [siete preguntas para el tutor](notes/semana5/semana_05_dia_05.md#4-preguntas-preparadas-para-el-tutor) tratan el tipo de contribución, la normalización adaptativa, la robustez de las predicciones, el diseño factorial, los baselines, el reloj virtual en CPU y el alcance mínimo del protocolo. Están preparadas, sin envío ni respuesta. Sigue pendiente la respuesta al seguimiento enviado el 07/12/2026. También quedan pendientes la factibilidad, la reproducción, la autoevaluación personal y la integración del borrador en la plantilla académica.
+
+## 08/12/2026 — precisiones del día 26
+
+Las [preguntas del día 26](notes/semana6/semana_06_dia_01.md#7-preguntas-para-el-tutor-y-cumplimiento) concretan dos decisiones para tutoría: si basta caracterizar la sensibilidad conjunta de E, y si F aporta evidencia adicional a FedStop al cruzar una política por capacidad y plazo con la agregación bajo un reloj síncrono. Quedan por acordar el comparador fijo, la calibración, los presupuestos, las semillas y las condiciones de entrega. Pendientes de envío y validación.
