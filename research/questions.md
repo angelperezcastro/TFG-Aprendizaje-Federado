@@ -155,3 +155,7 @@ La contribución, el protocolo, las semillas/repeticiones, la factibilidad CPU y
 ## 08/12/2026 — cierre documental del día 22
 
 Resuelta la identificación local de ambos PDF y caracterizados los mecanismos en la [nota técnica](notes/semana5/semana_05_dia_02.md). Siguen abiertas la ejecución con cero épocas, la escala y los pesos parciales de Zeng, y la variante de FedaGrac usada en las figuras. En el día 3 se contrastarán plazos, aceptación de parciales y definición del reloj. Pendientes factibilidad CPU, autoevaluación personal sin realizar, protocolo, definición de la contribución y respuesta del tutor.
+
+## 08/12/2026 — pendientes tras el cierre del día 23
+
+Quedan por verificar el commit y el coste inicial de FLASH, la simetría de ADEL-FL con lotes enteros y la factibilidad CPU. La [nota del día 23](notes/semana5/semana_05_dia_03.md) conserva los detalles. Sigue pendiente la respuesta del tutor y la autoevaluación personal.

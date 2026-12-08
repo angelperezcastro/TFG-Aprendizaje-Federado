@@ -164,3 +164,7 @@ Fuente: [nota de la jornada](notes/semana5/semana_05_dia_01.md), con consultas, 
 ## 08/12/2026 — día 22, cierre documental
 
 Registrar los dos estudios asistidos revisados y promover solo sus fichas en la matriz. Conservar por separado la regla publicada, su reconstrucción y el código inspeccionado. Asignación temporal más FedNova es antecedente publicado. La [nota del día 22](notes/semana5/semana_05_dia_02.md) recoge posibilidades por contrastar; la decisión de método sigue pendiente. Auditoría **APTO CON PENDIENTES DOCUMENTADOS** tras corregir una incidencia importante y tres menores. 22 de 121 jornadas cerradas documentalmente (18,18 %). Fecha real 08/12/2026, planificada 22/12/2026, con 14 días de adelanto. Autoevaluación personal sin realizar.
+
+## 08/12/2026 — día 23, cierre documental
+
+La [nota del día 23](notes/semana5/semana_05_dia_03.md) registra los estudios asistidos y los controles conceptuales. Distinguir reloj físico, virtual y cierre simulado. Auditoría **APTO CON PENDIENTES DOCUMENTADOS** tras corregir cuatro incidencias menores. 23 de 121 jornadas cerradas documentalmente (19,01 %). Día 23 realizado el 08/12/2026, planificado para el 23/12/2026, con 15 días de adelanto. Mantener el protocolo y la contribución pendientes.
