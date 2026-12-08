@@ -181,3 +181,9 @@ Registrar SCAFFOLD como revisión dirigida y sustituir las fichas indirectas por
 El estudiante aprueba provisionalmente el orden E, F y C como alternativa. A y B quedan como comparadores. D se descarta provisionalmente como contribución principal. El [día 26](notes/semana6/semana_06_dia_01.md), previsto para el 28/12/2026, consolida el cribado y recoge las correcciones de la auditoría independiente. No hay compromiso de implementar ambas oportunidades ni aprobación del tutor. Autoevaluación omitida por decisión del estudiante. Las seis altas se han conciliado con Better BibTeX. Las 24 fichas coinciden con 24 de las 26 claves exportadas. El texto íntegro de *Diagnosing Step-Count Amplification* sigue pendiente.
 
 La reauditoría frente a `ce94c1d` confirma la resolución de un hallazgo alto, dos medios y uno bajo, sin incidencias nuevas. Veredicto **APTO CON PENDIENTES DOCUMENTADOS** y cierre documental de la jornada 26, realizada el 08/12/2026. Cobertura acumulada de 26/121 jornadas (21,49 %). Protocolo experimental, originalidad y validación del tutor pendientes.
+
+## 08/12/2026 — día 27, modelo computacional preliminar
+
+La [nota del día 27](notes/semana6/semana_06_dia_02.md), previsto para el 29/12/2026, formaliza el trabajo de los clientes, la duración de ronda y los relojes de evaluación. Se considera candidata una velocidad constante dentro de cada ronda. Siguen pendientes la calibración, las trazas, la aceptación y el tratamiento de ejecuciones sin cruce. El modelo sirve para E y F por separado, con prioridad provisional de E y protocolo pendiente.
+
+La auditoría focalizada frente a `1013e5a` confirma las fórmulas y los ejemplos con tres aclaraciones menores registradas en la nota. Veredicto **APTO CON PENDIENTES DOCUMENTADOS** y cierre documental de la jornada 27, realizada el 08/12/2026. Cobertura acumulada de 27/121 jornadas (22,31 %). El modelo sigue siendo preliminar y queda pendiente su validación experimental y con el tutor.
