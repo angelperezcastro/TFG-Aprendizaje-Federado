@@ -151,3 +151,7 @@ El estado anterior corresponde al cierre de semana 4. Ahora el estudiante confir
 La contribución, el protocolo, las semillas/repeticiones, la factibilidad CPU y la aprobación del tutor siguen abiertos. Mantener los cuatro candidatos secundarios de la nota para contraste posterior; la búsqueda selectiva no establece un vacío científico validado.
 
 **Cierre documental aceptado:** el usuario aprueba la auditoría del día 21 como APTO CON PENDIENTES DOCUMENTADOS (0 críticas, 0 importantes, 3 menores). La respuesta del tutor y la validación científica continúan pendientes. Las anclas de puntuación y la conservación de parámetros/IDs se incorporan como mejoras para futuras evaluaciones y búsquedas, sin reconstruir resultados históricos no conservados; detalle en §§8.1 y 17 de la nota. La próxima jornada se dedica a Zeng y FedaGrac, con verificación previa de adjuntos.
+
+## 08/12/2026 — cierre documental del día 22
+
+Resuelta la identificación local de ambos PDF y caracterizados los mecanismos en la [nota técnica](notes/semana5/semana_05_dia_02.md). Siguen abiertas la ejecución con cero épocas, la escala y los pesos parciales de Zeng, y la variante de FedaGrac usada en las figuras. En el día 3 se contrastarán plazos, aceptación de parciales y definición del reloj. Pendientes factibilidad CPU, autoevaluación personal sin realizar, protocolo, definición de la contribución y respuesta del tutor.

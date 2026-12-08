@@ -66,7 +66,7 @@ El repositorio contiene `AGENTS.md` y cinco skills locales en `.agents/skills/`.
 - No modificar resultados por estética ni eliminar casos negativos sin causa técnica documentada.
 - Reutilizar instrucciones del tutor, su tutorial, libro y plantilla LaTeX como prioridades.
 
-## Estado actual (07/12/2026 — día 21; historial de jornadas conservado)
+## Estado actual (08/12/2026 — día 22 cerrado; historial de jornadas conservado)
 
 - **Calendario:** la semana 3 se inicia el 30/11/2026 por indicación del usuario; su inicio originalmente planificado era el 07/12/2026. El adelanto documental no modifica por sí mismo los hitos ni acredita horas reales o aprendizaje personal completado.
 - **Semana 1:** cuatro apuntes en `research/notes/semana1/`, sobre fundamentos, heterogeneidad, FedAvg y consolidación. Antes de las correcciones documentales del 30/11 se comprobó que los cuatro conservaban el texto de sus versiones en Git, normalizando saltos de línea.
@@ -116,7 +116,9 @@ Consultar `research/scope.md`, `research/decisions.md` y `research/questions.md`
 
 **Trazabilidad del cierre semanal:** la semana 4 terminó con cinco jornadas documentadas y cobertura 20/121 (16,53 %). Su cierre partió de `69a83ebd0c0f726b66ac9f4ab0cae79e7bf06a1e` y se publicó posteriormente en **`fc04967129ba165f01e7f96dfd2b92c59f73fb0a`**; la mención anterior a versionado pendiente describía la fase previa. El [traspaso](research/notes/semana4/semana_04_dia_05.md#204-traspaso-de-contexto-para-la-semana-5) conserva el calendario original.
 
-**Cobertura documental actual:** 21 de 121 jornadas cerradas documentalmente (17,36 %), incluida semana 5, día 1. Fecha planificada 21/12/2026; fecha real 07/12/2026: adelanto de 14 días respecto al calendario base, sin cambiar sus hitos. La cobertura no acredita horas efectivamente trabajadas, dominio científico ni porcentaje real de investigación completada; tampoco cierra la semana 5. La tarea del tablero de GitHub permanece sin cerrar.
+**Día 22, cerrado.** La [nota del día 22](research/notes/semana5/semana_05_dia_02.md) recoge dos estudios técnicos asistidos y sus discrepancias. Verificados PDF editorial de Zeng y PDF v2 de FedaGrac. La matriz conserva 14 registros: cinco técnicos, cuatro selectivos, dos exploratorios y tres indirectos. Pendientes autoevaluación personal, factibilidad, respuesta del tutor y definición de la contribución. Protocolo sin aprobar.
+
+**Cobertura documental actual.** 22 de 121 jornadas cerradas documentalmente (18,18 %). Fecha real 08/12/2026, planificada 22/12/2026, con 14 días de adelanto. Auditoría **APTO CON PENDIENTES DOCUMENTADOS**. La cobertura refleja jornadas documentadas. La tarea del tablero sigue abierta.
 
 ## Enmienda 2.1 — herramientas de calidad de IA (23/11/2026)
 - **15/01/2027:** activar skill propia `minimal-code`, inspirada en los principios de Ponytail: evitar sobreingeniería y dependencias redundantes preservando corrección, tests, seguridad y trazabilidad. El plugin oficial de Ponytail se evalúa tras inspección; todavía NO instalado.
