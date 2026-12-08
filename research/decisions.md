@@ -187,3 +187,9 @@ La reauditoría frente a `ce94c1d` confirma la resolución de un hallazgo alto, 
 La [nota del día 27](notes/semana6/semana_06_dia_02.md), previsto para el 29/12/2026, formaliza el trabajo de los clientes, la duración de ronda y los relojes de evaluación. Se considera candidata una velocidad constante dentro de cada ronda. Siguen pendientes la calibración, las trazas, la aceptación y el tratamiento de ejecuciones sin cruce. El modelo sirve para E y F por separado, con prioridad provisional de E y protocolo pendiente.
 
 La auditoría focalizada frente a `1013e5a` confirma las fórmulas y los ejemplos con tres aclaraciones menores registradas en la nota. Veredicto **APTO CON PENDIENTES DOCUMENTADOS** y cierre documental de la jornada 27, realizada el 08/12/2026. Cobertura acumulada de 27/121 jornadas (22,31 %). El modelo sigue siendo preliminar y queda pendiente su validación experimental y con el tutor.
+
+## 08/12/2026 — día 28, hipótesis y contrastes candidatos
+
+La [nota del día 28](notes/semana6/semana_06_dia_03.md), previsto para el 30/12/2026, distingue la identidad de pesos de E de su contraste de sesgo vectorial. Para F formula el efecto de asignación a tiempo común y la interacción bilateral por bloque. Recoge variables, amenazas y controles para revisión. La elección de candidata y el protocolo siguen pendientes.
+
+La auditoría focalizada del 08/12/2026 concluye **APTO CON PENDIENTES DOCUMENTADOS** y cierra documentalmente la jornada 28. Se incorporaron dos precisiones menores sobre inferencia en muestras finitas y comparaciones múltiples. La prioridad científica sigue siendo provisional.
