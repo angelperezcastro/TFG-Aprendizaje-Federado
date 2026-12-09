@@ -1,0 +1,31 @@
+jornada,prevista,efectiva,actividad,fuente
+1,2026-11-23,,"Arranque, reglas de investigación y alcance inicial",research/notes/semana1/2026-11-27-consolidacion-semana1.md
+2,2026-11-24,,Fundamentos del aprendizaje federado,research/notes/semana1/2026-11-24-fundamentos.md
+3,2026-11-25,2026-11-25,Arquitectura y heterogeneidad federada,research/notes/semana1/2026-11-25-heterogeneidad.md
+4,2026-11-26,,FedAvg y agregación manual,research/notes/semana1/2026-11-26-fedavg.md
+5,2026-11-27,,Consolidación bibliográfica,research/notes/semana1/2026-11-27-consolidacion-semana1.md
+6,2026-11-30,,Fundamentos matemáticos del aprendizaje federado,research/notes/semana2/semana_02_dia_01.md
+7,2026-12-01,,Entrenamiento local y heterogeneidad computacional,research/notes/semana2/semana_02_dia_02.md
+8,2026-12-02,2026-11-30,Client drift y supuestos de FedAvg,research/notes/semana2/semana_02_dia_03.md
+9,2026-12-03,2026-11-30,Stragglers y eficiencia temporal,research/notes/semana2/semana_02_dia_04.md
+10,2026-12-04,,Consolidación de fundamentos y redacción de la memoria,research/notes/semana2/semana_02_dia_05.md
+11,2026-12-07,2026-11-30,Motivaciones del aprendizaje federado y relación con el TFG,research/notes/semana3/semana_03_dia_01.md
+12,2026-12-08,2026-12-01,"Definición, categorías y formulación matemática del aprendizaje federado",research/notes/semana3/semana_03_dia_02.md
+13,2026-12-09,2026-12-01,"Privacidad, seguridad y mecanismos de protección en aprendizaje federado",research/notes/semana3/semana_03_dia_03.md
+14,2026-12-10,2026-12-01,"HFL, optimización federada, FedAvg y trabajo local desigual",research/notes/semana3/semana_03_dia_04.md
+15,2026-12-11,2026-12-02,Escenario científico preliminar y auditoría de fundamentos,research/notes/semana3/semana_03_dia_05.md
+16,2026-12-14,2026-12-02,Identificación bibliográfica y primera matriz comparativa,research/notes/semana4/semana_04_dia_01.md
+17,2026-12-15,2026-12-04,Ficha técnica de FedAvg y trabajo local desigual,research/notes/semana4/semana_04_dia_02.md
+18,2026-12-16,2026-12-04,Ficha técnica de FedProx y trabajo local desigual,research/notes/semana4/semana_04_dia_03.md
+19,2026-12-17,2026-12-04,Ficha técnica de FedNova y trabajo local desigual,research/notes/semana4/semana_04_dia_04.md
+20,2026-12-18,2026-12-07,Validación de arXiv MCP y revisión de FedEff y FedBalancer,research/notes/semana4/semana_04_dia_05.md
+21,2026-12-21,2026-12-07,"Trabajo local desigual: búsqueda, priorización e integración bibliográfica",research/notes/semana5/semana_05_dia_01.md
+22,2026-12-22,2026-12-08,Trabajo local desigual: asignar épocas o calibrar pasos,research/notes/semana5/semana_05_dia_02.md
+23,2026-12-23,2026-12-08,"Stragglers, plazos y relojes experimentales",research/notes/semana5/semana_05_dia_03.md
+24,2026-12-24,2026-12-08,"Normalización, muestreo y contribuciones incompletas",research/notes/semana5/semana_05_dia_04.md
+25,2026-12-25,2026-12-08,Consolidación bibliográfica y estado del arte,research/notes/semana5/semana_05_dia_05.md
+26,2026-12-28,2026-12-08,Cribado de oportunidades de investigación,research/notes/semana6/semana_06_dia_01.md
+27,2026-12-29,2026-12-08,Modelo computacional preliminar,research/notes/semana6/semana_06_dia_02.md
+28,2026-12-30,2026-12-08,"Preguntas, hipótesis y amenazas a la validez",research/notes/semana6/semana_06_dia_03.md
+29,2026-12-31,2026-12-08,Sensibilidad al divisor y a la entrega,research/notes/semana6/semana_06_dia_04.md
+30,2027-01-01,2026-12-09,Propuesta remitida y cierre semanal,research/notes/semana6/semana_06_dia_05.md
