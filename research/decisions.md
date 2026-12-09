@@ -199,3 +199,9 @@ La auditoría focalizada del 08/12/2026 concluye **APTO CON PENDIENTES DOCUMENTA
 La [nota del día 29](notes/semana6/semana_06_dia_04.md), previsto para el 31/12/2026, desarrolla E con exponente uno. Documenta cuándo se compensan errores de trabajo y entrega, cómo aparece el sesgo por entrega informativa y qué controla el oráculo. Las propiedades quedan como controles analíticos para revisión. La elección definitiva sigue pendiente.
 
 La auditoría focalizada del 08/12/2026 concluye **APTO CON PENDIENTES DOCUMENTADOS** y cierra documentalmente la jornada 29. Se verificaron las cuatro propiedades y se precisaron la intersección de fronteras y la cancelación vectorial entre clientes. Continúan pendientes la validación con el tutor y el protocolo experimental.
+
+## 09/12/2026 — día 30, propuesta remitida y cierre de semana 6
+
+El estudiante confirma el envío al tutor. E se presenta como principal y F como alternativa. C sigue como reserva interna. La implementación comenzará una vez concretada la línea. La [nota del día 30](notes/semana6/semana_06_dia_05.md) reúne recursos, criterios de éxito y balance semanal. La jornada y la semana quedan cerradas documentalmente con 30/121 jornadas (24,79 %). Se anticipó el envío previsto en la semana 7, cuya jornada sigue abierta. Pendientes la respuesta del tutor y la selección definitiva.
+
+La auditoría final frente a `bedd01f` confirma **APTO CON PENDIENTES DOCUMENTADOS**. Se verificó directamente la identidad de la copia archivada y se documentó su excepción de espacios. Quedan pendientes la originalidad, la decisión con el tutor y la validación experimental.

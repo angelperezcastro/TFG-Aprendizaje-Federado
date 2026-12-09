@@ -171,3 +171,16 @@ Las [siete preguntas para el tutor](notes/semana5/semana_05_dia_05.md#4-pregunta
 ## 08/12/2026 — precisiones del día 26
 
 Las [preguntas del día 26](notes/semana6/semana_06_dia_01.md#7-preguntas-para-el-tutor-y-cumplimiento) concretan dos decisiones para tutoría: si basta caracterizar la sensibilidad conjunta de E, y si F aporta evidencia adicional a FedStop al cruzar una política por capacidad y plazo con la agregación bajo un reloj síncrono. Quedan por acordar el comparador fijo, la calibración, los presupuestos, las semillas y las condiciones de entrega. Pendientes de envío y validación.
+
+## 09/12/2026 — seis bloques remitidos al tutor
+
+Enviados el 09/12/2026 según el estudiante, todos pendientes de respuesta. El texto exacto figura en la [propuesta remitida](notes/semana6/Propuesta_TFG_y_preguntas_tutoria.md).
+
+1. **Interés científico de E.** Valorar su relevancia frente a FedNova, FedACS y FedAU.
+2. **Naturaleza de la contribución.** Valorar si basta una caracterización matemática y experimental rigurosa, si conviene una variante propia y si son aceptables resultados negativos bien justificados.
+3. **Valoración de F y elección.** Contrastar el valor del factorial frente a sus antecedentes y elegir una línea principal.
+4. **Métodos de referencia.** Acordar FedAvg y FedNova y valorar FedProx y los métodos específicos pertinentes.
+5. **Simulación temporal y calibración.** Valorar perfiles de velocidad y tiempo virtual, y acordar qué calibración permite sustentar conclusiones.
+6. **Alcance y exigencias de validación.** Acordar datasets, arquitecturas, clientes, heterogeneidad, semillas, métricas y exigencias de validación y reproducibilidad.
+
+Las preguntas anteriores quedan como historial de preparación. Continúan como cuestiones internas la reserva C y sus señales de dispersión y desacuerdo, los detalles de comparadores, escalas y estimadores, la indexación de trazas, las reglas sobre parciales y cero pasos, las rondas vacías, la cadencia y las ejecuciones sin cruce. Las cuestiones técnicas anteriores conservan su estado mientras no haya respuesta o evidencia nueva.

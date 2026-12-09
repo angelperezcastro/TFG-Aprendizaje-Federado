@@ -140,3 +140,9 @@ Consultar `research/scope.md`, `research/decisions.md` y `research/questions.md`
 Bibliografía y estado del arte -> hipótesis y tutor -> implementación mínima con Ponytail/principios -> pytest/Ruff -> Thermos-style deep review -> experimentos verificables -> Anti-Slop académico para revisión final. Graphify solo si aparece una necesidad concreta; OmniRoute no.
 
 Referencias internas: `AGENTS.md`, `SKILLS_REGISTRO.md`, `CONFIGURACION_CODEX_TFG.md`, `MATRIZ_HERRAMIENTAS_V21.md`, `INSTALACION_CODEX_Y_REVISION_V21.md`.
+
+## Seguimiento de la semana 6
+
+- **Comunicación del 09/12/2026.** Correo enviado por el estudiante a José María Moyano Murillo, tutor del TFG. Asunto «Seguimiento del TFG y propuesta de investigación». Estado **enviado, pendiente de respuesta**. Se remitió la [propuesta científica preliminar con seis preguntas](research/notes/semana6/Propuesta_TFG_y_preguntas_tutoria.md), con E como principal y F como alternativa. C queda como reserva interna. Se comunicó la intención de implementar una vez concretada la línea de investigación.
+- **Cronograma interno.** El PDF V2.1 sigue como referencia y fija el 10/05/2027 como fecha límite. La [jornada 30](research/notes/semana6/semana_06_dia_05.md) cerró el 09/12/2026 frente al 01/01/2027 previsto. Son 23 días naturales de adelanto y 30/121 jornadas completadas documentalmente (24,79 %), equivalentes a 90/363 horas planificadas. El envío anticipa una actividad de la semana 7. Esa jornada sigue abierta y el objetivo se cuenta una sola vez.
+- **Cronograma del tutor.** El tutor dispone de su propio cronograma inicial. La comunicación sitúa el trabajo al final de la definición de la propuesta, antes de implementar. La selección definitiva sigue pendiente de valoración con el tutor.
