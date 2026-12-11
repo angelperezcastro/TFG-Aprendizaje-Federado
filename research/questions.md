@@ -1,5 +1,13 @@
 # Preguntas abiertas
 
+## Pendientes vigentes desde la jornada 31 · V3.0
+
+- **Tutor.** ¿Confirma explícitamente el FL síncrono y el presupuesto temporal global $T$ como base de comparación? ¿Qué plazo por ronda, si procede, aplica a cada política?
+- **Protocolo.** ¿Cómo se fijarán el horizonte, el reloj virtual y su calibración? Quedan por definir la medición del tiempo físico y de CPU, los costes incluidos, las particiones, las semillas emparejadas y los criterios de comparación.
+- **Piloto.** Falta reproducir la traza, cotejar durante la integración y validación el coste interno de Oort adaptado con el reloj común, en particular el uso del mismo ancho de banda numérico como bits/s y bytes/s y validar el alcance científico de la comparación. Véanse el [alcance vigente](scope.md) y la [nota técnica](notes/semana7/semana_07_dia_01.md).
+
+## Historial de preguntas anteriores a V3.0
+
 - ¿En qué condiciones una agregación con pasos locales desiguales introduce sesgos de objetivo o convergencia?
 - ¿Qué resuelve exactamente FedNova, y qué problemas quedan fuera de sus supuestos?
 - ¿Cómo medir de forma justa coste real de CPU frente al tiempo virtual de una federación síncrona?

@@ -1,0 +1,4 @@
+# Preserve original CRLF and the final blank line in smoke.py.
+smoke.py -text whitespace=cr-at-eol,-blank-at-eof
+trace.json -text whitespace=cr-at-eol
+SHA256SUMS text eol=lf

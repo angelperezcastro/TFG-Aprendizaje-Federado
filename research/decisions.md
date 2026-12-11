@@ -205,3 +205,27 @@ La auditoría focalizada del 08/12/2026 concluye **APTO CON PENDIENTES DOCUMENTA
 El estudiante confirma el envío al tutor. E se presenta como principal y F como alternativa. C sigue como reserva interna. La implementación comenzará una vez concretada la línea. La [nota del día 30](notes/semana6/semana_06_dia_05.md) reúne recursos, criterios de éxito y balance semanal. La jornada y la semana quedan cerradas documentalmente con 30/121 jornadas (24,79 %). Se anticipó el envío previsto en la semana 7, cuya jornada sigue abierta. Pendientes la respuesta del tutor y la selección definitiva.
 
 La auditoría final frente a `bedd01f` confirma **APTO CON PENDIENTES DOCUMENTADOS**. Se verificó directamente la identidad de la copia archivada y se documentó su excepción de espacios. Quedan pendientes la originalidad, la decisión con el tutor y la validación experimental.
+
+## 11/12/2026 — jornada 31, inicio de la semana 7 y transición a V3.0
+
+Fecha real **11/12/2026** y fecha nominal **04/01/2027**. La planificación interna V3.0 sustituye a la V2.1 desde esta jornada por indicación del estudiante y conforme al PDF *Planificación diaria TFG V3.0 — anotaciones originales conservadas* (pp. 1–3 y 12). Las jornadas 1–30 permanecen cerradas. La jornada 31 se cerró documentalmente con auditoría APTO. El [cierre y sus pendientes](notes/semana7/semana_07_dia_01.md#cierre-documental) constan en la nota diaria.
+
+### Decisión de trabajo tras la tutoría
+
+El PDF V3.0 documenta la reorientación tras la tutoría del 11/12 y la selección de la opción 1. La documentación local consultada incluye la [propuesta enviada el 09/12](notes/semana6/Propuesta_TFG_y_preguntas_tutoria.md) y el resumen posterior de planificación. Queda pendiente una fuente directa que permita atribuir acuerdos concretos al tutor.
+
+| Opción | Estado a 11/12/2026 |
+|---|---|
+| **1. Reutilizar algoritmos existentes** | **Seleccionada.** Priorizar la reutilización del código que implementa las reglas originales y documentar las adaptaciones de integración. |
+| **2. Implementar algoritmos publicados** | Condicional, si existe un algoritmo publicado adecuado y falta código reutilizable adecuado. |
+| **3. Desarrollar un método propio** | Condicional, si no existen propuestas adecuadas y el tutor lo aprueba expresamente. |
+
+- **Selección inicial:** FedAvg como referencia, MEC, ECMTC y Oort adaptado de MetaCS-FL. LNS queda como candidato opcional. **Fashion-MNIST** es el dataset recomendado.
+- **Pendiente de confirmación explícita con el tutor:** el uso de FL síncrono y la comparación bajo un presupuesto temporal global $T$. El plazo por ronda es una restricción distinta. La selección definitiva y el protocolo experimental siguen abiertos.
+- **Prioridades sustituidas:** E como línea principal, F como alternativa y C como reserva pasan a antecedentes. La lista anterior FedAvg/FedProx/FedNova queda como historial del cribado. FedAvg figura en la nueva selección inicial y los estudios de FedProx y FedNova se conservan como antecedentes. La comparación exploratoria de frameworks queda como antecedente técnico y el piloto aporta evidencia sobre componentes reutilizables.
+
+### Evidencia local del piloto previo
+
+- `smoke.py` y `trace.json` se localizaron juntos bajo `%TEMP%` y se preservó el directorio completo en `results/raw/pilotos/tfg-fl-c4c73fa9fabe4c08aec0b0888715a884/`, que Git ignora. La copia se cotejó por SHA-256 archivo por archivo. `smoke.py`: `69ee00e6c8b174c40d5fcdb9b0542c7f6ff187c760b2775d02a065876698f463`. `trace.json`: `e51750248c1f2a08fef45a72368f21c8e3fba9d50e3fb2df7916e0fe6e77dfec`.
+- El código usa cuatro clientes y subconjuntos de 512 ejemplos de entrenamiento y 200 de prueba. Emplea agregación ponderada común a las cuatro políticas y un horizonte de 5 s **virtuales** en el piloto. La traza contiene las ocho combinaciones de método y partición (IID y non-IID), con asignaciones de trabajo, tiempo virtual acumulado, exactitud y pérdida por ronda. Es evidencia preliminar de viabilidad en esa configuración. La reproducibilidad y la comparación científica quedan por verificar.
+- La referencia Git del clon local de MetaCS-FL apunta al commit `ecab759c95549dac7ca767ee1bde3c3c223b7ebb`, citado en el PDF V3.0 (pp. 31 y 38) junto con la configuración y los comandos reportados. Quedan pendientes la validación del entorno distribuido en Windows y la reproducción del piloto.

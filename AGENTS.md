@@ -4,7 +4,7 @@
 - Universidad de Sevilla, ETSII, Grado en Ingeniería Informática - Ingeniería del Software.
 - Tutor: José María Moyano Murillo, departamento CCIA.
 - Periodo de trabajo: 23/11/2026-10/05/2027. Tres horas de lunes a viernes; sábados y domingos libres.
-- Tema: aprendizaje federado síncrono con clientes que realizan cantidades diferentes de entrenamiento local, y el efecto del método de agregación sobre rendimiento, convergencia y eficiencia temporal.
+- Tema: aprendizaje federado con heterogeneidad computacional y trabajo local desigual. Desde la jornada 31 rige V3.0. El [alcance vigente](research/scope.md) recoge los candidatos, los datos recomendados y la confirmación pendiente del FL síncrono y del horizonte global.
 - Hardware principal previsto: Ryzen 3 3100, 16 GB RAM, GPU aún no verificada. Priorizar experimentos CPU ligeros.
 - Estado a 23/11/2026: NO hay algoritmo propio aprobado, framework definitivo ni experimentos realizados.
 
@@ -14,8 +14,8 @@
 3. No afirmar originalidad hasta contrastar FedAvg, FedProx, FedNova y trabajos recientes sobre pasos locales desiguales.
 4. No confundir heterogeneidad computacional con heterogeneidad estadística (IID/Non-IID).
 5. No confundir pasos, épocas, minibatches, ejemplos procesados o rondas globales; usar notación definida.
-6. Separar siempre tiempo real medido en el PC de tiempo virtual o simulado de federación síncrona.
-7. Definir antes de experimentar el presupuesto comparativo, semillas, particiones, métricas y criterios de exclusión.
+6. Distinguir horizonte global y plazo por ronda, y registrar por separado tiempo virtual, tiempo físico de pared y tiempo de CPU cuando se midan.
+7. Definir antes de experimentar el presupuesto comparativo, las semillas emparejadas, las particiones compartidas, las métricas y los criterios de exclusión. Igualar los controles que no formen parte de las diferencias entre políticas.
 8. Conservar los resultados brutos; nunca suprimir resultados negativos por conveniencia.
 9. Citar la formulación matemática y la implementación de referencia cuando corresponda.
 10. Las decisiones de hipótesis, método y afirmaciones de contribución requieren revisión humana y, cuando proceda, del tutor.
@@ -23,6 +23,7 @@
 ## Desarrollo y análisis
 - Antes de modificar una regla de agregación, describir matemáticamente el cambio y proponer tests.
 - Preferir código Python/PyTorch pequeño, modular, reproducible y ejecutable en CPU.
+- Aplicar la opción 1 de V3.0: reutilizar los componentes mínimos necesarios. Registrar origen, versión o commit, atribución, licencia y modificaciones de integración antes de versionar o redistribuir código.
 - No introducir dependencias, frameworks o MCP sin una necesidad documentada.
 - Cuando el entorno exista, ejecutar `uv run pytest -q` y `uv run ruff check .` tras cambios pertinentes.
 - Cada ejecución debe registrar configuración, semilla, commit Git, versiones, tamaño de clientes y costes medidos/simulados.
@@ -65,7 +66,7 @@
 - Antes de escribir código aplicar el criterio de menor solución suficiente: cuestionar si hace falta, buscar implementaciones existentes, considerar biblioteca estándar y dependencias actuales y añadir solo la complejidad necesaria.
 - Esta regla NO autoriza eliminar tests, manejo de errores, comprobaciones científicas, trazabilidad, semillas, seguridad ni accesibilidad cuando proceda. La claridad y la corrección prevalecen sobre reducir líneas o tokens.
 - Desde 15/01/2027, usar la skill local `.agents/skills/minimal-code/SKILL.md` como política segura; el plugin oficial Ponytail es una opción a evaluar, no una dependencia obligatoria ni instalación realizada.
-- Desde 05/02/2027, usar `.agents/skills/deep-code-review/SKILL.md` en revisiones puntuales de FedAvg/FedNova y desde 12/02 en la aportación. La revisión se inspira en el enfoque de Thermos, sin asumir compatibilidad nativa de su plugin Cursor.
+- Usar `.agents/skills/deep-code-review/SKILL.md` en hitos de revisión de las políticas seleccionadas y de su integración. Las fechas y los candidatos de revisión indicados en V2.1 quedan como referencia histórica. La revisión se inspira en el enfoque de Thermos, sin asumir compatibilidad nativa de su plugin Cursor.
 - Una revisión automática solo genera hallazgos e hipótesis de fallo: validarlos con ecuaciones, casos límite, tests y evidencias; no aplicar cambios masivos automáticamente.
 
 ## Redacción científica y Anti-Slop selectivo
@@ -76,7 +77,7 @@
 - Graphify CLI queda como una prueba de máximo 30 minutos el 19/02/2027, SOLO si hay pérdidas concretas de contexto o navegación redundante. Antes/después comparar precisión, tiempo y recuperación de archivos; no enviar el repositorio a servicios alojados sin permiso.
 - OmniRoute queda DESCARTADO en el stack inicial. No cambiar proveedores, reescribir configuración del modelo ni comprimir evidencia científica para ahorrar tokens sin validación independiente.
 
-## Gestión de contexto específica (v2.1)
+## Gestión de contexto y skills
 - Orden: instrucciones `AGENTS.md` -> `scope.md` y decisiones -> solo archivos/símbolos necesarios -> skill de la tarea -> herramientas externas mínimas.
 - No cargar simultáneamente `minimal-code`, `deep-code-review`, `literature-audit` y `thesis-review`: activar lo pertinente.
 - Si se prueba Graphify, medirlo contra búsquedas locales simples; no asumir ahorro de tokens ni veracidad de su grafo.
@@ -84,7 +85,7 @@
 
 ## Seguimiento obligatorio en cada auditoría y cierre favorable
 
-1. Contrastar el cierre con la nota diaria y el PDF interno V2.1. Actualizar una sola fila por jornada cerrada en `research/seguimiento/jornadas.csv` (registro canónico). Corregir la fila existente si se revisa el mismo cierre. En una auditoría desfavorable conservar el último cierre acreditado.
-2. Actualizar `research/seguimiento/fases.csv` solo cuando haya evidencia nueva de una fase del tutor, manteniendo su dependencia, hito y próximo objetivo. Distinguir cobertura V2.1 y estado científico de las fases.
+1. Contrastar el cierre con la nota diaria y la versión de planificación aplicable (V2.1 hasta la jornada 30 y V3.0 desde la 31). Actualizar una sola fila por jornada cerrada en `research/seguimiento/jornadas.csv` (registro canónico). Corregir la fila existente si se revisa el mismo cierre. En una auditoría desfavorable conservar el último cierre acreditado.
+2. Actualizar `research/seguimiento/fases.csv` solo cuando haya evidencia nueva de una fase del tutor, manteniendo su dependencia, hito y próximo objetivo. Distinguir la cobertura de la planificación del estado científico de las fases.
 3. Desde la raíz, ejecutar `python research/seguimiento/actualizar.py` y luego `python research/seguimiento/actualizar.py --check`. El script verifica el SHA-256 fijado del original antes de generar o comprobar el Excel de seguimiento. El original del tutor se conserva sin ediciones ni reexportaciones.
-4. Antes del commit, contrastar el total y las fechas con el cierre V2.1, verificar que el libro recoge la última jornada y comprobar el diff. Incluir el registro, el Excel derivado y los cambios de fases que correspondan en el commit habitual del cierre. Aplicar esta secuencia sin esperar otro encargo.
+4. Antes del commit, contrastar el total y las fechas con el cierre de la jornada, verificar que el libro recoge la última jornada y comprobar el diff. Incluir el registro, el Excel derivado y los cambios de fases que correspondan en el commit habitual del cierre. Aplicar esta secuencia sin esperar otro encargo.

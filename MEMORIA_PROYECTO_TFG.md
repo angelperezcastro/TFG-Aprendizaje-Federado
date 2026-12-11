@@ -1,12 +1,11 @@
 # MEMORIA DE CONTINUIDAD — PROYECTO TFG
 
-Última actualización: 7 de diciembre de 2026. Este archivo es la referencia de continuidad del proyecto; actualizar su estado solo con evidencias y decisiones verificadas.
+Última actualización: 11 de diciembre de 2026. Este archivo es la referencia de continuidad del proyecto y se actualiza con evidencias y decisiones verificadas.
 
 ## Identidad
 - Universidad de Sevilla (ETSII), Ingeniería Informática - Ingeniería del Software, 2026-27, TFG de 12 ECTS.
 - Tutor: José María Moyano Murillo. Departamento: CCIA.
-- Tema: aprendizaje federado síncrono con heterogeneidad computacional; distintos pasos de entrenamiento local por cliente; estudiar agregación y compromiso entre calidad, convergencia, tiempo y coste.
-- FedAvg, FedProx y FedNova son candidatos de análisis; no se ha aprobado ningún algoritmo original ni framework definitivo.
+- Tema: aprendizaje federado con heterogeneidad computacional y trabajo local desigual. El escenario y los métodos de trabajo vigentes se recogen en el [alcance V3.0](research/scope.md).
 - CPU principal Ryzen 3 3100, RAM 16 GB, GPU sin verificar; priorizar pocos clientes/modelos pequeños.
 - Calendario base 23/11/2026–10/05/2027: 121 jornadas × 3 horas = 363 h previstas; 48 días de fin de semana libres. Festivos entre semana se cuentan salvo replanificación. No es un registro de horas efectivamente trabajadas.
 
@@ -146,3 +145,9 @@ Referencias internas: `AGENTS.md`, `SKILLS_REGISTRO.md`, `CONFIGURACION_CODEX_TF
 - **Comunicación del 09/12/2026.** Correo enviado por el estudiante a José María Moyano Murillo, tutor del TFG. Asunto «Seguimiento del TFG y propuesta de investigación». Estado **enviado, pendiente de respuesta**. Se remitió la [propuesta científica preliminar con seis preguntas](research/notes/semana6/Propuesta_TFG_y_preguntas_tutoria.md), con E como principal y F como alternativa. C queda como reserva interna. Se comunicó la intención de implementar una vez concretada la línea de investigación.
 - **Cronograma interno.** El PDF V2.1 sigue como referencia y fija el 10/05/2027 como fecha límite. La [jornada 30](research/notes/semana6/semana_06_dia_05.md) cerró el 09/12/2026 frente al 01/01/2027 previsto. Son 23 días naturales de adelanto y 30/121 jornadas completadas documentalmente (24,79 %), equivalentes a 90/363 horas planificadas. El envío anticipa una actividad de la semana 7. Esa jornada sigue abierta y el objetivo se cuenta una sola vez.
 - **Cronograma del tutor.** El tutor dispone de su propio cronograma inicial. La comunicación sitúa el trabajo al final de la definición de la propuesta, antes de implementar. La selección definitiva sigue pendiente de valoración con el tutor.
+
+## Inicio de la semana 7 · V3.0
+
+El 11/12/2026 comenzó la jornada 31, con fecha nominal 04/01/2027. V3.0 rige desde esta jornada y las jornadas 1–30 permanecen cerradas con su planificación histórica. La jornada 31 se cerró documentalmente el 11/12/2026 con auditoría APTO, sin hallazgos críticos. La cobertura acumulada es de 31/121 jornadas (25,62 %).
+
+Se seleccionó reutilizar algoritmos existentes. La [decisión registrada](research/decisions.md#11122026--jornada-31-inicio-de-la-semana-7-y-transición-a-v30) documenta la reorientación posterior a la tutoría. El [piloto quedó preservado](research/notes/semana7/semana_07_dia_01.md), con reproducción y validación científica pendientes. Las cuestiones para la confirmación explícita del tutor figuran en [preguntas](research/questions.md).

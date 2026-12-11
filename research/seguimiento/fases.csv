@@ -1,7 +1,7 @@
 fila_tutor,estado,hito_documentado,jornada_evidencia,inicio_efectivo,fin_efectivo,dependencia,proximo_objetivo
 3,Con revisión pendiente,Matriz de 24 publicaciones conciliada,26,,,Texto íntegro pendiente de Diagnosing Step-Count Amplification,Completar la lectura dirigida pendiente
 4,Formulada para revisión,Preguntas e hipótesis candidatas documentadas,28,,,Valoración del tutor,Concretar la pregunta principal
-5,Pendiente de respuesta,Propuesta y seis preguntas enviadas,30,,,Elección de E o F con el tutor,Registrar respuesta o vía de contingencia
-6,Sin iniciar,Intención comunicada de implementar al concretar la línea,30,,,Selección de candidata y factibilidad en CPU,Delimitar el prototipo
+5,Pendiente de respuesta,Opción 1 de reutilización seleccionada tras la tutoría,31,,,Confirmación explícita de FL síncrono y presupuesto global T,Concretar el alcance con el tutor
+6,Sin iniciar,Piloto de viabilidad preservado con evidencia mínima,31,,,Reproducción del piloto e integración de los componentes reutilizados,Delimitar el prototipo y cotejar las unidades temporales de Oort
 7,Sin iniciar,Secuencia sintética y piloto planteada,30,,,Implementación verificada y protocolo,Preparar validación tras elegir la línea
 8,Borradores parciales,Borrador de estado del arte,25,,,Integración en la plantilla del tutor,Revisar e integrar los borradores

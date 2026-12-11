@@ -62,7 +62,7 @@ def sheet(rows, widths, date_columns=(), scale=None):
                 expression, value = value
             if i > 1 and j in date_columns and isinstance(value, int):
                 style = 33
-            if ref == "B4" and rows[0][0] == "Resumen V2.1":
+            if ref == "B4" and rows[0][0] == "Resumen V3.0":
                 style = 34
             cell = ET.SubElement(row, "c", r=ref, s=str(style))
             if formula:
@@ -93,13 +93,13 @@ def build(parts):
     phases = records("fases.csv")
     count = len(daily)
     if not 1 <= count <= TOTAL:
-        raise ValueError("Número de jornadas fuera de V2.1")
-    days = [["Jornada cerrada", "Prevista V2.1", "Efectiva", "Desvío (días)", "Actividad documentada", "Fuente en el repositorio"]]
+        raise ValueError("Número de jornadas fuera del calendario nominal")
+    days = [["Jornada cerrada", "Fecha nominal", "Efectiva", "Desvío (días)", "Actividad documentada", "Fuente en el repositorio"]]
     for i, record in enumerate(daily, 1):
         week, offset = divmod(i-1, 5)
         planned = date(2026, 11, 23) + timedelta(days=7*week+offset)
         if int(record["jornada"]) != i or record["prevista"] != planned.isoformat():
-            raise ValueError(f"Duplicado, salto o fecha V2.1 incorrecta en jornada {i}")
+            raise ValueError(f"Duplicado, salto o fecha nominal incorrecta en jornada {i}")
         if not record["actividad"].strip() or not (ROOT / record["fuente"]).is_file():
             raise ValueError(f"Falta actividad o fuente en jornada {i}")
         actual = day(record["efectiva"])
@@ -142,9 +142,9 @@ def build(parts):
                        (f'IF(ISNUMBER(E{i}),INT((E{i}-C{i})/7),"")',deviation),
                        p["estado"],p["hito_documentado"] or "No documentado",evidence_date,
                        p["dependencia"],p["proximo_objetivo"]])
-    overview = [["Resumen V2.1","Valor","Interpretación"],
+    overview = [["Resumen V3.0","Valor","Interpretación"],
                 ["Jornadas cerradas",(f"COUNT(Jornadas!A2:A{TOTAL+1})",count),"Cierres documentales verificados"],
-                ["Jornadas previstas",TOTAL,"Plan diario interno V2.1"],
+                ["Jornadas previstas",TOTAL,"V2.1 hasta la jornada 30 y V3.0 desde la 31"],
                 ["Cobertura documental",("B2/B3",count/TOTAL),"Las fases del tutor tienen estados cualitativos en Fases"],
                 ["Semanas completas",("INT(B2/5)",count//5),"Semanas completas de cinco jornadas"],
                 ["Horas equivalentes",("B2*3",count*3),"Tres horas previstas por jornada. Duración real no documentada en este registro"],

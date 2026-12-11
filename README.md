@@ -1,4 +1,6 @@
-# Entorno de Codex y planificación diaria — TFG (versión 2.1)
+# Entorno de Codex y planificación diaria — TFG (V3.0)
+
+**Actualización del 11/12/2026.** V3.0 rige desde la jornada 31, cerrada documentalmente el 11/12/2026. El seguimiento recoge 31/121 jornadas cerradas. El [alcance vigente](research/scope.md) y la [nota técnica del piloto preservado](research/notes/semana7/semana_07_dia_01.md) son el punto de entrada para la semana 7.
 
 **Actualización del 09/12/2026.** La [nota del día 30](research/notes/semana6/semana_06_dia_05.md) recoge el cierre documental de la semana 6, los criterios de éxito y el envío de la propuesta al tutor. El [borrador del estado del arte](research/notes/semana5/estado_del_arte_borrador.md) sigue pendiente de revisión e integración en la plantilla académica.
 

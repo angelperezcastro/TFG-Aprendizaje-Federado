@@ -1,4 +1,14 @@
-# Alcance científico (23/11/2026)
+# Alcance científico
+
+## Alcance vigente desde la jornada 31 · V3.0
+
+El TFG estudia políticas de aprendizaje federado bajo heterogeneidad computacional y trabajo local desigual. La opción 1 prioriza reutilizar algoritmos existentes. La selección inicial es **FedAvg, MEC, ECMTC y Oort adaptado de MetaCS-FL**. **LNS** queda como candidato opcional. Se recomienda **Fashion-MNIST**, con particiones **IID y non-IID** para separar la heterogeneidad estadística de la computacional.
+
+El FL síncrono y la comparación bajo un presupuesto temporal global $T$ siguen pendientes de confirmación explícita del tutor. El horizonte global limita el tiempo acumulado de una ejecución. Un plazo por ronda limita una ronda individual cuando el método lo impone. El tiempo virtual se calcula a partir de un modelo de la federación. El tiempo físico mide la duración de pared en el equipo y el tiempo de CPU mide el cómputo consumido por el proceso.
+
+La [decisión de la jornada 31](decisions.md#11122026--jornada-31-inicio-de-la-semana-7-y-transición-a-v30) sustituye las prioridades anteriores. Los planteamientos E, F y C y los estudios de FedProx y FedNova se conservan como antecedentes.
+
+## Delimitación inicial · 23/11/2026
 
 Estudiar aprendizaje federado síncrono con heterogeneidad computacional, en particular agregación cuando los clientes realizan distinto número de actualizaciones locales. Objetivo: evaluar compromiso entre calidad predictiva, convergencia, tiempo virtual y trabajo computacional. FedAvg, FedProx y FedNova son referencias candidatas, no implementaciones obligatorias. No existe propuesta original aprobada.
 
@@ -76,4 +86,4 @@ La privacidad avanzada sigue fuera del alcance experimental inicial; esto no con
 
 ## Priorización provisional del día 26 — 08/12/2026
 
-Dentro del alcance síncrono vigente se prioriza **E**, sensibilidad conjunta a errores de trabajo efectivo y entrega, y después **F**, interacción de la agregación con una política de trabajo por capacidad y plazo. **C** queda como alternativa metodológica. Son oportunidades candidatas, con protocolo, originalidad y validación del tutor pendientes. La priorización admite desarrollar una sola. Véase la [nota del día 26](notes/semana6/semana_06_dia_01.md).
+Dentro del alcance síncrono considerado en la jornada 26 se priorizó **E**, sensibilidad conjunta a errores de trabajo efectivo y entrega, y después **F**, interacción de la agregación con una política de trabajo por capacidad y plazo. **C** queda como alternativa metodológica. Son oportunidades candidatas, con protocolo, originalidad y validación del tutor pendientes. La priorización admite desarrollar una sola. Véase la [nota del día 26](notes/semana6/semana_06_dia_01.md).

@@ -4,7 +4,7 @@ El libro del tutor, `Cronograma_AngelPerez.xlsx`, se conserva tal como se recibi
 
 El libro para consulta es `Cronograma_seguimiento.xlsx`. **Hoja1** conserva las celdas, fórmulas, estilos originales, comentarios y parámetros de impresión del tutor. **Fases** lee sus marcas semanales y muestra la primera y última semana de cada tarea. Los intervalos pueden contener pausas o solapamientos, visibles en Hoja1. La desviación se expresa en semanas entre el lunes de la última semana marcada y la semana de fin efectivo, cuando este consta. La fecha del hito acredita un avance concreto y puede conocerse aunque se desconozcan los límites efectivos de la fase.
 
-**Jornadas** y **Resumen** siguen el PDF diario interno V2.1, con 121 jornadas de lunes a viernes desde el 23/11/2026. La desviación diaria es efectiva menos prevista, en días naturales. Las horas equivalentes proceden del calendario. La evaluación científica de las seis fases usa estados documentales cualitativos.
+**Jornadas** y **Resumen** siguen la planificación interna V2.1 hasta la jornada 30 y V3.0 desde la 31, con 121 jornadas de lunes a viernes desde el 23/11/2026. La desviación diaria es efectiva menos prevista, en días naturales. Las horas equivalentes proceden del calendario. La evaluación científica de las seis fases usa estados documentales cualitativos.
 
 ## Actualización por cierre
 
