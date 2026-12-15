@@ -347,5 +347,99 @@ cliente. La participación por clase y la precisión deberán medirse para
 evaluar sus posibles diferencias entre particiones IID y no IID.
 
 \section{FedNova (candidato)}
+\label{sec:fednova}
+
+Cuando dos clientes parten del mismo modelo, la magnitud de sus
+actualizaciones depende tanto de los datos como del número de pasos que
+ejecutan. Esta dependencia afecta a la interpretación del promedio del
+servidor. Un cliente puede adquirir más influencia en la dirección global
+simplemente porque su dispositivo le permite completar más trabajo por
+ronda. Wang et al.\ estudian este fenómeno como un problema de
+\emph{inconsistencia del objetivo} y proponen FedNova para conservar los
+pesos estadísticos al agregar actualizaciones de distinta longitud
+\citep{NEURIPS2020_564127c0}.
+
+\paragraph{Pesos efectivos de FedAvg.}
+Considérese una ronda con participación completa. El cliente \(i\) posee
+\(n_i\) ejemplos y una función de pérdida local \(F_i\). El objetivo que se
+pretende minimizar es \(F(x)=\sum_i p_i F_i(x)\), donde
+\(p_i=n_i/\sum_j n_j\). Todos los clientes reciben los mismos parámetros
+\(x\). Con descenso de gradiente estocástico (SGD) a tasa constante
+\(\eta>0\), el cliente \(i\) realiza \(\tau_i>0\) pasos. Sea \(g_{ik}\) el
+gradiente utilizado en su paso \(k\), evaluado en los parámetros locales
+de ese instante. Denotando por \(d_i\) la media de esos gradientes, el
+desplazamiento que comunica el cliente es \(\Delta_i=-\eta\tau_i d_i\).
+El promedio ponderado de FedAvg admite entonces la descomposición
+\begin{equation}
+ \sum_i p_i\Delta_i=-\eta\bar{\tau}\sum_i w_i d_i,\qquad
+ \bar{\tau}=\sum_i p_i\tau_i,\qquad
+ w_i=\frac{p_i\tau_i}{\bar{\tau}} .
+ \label{eq:fednova-pesos}
+\end{equation}
+El servidor sigue multiplicando cada desplazamiento por \(p_i\). Sin
+embargo, en la mezcla de direcciones medias de \eqref{eq:fednova-pesos}
+interviene también el trabajo realizado. Si el reparto de pasos se mantiene
+entre rondas, los pesos \(w_i\) pueden favorecer sistemáticamente el objetivo
+de los clientes más activos. Cuando los objetivos locales difieren, un punto
+estacionario de la combinación ponderada por \(w_i\) puede diferir del que
+corresponde a \(F\). Esta interpretación distingue el efecto de los pesos de
+la evolución de los gradientes dentro de cada trayectoria local.
+
+\paragraph{Normalización de las actualizaciones.}
+En la formulación general, el vector \(a_i\) recoge los coeficientes con
+los que el optimizador local acumula los gradientes de la ronda. Su norma
+\(s_i=\lVert a_i\rVert_1\) cuantifica esa acumulación. FedNova divide cada
+desplazamiento por su propio normalizador, pondera las direcciones
+resultantes por \(p_i\) y aplica una escala común \(\tau_{\mathrm{eff}}\).
+Si \(x^+\) representa el modelo tras la agregación, la actualización es
+\begin{equation}
+ x^+=x+\tau_{\mathrm{eff}}\sum_i p_i\frac{\Delta_i}{s_i},
+ \qquad s_i>0 .
+ \label{eq:fednova-agregacion}
+\end{equation}
+Para SGD simple a tasa constante, cada coeficiente vale uno, de modo que
+\(s_i=\tau_i\) y puede elegirse \(\tau_{\mathrm{eff}}=\bar{\tau}\).
+La magnitud de referencia sigue así el trabajo medio de la ronda. Si todos
+realizan el mismo número de pasos, el factor común cancela el divisor de
+cada cliente y se recupera FedAvg sobre las mismas actualizaciones. Para
+otros optimizadores es preciso identificar los coeficientes efectivos.
+El código de los autores mantiene por separado el contador de pasos y el
+normalizador, y aplica el reescalado al agregar.\footnote{\href{https://github.com/JYWa/FedNova/blob/47b4e096dfb19dc43c728896fff335a5befb645d/distoptim/FedNova.py}{Optimizador FedNova de los autores, revisión consultada.}}
+
+\paragraph{Dos ejemplos de una ronda.}
+Para aislar el efecto de los pesos, supónganse dos clientes con gradientes
+constantes \(2\) y \(-2\), pesos \(0{,}6\) y \(0{,}4\), y dos y cinco pasos,
+respectivamente. Desde \(x=10\) y con \(\eta=0{,}1\), los desplazamientos
+son \(-0{,}4\) y \(1\). FedAvg da \(10+0{,}6(-0{,}4)+0{,}4(1)=10{,}16\):
+el cliente de menor peso estadístico determina el signo del cambio.
+Al dividir por los pasos se obtienen \(-0{,}2\) y \(0{,}2\).
+Su promedio ponderado vale \(-0{,}04\) y la escala común es \(3{,}2\).
+Así, \eqref{eq:fednova-agregacion} da \(9{,}872\), un desplazamiento en el
+sentido de descenso del objetivo ponderado por los tamaños locales.
+
+El segundo ejemplo permite observar la deriva local. Sean
+\(F_1(z)=(z-2)^2/2\) y \(F_2(z)=(z-8)^2/2\), con pesos iguales.
+Su promedio tiene el mínimo en el punto inicial \(x=5\). Con la misma tasa,
+el primer cliente realiza un paso hasta \(4{,}7\). El segundo realiza tres:
+pasa por \(5{,}3\) y \(5{,}57\) hasta alcanzar \(5{,}813\). FedAvg produce
+\(5{,}2565\). En FedNova, los desplazamientos por paso son \(-0{,}3\) y
+\(0{,}813/3=0{,}271\). Con escala común dos, el modelo termina en
+\(4{,}971\). Incluso con los pesos estadísticos correctos queda un movimiento
+desde el mínimo: los tres gradientes del segundo cliente se evaluaron en
+puntos distintos. Ambos ejemplos son cálculos de referencia de una ronda.
+
+\paragraph{Interés y límites para el estudio.}
+MEC puede fijar la carga antes del entrenamiento y FedNova puede agregar
+las actualizaciones posteriores. Una comparación candidata entre MEC con
+FedAvg y MEC con FedNova mantendría idénticos los repartos, los ejemplos,
+su orden, el reloj y los pesos estadísticos. Así se podría estudiar el efecto
+de la agregación bajo una misma planificación. El ejecutor deberá distinguir
+la carga asignada, los ejemplos procesados y los pasos efectivos del
+optimizador. Para clientes sin pasos, la división de
+\eqref{eq:fednova-agregacion} queda indefinida. Con participación parcial
+también habrá que especificar los pesos utilizados y su relación con el
+objetivo poblacional. FedNova sigue siendo un candidato condicionado a la
+fidelidad del normalizador, la licencia de los componentes reutilizados,
+las pruebas y el coste de integración.
 
 \section{FedBalancer (candidato)}

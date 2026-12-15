@@ -160,3 +160,5 @@ Desde la jornada 32, el TFG sigue la orientación experimental avalada por el tu
 La [nota sobre la plantilla LaTeX y el índice provisional](research/notes/semana7/plantilla_latex_e_indice_provisional.md) recoge el índice completo de la referencia, su organización técnica y la propuesta de estructura pendiente de revisión por el tutor.
 
 [J33](research/notes/semana7/semana_07_dia_03.md) cerrada el 15/12/2026 tras estudiar Oort y documentar el borrador asistido pendiente de revisión personal. 33/121 jornadas cerradas (27,27 %), 99 horas nominales completadas y 88 jornadas (264 horas nominales) restantes. Fecha límite: 10/05/2027. Próxima jornada: J34, FedNova.
+
+[J34](research/notes/semana7/semana_07_dia_04.md) cerrada el 15/12/2026 con reauditoría favorable. FedNova sigue condicionado al contraste con pasos desiguales en J54. 34/121 jornadas cerradas (28,10 %), 102 horas nominales completadas y 87 jornadas (261 horas nominales) restantes. Fecha límite: 10/05/2027. Próxima jornada: J35, FedBalancer.

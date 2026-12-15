@@ -2,6 +2,10 @@
 
 ## Pendientes vigentes desde la jornada 32 · V3.1
 
+- **Criterio obligatorio de aceptación de FedNova en J54.** Con los mismos pesos y desplazamientos, la implementación deberá reproducir la actualización original con pasos locales desiguales: 9.872 y 4.971 en los [dos ejercicios de referencia](notes/semana7/semana_07_dia_04.md). Una prueba limitada a SGD con idéntico número de pasos positivos, pesos activos de suma uno y escala igual a los pasos comunes oculta la discrepancia: $c_i=p_i$ y el divisor adicional de Flower vale uno.
+
+- **FedNova en J54.** ¿Qué componente admite reutilización fiel y atribuida en Windows/CPU dentro de tres horas? Contrastar el contador de pasos de SGDClassifier por clasificador y los pesos de activos con el objetivo declarado antes de comparar MEC+FedAvg y MEC+FedNova con planificación idéntica. [Estudio J34](notes/semana7/semana_07_dia_04.md).
+
 - **Fidelidad de Oort e integración.** ¿Cómo documentar el efecto de las pérdidas medias normalizadas, el denominador y orden del bono, el corte por posiciones y el *pacer* multiplicativo sobre la selección? ¿Cómo distinguir preseleccionados, registrados en el historial y participantes con carga positiva, y comprobar en cada ronda las cantidades solicitada, ajustada, asignada y ejecutada por clase? [Contraste de J33](notes/semana7/semana_07_dia_03.md).
 
 - **Integración de MEC y ECMTC.** Para el caso inviable de 8 tareas y plazo de 5 s, ECMTC devolvió `([0, 0], inf, inf)` sin excepción. ¿Cómo registrar la inviabilidad y verificar costes finitos, suma, cargas y plazo antes de consumir el vector? Preservar el distinto orden de los costes de MEC y ECMTC y verificar los desempates numéricos al trabajar con perfiles estimados. [Contraste ejecutado en J32](notes/semana7/ecmtc.md).
