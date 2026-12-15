@@ -1,11 +1,11 @@
 # MEMORIA DE CONTINUIDAD — PROYECTO TFG
 
-Última actualización: 11 de diciembre de 2026. Este archivo es la referencia de continuidad del proyecto y se actualiza con evidencias y decisiones verificadas.
+Última actualización: 15 de diciembre de 2026. Este archivo es la referencia de continuidad del proyecto y se actualiza con evidencias y decisiones verificadas.
 
 ## Identidad
 - Universidad de Sevilla (ETSII), Ingeniería Informática - Ingeniería del Software, 2026-27, TFG de 12 ECTS.
 - Tutor: José María Moyano Murillo. Departamento: CCIA.
-- Tema: aprendizaje federado con heterogeneidad computacional y trabajo local desigual. El escenario y los métodos de trabajo vigentes se recogen en el [alcance V3.0](research/scope.md).
+- Tema: aprendizaje federado con heterogeneidad computacional y trabajo local desigual. El escenario y los métodos de trabajo vigentes se recogen en el [alcance V3.1](research/scope.md).
 - CPU principal Ryzen 3 3100, RAM 16 GB, GPU sin verificar; priorizar pocos clientes/modelos pequeños.
 - Calendario base 23/11/2026–10/05/2027: 121 jornadas × 3 horas = 363 h previstas; 48 días de fin de semana libres. Festivos entre semana se cuentan salvo replanificación. No es un registro de horas efectivamente trabajadas.
 
@@ -151,3 +151,11 @@ Referencias internas: `AGENTS.md`, `SKILLS_REGISTRO.md`, `CONFIGURACION_CODEX_TF
 El 11/12/2026 comenzó la jornada 31, con fecha nominal 04/01/2027. V3.0 rige desde esta jornada y las jornadas 1–30 permanecen cerradas con su planificación histórica. La jornada 31 se cerró documentalmente el 11/12/2026 con auditoría APTO, sin hallazgos críticos. La cobertura acumulada es de 31/121 jornadas (25,62 %).
 
 Se seleccionó reutilizar algoritmos existentes. La [decisión registrada](research/decisions.md#11122026--jornada-31-inicio-de-la-semana-7-y-transición-a-v30) documenta la reorientación posterior a la tutoría. El [piloto quedó preservado](research/notes/semana7/semana_07_dia_01.md), con reproducción y validación científica pendientes. Las cuestiones para la confirmación explícita del tutor figuran en [preguntas](research/questions.md).
+
+## Actualización del 15/12/2026 · V3.1
+
+Desde la jornada 32, el TFG sigue la orientación experimental avalada por el tutor. La [respuesta comunicada y las decisiones](research/decisions.md) distinguen el aval de la selección de métodos y del diseño pendientes. FedNova y FedBalancer se incorporan al plan como candidatos prioritarios y LNS queda como reserva. Ángel realizó el estudio conceptual y matemático de MEC y ECMTC y resolvió el ejercicio manual. A petición expresa de Ángel, Codex contrastó las implementaciones originales y redactó directamente ambos borradores iniciales. Siguen pendientes de revisión y validación personal. La responsabilidad científica corresponde a Ángel, que deberá declarar el uso de IA según las normas aplicables y las indicaciones del tutor. No consta autorización específica del tutor para este procedimiento. Los escenarios experimentales y la reestructuración del índice se concretarán más adelante.
+
+[J32](research/notes/semana7/semana_07_dia_02.md) cerrada el 15/12/2026. 32/121 jornadas cerradas (26,45 %), 96 horas nominales completadas y 89 jornadas (267 horas nominales) restantes. Fecha límite: 10/05/2027. Próxima jornada: J33, semana 7, día 3.
+
+La [nota sobre la plantilla LaTeX y el índice provisional](research/notes/semana7/plantilla_latex_e_indice_provisional.md) recoge el índice completo de la referencia, su organización técnica y la propuesta de estructura pendiente de revisión por el tutor.

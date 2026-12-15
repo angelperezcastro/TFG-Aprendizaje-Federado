@@ -229,3 +229,16 @@ El PDF V3.0 documenta la reorientación tras la tutoría del 11/12 y la selecci�
 - `smoke.py` y `trace.json` se localizaron juntos bajo `%TEMP%` y se preservó el directorio completo en `results/raw/pilotos/tfg-fl-c4c73fa9fabe4c08aec0b0888715a884/`, que Git ignora. La copia se cotejó por SHA-256 archivo por archivo. `smoke.py`: `69ee00e6c8b174c40d5fcdb9b0542c7f6ff187c760b2775d02a065876698f463`. `trace.json`: `e51750248c1f2a08fef45a72368f21c8e3fba9d50e3fb2df7916e0fe6e77dfec`.
 - El código usa cuatro clientes y subconjuntos de 512 ejemplos de entrenamiento y 200 de prueba. Emplea agregación ponderada común a las cuatro políticas y un horizonte de 5 s **virtuales** en el piloto. La traza contiene las ocho combinaciones de método y partición (IID y non-IID), con asignaciones de trabajo, tiempo virtual acumulado, exactitud y pérdida por ronda. Es evidencia preliminar de viabilidad en esa configuración. La reproducibilidad y la comparación científica quedan por verificar.
 - La referencia Git del clon local de MetaCS-FL apunta al commit `ecab759c95549dac7ca767ee1bde3c3c223b7ebb`, citado en el PDF V3.0 (pp. 31 y 38) junto con la configuración y los comandos reportados. Quedan pendientes la validación del entorno distribuido en Windows y la reproducción del piloto.
+
+## 15/12/2026 — V3.1, vigente desde la jornada 32
+
+**Respuesta del tutor comunicada por Ángel.** El tutor avala orientar el TFG hacia un estudio experimental, anuncia que preparará posibles escenarios y autoriza seguir estudiando los algoritmos y comenzar su descripción en la memoria LaTeX. El índice deberá reestructurarse posteriormente. El aval corresponde a la orientación experimental. La selección definitiva de métodos, los escenarios, el FL exclusivamente síncrono, el horizonte global $T$ y el índice definitivo siguen pendientes de confirmación.
+
+**Plan de trabajo V3.1.** Se mantiene la reutilización y el mínimo de cuatro métodos con viabilidad inicial en el piloto de J31. Se aspira a seis incorporando FedNova y FedBalancer si superan los criterios de fidelidad al método original, licencia, pruebas y coste. LNS queda como reserva. Los resultados del piloto y sus pendientes técnicos se conservan.
+
+| Candidato | Estudio | Intento de integración | Límite inicial |
+|---|---|---|---|
+| FedNova | J34 | J54 | 3 horas |
+| FedBalancer | J35 | J59 | 3 horas |
+
+Desde J32, Ángel comenzará a redactar personalmente las descripciones en LaTeX. Para cada método trabajará el artículo original, la formulación matemática, un ejemplo manual, la correspondencia artículo-código y las limitaciones. Codex apoyará el estudio, la verificación y la revisión. Esta decisión no cierra J32 ni altera los 31 cierres, las 121 jornadas, las 363 horas nominales o la fecha límite del 10/05/2027.

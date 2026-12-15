@@ -1,6 +1,15 @@
 # Alcance científico
 
-## Alcance vigente desde la jornada 31 · V3.0
+## Alcance vigente desde la jornada 32 · V3.1 (15/12/2026)
+
+El TFG se orienta a un **estudio experimental** sobre heterogeneidad computacional y trabajo local desigual. Se mantiene la opción 1 de reutilizar algoritmos existentes y la recomendación de **Fashion-MNIST**, con particiones **IID y non-IID** para distinguir la heterogeneidad estadística de la computacional.
+
+- **Métodos principales con viabilidad inicial comprobada en el piloto:** FedAvg, MEC, ECMTC y Oort adaptado de MetaCS-FL. Constituyen el mínimo previsto de cuatro métodos. La reproducción y la validación científica siguen pendientes.
+- **Candidatos adicionales prioritarios:** FedNova y FedBalancer. El objetivo es llegar a seis métodos si ambos satisfacen los criterios de admisión. LNS queda como reserva, sin obligación de incorporar un séptimo método.
+
+Quedan por confirmar los escenarios experimentales que preparará el tutor, el uso exclusivo de FL síncrono, el presupuesto temporal global $T$, la selección definitiva de métodos y el índice definitivo de la memoria. El horizonte global limita la duración acumulada y el plazo por ronda limita una ronda individual. El tiempo virtual se modela para la federación, el tiempo físico se mide en el equipo y el tiempo de CPU cuantifica el cómputo consumido por el proceso. Véanse las [decisiones](decisions.md) y [preguntas pendientes](questions.md).
+
+## Alcance histórico de la jornada 31 · V3.0
 
 El TFG estudia políticas de aprendizaje federado bajo heterogeneidad computacional y trabajo local desigual. La opción 1 prioriza reutilizar algoritmos existentes. La selección inicial es **FedAvg, MEC, ECMTC y Oort adaptado de MetaCS-FL**. **LNS** queda como candidato opcional. Se recomienda **Fashion-MNIST**, con particiones **IID y non-IID** para separar la heterogeneidad estadística de la computacional.
 

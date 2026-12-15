@@ -12,3 +12,18 @@ results/checkpoints/
 .mlruns/
 mlruns/
 *.log
+
+# Productos de compilación de la memoria
+/memoria/**/*.aux
+/memoria/*.toc
+/memoria/*.out
+/memoria/*.lof
+/memoria/*.lot
+/memoria/*.lol
+/memoria/*.blg
+/memoria/*.bbl
+/memoria/*.fls
+/memoria/*.fdb_latexmk
+/memoria/*.synctex.gz
+/memoria/*.tdo
+/memoria/memoria.pdf

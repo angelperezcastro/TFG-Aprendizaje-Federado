@@ -1,0 +1,105 @@
+% Índice provisional V3.1, pendiente de revisión por el tutor.
+\documentclass[a4paper,11pt]{book}
+
+\input definl
+
+\usepackage[utf8x]{inputenc}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{graphicx}          % para importar combinados latex
+\usepackage{amsmath}           % para fórmulas matemáticas
+\usepackage{amsfonts}
+\usepackage{latexsym}
+\usepackage{theorem}
+\usepackage{amssymb}
+\usepackage{lscape}
+\usepackage{listings}          % para imprimir codigo fuente
+\usepackage{eurosym}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{titlesec}
+\usepackage{natbib}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{defi}{{\sc Definicion}}
+\newtheorem{proposition}[theorem]{Proposicion.}
+\newtheorem{corollary}[theorem]{Corollary.}
+\newtheorem{definition}[theorem]{Definicion.}
+
+\renewcommand\lstlistingname{Listado}                   %  default is Listing
+\renewcommand\lstlistlistingname{\'Indice de listados}  %  default is Listings
+\lstset{
+  language=Python,
+  basicstyle=\small,
+  keywordstyle=\bfseries,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=1,
+  numbersep=5pt,
+  frame=single}
+\renewcommand*\thesection{\arabic{section}}
+
+\setlength{\parskip}{2ex}              % después del párrafo, doble línea
+\addto\captionsspanish{\renewcommand{\listtablename}{Índice de tablas}}
+\addto\captionsspanish{\renewcommand{\listfigurename}{Índice de figuras}}
+
+\numberwithin{section}{chapter}
+
+\titleformat{\chapter}[hang]
+{\normalfont\huge\bfseries}{\thechapter. }{0pt}{\Huge}
+
+\makeatletter
+\def\cleardoublepage{\clearpage\if@twoside \ifodd\c@page\else
+  \hbox{}
+  \thispagestyle{empty}
+  \newpage
+  \if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
+
+\hyphenation{
+}
+
+\begin{document}
+
+\pagenumbering{Roman}
+\include{titulo/titulo}
+\clearpage
+\pagestyle{plain}
+
+\include{resumen/resumen_abstract}
+
+\tableofcontents
+\cleardoublepage
+
+\addcontentsline{toc}{chapter}{\listfigurename} % para que aparezca en el indice de contenidos
+\listoffigures % indice de figuras
+\cleardoublepage
+
+\addcontentsline{toc}{chapter}{\listtablename} % para que aparezca en el indice de contenidos
+\listoftables % indice de tablas
+\cleardoublepage
+
+
+
+
+\pagestyle{fancy}
+\pagenumbering{arabic}
+\include{capitulos/introduccion}
+\include{capitulos/fundamentos}
+\include{capitulos/estado_del_arte}
+\include{capitulos/metodos}
+\include{capitulos/metodologia}
+\include{capitulos/implementacion}
+\include{capitulos/resultados}
+\include{capitulos/conclusiones}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliografía}
+\bibliographystyle{unsrt}
+\bibliography{../references/references,../references/mec}
+\appendix
+\include{anexos/anexos}
+\end{document}

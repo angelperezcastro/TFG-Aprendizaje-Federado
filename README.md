@@ -1,6 +1,6 @@
-# Entorno de Codex y planificación diaria — TFG (V3.0)
+# Entorno de Codex y planificación diaria — TFG (V3.1)
 
-**Actualización del 11/12/2026.** V3.0 rige desde la jornada 31, cerrada documentalmente el 11/12/2026. El seguimiento recoge 31/121 jornadas cerradas. El [alcance vigente](research/scope.md) y la [nota técnica del piloto preservado](research/notes/semana7/semana_07_dia_01.md) son el punto de entrada para la semana 7.
+**Actualización del 15/12/2026.** V3.1 rige desde J32, cerrada el 15/12/2026. El tutor avala la orientación experimental y quedan por concretar los escenarios, el diseño y la selección definitiva. El seguimiento recoge 32/121 jornadas cerradas (26,45 %), 96 horas nominales completadas y 89 jornadas (267 horas nominales) restantes. Fecha límite: 10/05/2027. Próxima jornada: J33, semana 7, día 3. El [alcance vigente](research/scope.md) y la [nota técnica del piloto preservado](research/notes/semana7/semana_07_dia_01.md) son el punto de entrada para la semana 7.
 
 **Actualización del 09/12/2026.** La [nota del día 30](research/notes/semana6/semana_06_dia_05.md) recoge el cierre documental de la semana 6, los criterios de éxito y el envío de la propuesta al tutor. El [borrador del estado del arte](research/notes/semana5/estado_del_arte_borrador.md) sigue pendiente de revisión e integración en la plantilla académica.
 
@@ -23,8 +23,8 @@ El calendario base conserva 25 semanas, 121 jornadas previstas y 363 horas hasta
 - La consolidación de `research/notes/semana2/semana_02_dia_05.md` distingue fundamentos, ejercicios didácticos y lecturas pendientes.
 - `research/notes/semana2/fundamentos_memoria_borrador.md` es un borrador provisional, pendiente de revisión personal e integración en la plantilla LaTeX; esta no está en el repositorio.
 - [BibTeX](references/references.bib) y [matriz](research/papers/literature-matrix.csv) contienen 26 referencias y 24 publicaciones, respectivamente, con 24 claves comunes.
-- 30 de 121 jornadas cerradas documentalmente (24,79 %), con seis semanas cerradas y 90 de 363 horas equivalentes planificadas. La jornada 30 se realizó el 09/12/2026 frente al 01/01/2027 previsto, con 23 días naturales de adelanto.
-- Propuesta y seis bloques de preguntas remitidos al tutor el 09/12/2026, según confirmación del estudiante. Siguen pendientes la respuesta, la contribución definitiva, el protocolo, la factibilidad, la reproducción y la autoevaluación personal.
+- Al cierre de J30 constaban 30 de 121 jornadas cerradas documentalmente (24,79 %), con seis semanas cerradas y 90 de 363 horas equivalentes planificadas. La jornada 30 se realizó el 09/12/2026 frente al 01/01/2027 previsto, con 23 días naturales de adelanto.
+- Propuesta y seis bloques de preguntas remitidos al tutor el 09/12/2026, según confirmación del estudiante. La respuesta del 15/12 consta en [decisiones](research/decisions.md). Siguen pendientes los escenarios, el protocolo, la reproducción, la validación científica y la autoevaluación personal.
 - OpenAlex y arXiv se utilizaron para la revisión selectiva. CUA pudo observar Zotero, pero la importación automática se detuvo sin modificar la biblioteca por control no fiable; se mantiene la importación manual y no se añadirá Zotero MCP en esta fase. Verificados en el día 22 el PDF editorial de Zeng y el preprint v2 de FedaGrac.
 
 ## Seguridad

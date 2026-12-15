@@ -1,8 +1,11 @@
 # Preguntas abiertas
 
-## Pendientes vigentes desde la jornada 31 · V3.0
+## Pendientes vigentes desde la jornada 32 · V3.1
 
-- **Tutor.** ¿Confirma explícitamente el FL síncrono y el presupuesto temporal global $T$ como base de comparación? ¿Qué plazo por ronda, si procede, aplica a cada política?
+- **Integración de MEC y ECMTC.** Para el caso inviable de 8 tareas y plazo de 5 s, ECMTC devolvió `([0, 0], inf, inf)` sin excepción. ¿Cómo registrar la inviabilidad y verificar costes finitos, suma, cargas y plazo antes de consumir el vector? Preservar el distinto orden de los costes de MEC y ECMTC y verificar los desempates numéricos al trabajar con perfiles estimados. [Contraste ejecutado en J32](notes/semana7/ecmtc.md).
+
+- **Tutor.** ¿Qué escenarios experimentales propondrá el tutor? ¿Confirma un diseño exclusivamente síncrono y un presupuesto temporal global $T$? ¿Qué plazo por ronda aplica, si procede?
+- **Métodos y memoria.** ¿Qué métodos entrarán en la comparación definitiva tras las pruebas de fidelidad, licencia y coste de FedNova y FedBalancer? ¿Cómo se reestructurará el índice de la memoria y cuál será su versión definitiva?
 - **Protocolo.** ¿Cómo se fijarán el horizonte, el reloj virtual y su calibración? Quedan por definir la medición del tiempo físico y de CPU, los costes incluidos, las particiones, las semillas emparejadas y los criterios de comparación.
 - **Piloto.** Falta reproducir la traza, cotejar durante la integración y validación el coste interno de Oort adaptado con el reloj común, en particular el uso del mismo ancho de banda numérico como bits/s y bytes/s y validar el alcance científico de la comparación. Véanse el [alcance vigente](scope.md) y la [nota técnica](notes/semana7/semana_07_dia_01.md).
 

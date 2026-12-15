@@ -1,0 +1,193 @@
+\usepackage{fancyvrb}
+
+
+\usepackage{fancyhdr}
+
+\usepackage[spanish,activeacute]{babel}
+
+
+
+\usepackage{color} % para importar dibujos coloreados
+\usepackage{rotating} % para usar \begin{sideways} que rota tabla 90 grados
+\usepackage[colorinlistoftodos,textwidth=29mm,spanish]{todonotes} % para las notas de TODO:
+
+
+\usepackage[sfdefault]{ClearSans}
+\usepackage[T1]{fontenc}
+
+
+\voffset          -5mm
+\cfoot{}
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[RE]{{\small  \nouppercase{\leftmark}}}
+\fancyhead[LO]{{\small  \nouppercase{\rightmark}}}
+\fancyhead[LE,RO]{\thepage}
+
+\setlength{\headheight}{15pt}
+
+
+\parskip 1.5ex
+
+
+
+
+
+\voffset -0,2cm
+
+\textheight 21.5cm
+
+\textwidth 14.2cm
+
+
+\oddsidemargin 1cm % estos dos son para que no varíen tanto
+
+\evensidemargin 0,5cm % los margenes entre pags pares e impares
+
+
+\let\headwidth\textwidth
+
+
+
+
+\setlength{\marginparwidth}{27mm}
+
+
+
+\newlength{\hsbw}
+
+\newcounter{sesioncount}
+\setcounter{sesioncount}{0}
+
+
+\newenvironment{sesion*}
+  {\begin{flushleft}
+   \setlength{\hsbw}{\linewidth}
+   \addtolength{\hsbw}{-\arrayrulewidth}
+   \addtolength{\hsbw}{-\tabcolsep}
+   \addtolength{\hsbw}{-\tabcolsep}
+   \begin{tabular}{@{}|c@{}|@{}}\hline
+   \begin{minipage}[b]{\hsbw}
+   \vspace{2mm}
+   \begingroup}
+  {\endgroup\vspace{-3mm}
+   \end{minipage} \\
+   \hline
+   \end{tabular}
+   \end{flushleft}}
+
+\newenvironment{sesion}
+  {\begin{flushleft}
+   \setlength{\hsbw}{\linewidth}
+   \begin{tabular}{@{}|c@{}|@{}}\hline
+   \begin{minipage}[b]{\hsbw}
+   \vspace*{4mm}
+   \em
+   \begingroup}
+  {\endgroup \vspace{4mm}
+   \end{minipage} \\
+   \hline
+   \end{tabular}
+   \end{flushleft}}
+
+\newenvironment{sesion+}
+  {\begin{flushleft}
+   \setlength{\hsbw}{\linewidth}
+   \addtolength{\hsbw}{-\arrayrulewidth}
+   \addtolength{\hsbw}{-\tabcolsep}
+   \addtolength{\hsbw}{-\tabcolsep}
+   \begin{tabular}{@{}|c@{}|@{}}\hline
+   \begin{minipage}[b]{\hsbw}
+   \vspace*{-.5pt}
+   \begin{flushright}
+   \rule{0.01in}{.15in}\rule{0.3in}{0.01in}\hspace{-0.35in}
+   \raisebox{0.04in}{\makebox[0.3in][c]{\footnotesize \thesesioncount}}
+   \end{flushright}
+   \vspace*{-.47in}
+   \begingroup}
+  {\endgroup\vspace{-3mm}
+   \end{minipage} \\
+   \end{tabular}
+   \end{flushleft}}
+
+\newenvironment{sesion-}
+  {\begin{flushleft}
+   \setlength{\hsbw}{\linewidth}
+   \addtolength{\hsbw}{-\arrayrulewidth}
+   \addtolength{\hsbw}{-\tabcolsep}
+   \addtolength{\hsbw}{-\tabcolsep}
+   \begin{tabular}{@{}|c@{}|@{}}%\hline
+   \begin{minipage}[b]{\hsbw}
+   \vspace{2mm}
+   \begingroup}
+  {\endgroup\vspace{-3mm}
+   \end{minipage} \\
+   \hline
+   \end{tabular}
+   \end{flushleft}}
+
+\newenvironment{sesionx}
+  {\begin{flushleft}
+   \setlength{\hsbw}{\linewidth}
+   \addtolength{\hsbw}{-\arrayrulewidth}
+   \addtolength{\hsbw}{-\tabcolsep}
+   \addtolength{\hsbw}{-\tabcolsep}
+   \begin{tabular}{@{}|c@{}|@{}}%\hline
+   \begin{minipage}[b]{\hsbw}
+   \vspace{2mm}
+   \begingroup}
+  {\endgroup\vspace{-3mm}
+   \end{minipage} \\
+   \end{tabular}
+   \end{flushleft}}
+
+\newcommand{\boxref}[1]
+  {\fbox{\footnotesize \phantom{4}\!\!\!\!\!\! \ref{#1}}}
+
+\newcommand{\boxrefdos}[2]
+  {\fbox{\footnotesize \phantom{4}\!\!\!\!\!\! \ref{#1}-\ref{#2}}}
+
+\newcommand{\codeindex}[1]{\index{#1@{\tt #1}}}
+
+\newcommand{\labelindex}[1]{\label{#1}\codeindex{#1}}
+
+
+\DefineVerbatimEnvironment{CVerbatim}{Verbatim}
+{ commandchars=\\\{\},
+  codes={\catcode`$=3\catcode`$=3},
+  fontsize=\small,
+  fontfamily=verdana,
+  frame=single}
+
+
+\newcommand{\te}{\vdash}
+\newcommand{\lif}{\rightarrow}
+\newcommand{\m}{\models}
+
+\newcommand{\la}{\forall}
+\newcommand{\liff}{\leftrightarrow}
+\newcommand{\Lor}{\bigvee}
+\newcommand{\Land}{\bigwedge}
+
+
+
+\newcommand{\nl}{\newline}
+
+
+
+\newcommand{\dip}{\searrow\!\!\!\!\nwarrow}
+\newcommand{\dis}{\nearrow\!\!\!\!\swarrow}
+\newcommand{\udp}{\nwarrow}
+\newcommand{\ddp}{\searrow}
+\newcommand{\uds}{\nearrow}
+\newcommand{\dds}{\swarrow}
+
+\newcommand{\ua}{\uparrow}
+\newcommand{\da}{\downarrow}
+
+\newcommand{\uda}{\uparrow\!\!\downarrow}
+
+
+\usepackage{cmtt}
+\renewcommand{\ttdefault}{cmtt}

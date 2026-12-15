@@ -1,0 +1,230 @@
+\chapter{Métodos considerados}
+\label{cap:metodos}
+
+\section{FedAvg}
+
+\section{MEC}
+\label{sec:mec}
+
+En una ronda de aprendizaje federado en la que el servidor espera a todos los
+participantes, repartir el mismo número de ejemplos entre clientes de distinta
+velocidad puede prolongar la espera. El primero que termina queda a la espera
+del último, aunque podría haber procesado parte de su carga. Nunes et al.\
+proponen MEC (\emph{Minimal Makespan and Energy Consumption FL Schedule})
+para decidir cuánto trabajo asignar a cada cliente antes del entrenamiento
+local \citep{DBLP:conf/sbac-pad/NunesBDP24}. El resultado de esta decisión es
+un reparto de tareas. La combinación posterior de las actualizaciones de los
+modelos corresponde a la regla de agregación.
+
+\paragraph{Modelo de una ronda.}
+Sea \(Q\) el número entero de tareas que se deben repartir entre \(n\)
+clientes. Una tarea representa una unidad de trabajo local, por ejemplo, un
+ejemplo de entrenamiento si así se define la carga. Para cada cliente \(i\),
+el conjunto \(A_i\) contiene las cargas enteras no negativas admisibles. La
+decisión \(x_i\) indica cuántas recibe. Incluir el cero en \(A_i\) permite
+prescindir de ese cliente durante la ronda. El servidor dispone, para cada
+carga \(j\in A_i\), de un tiempo estimado \(P_i(j)\) y una energía estimada
+\(E_i(j)\). MetaCS-FL almacena ambos costes en la misma posición que ocupa
+\(j\) en la lista de cargas del cliente, lo que permite representar capacidades
+discontinuas.
+
+Si los clientes trabajan en paralelo, el tiempo de finalización del reparto
+(\emph{makespan}) viene dado por el mayor de los tiempos individuales. La
+energía del reparto se obtiene sumando los costes de los clientes. El objetivo
+descrito por los autores en su resumen de SC24\footnote{Nunes et al.,
+\emph{Optimal Client Selection Algorithms for Federated Learning},
+\url{https://sc24.supercomputing.org/proceedings/poster/poster_files/post232s2-file3.pdf}.}
+se expresa aquí con la notación del TFG:
+\begin{equation}
+  \underset{x}{\operatorname{min}_{\mathrm{lex}}}
+  \left(\max_{1\le i\le n}P_i(x_i),\ \sum_{i=1}^{n}E_i(x_i)\right),
+  \qquad x_i\in A_i,\quad \sum_{i=1}^{n}x_i=Q .
+  \label{eq:mec-objetivo}
+\end{equation}
+El orden lexicográfico de \eqref{eq:mec-objetivo} da prioridad al tiempo.
+Solo entre repartos que alcanzan el menor tiempo posible se elige el de menor
+energía. Por tanto, ni siquiera un ahorro energético considerable justifica
+prolongar la ronda.
+
+\paragraph{Resolución mediante programación dinámica.}
+Las siguientes recurrencias describen los dos recorridos de
+\texttt{mec.py} en MetaCS-FL v0.2.0.
+% TODO: Cotejar notación, hipótesis, pseudocódigo y demostración con el artículo íntegro.
+Sea \(M_i(t)\) el menor tiempo necesario para repartir exactamente \(t\)
+tareas entre los primeros \(i\) clientes, con \(0\le t\le Q\). Para un
+único cliente, \(M_1(t)=P_1(t)\) si \(t\in A_1\). Los estados
+inalcanzables toman el valor \(+\infty\), que también se asigna al mínimo
+de un conjunto vacío. Para cada cliente adicional, la función
+\texttt{min\_max\_time} evalúa
+\begin{equation}
+ M_i(t)=\min_{\substack{j\in A_i\\j\le t}}
+        \max\{M_{i-1}(t-j),P_i(j)\}.
+ \label{eq:mec-tiempo}
+\end{equation}
+Asignar \(j\) tareas al último cliente deja exactamente \(t-j\) para los
+anteriores. El máximo de \eqref{eq:mec-tiempo} recoge la espera hasta que
+ambas partes terminan. Si existe un reparto factible, \(D^\star=M_n(Q)\)
+es el plazo más ajustado que permite completarlo. MEC calcula este valor
+internamente. Un plazo \(D\) impuesto a una ronda y un presupuesto global
+\(T\) compartido por varias rondas son restricciones distintas.
+
+En el segundo recorrido, \texttt{min\_sum\_energy} conserva las cargas
+\(B_i=\{j\in A_i:j\le Q,\ P_i(j)\le D^\star\}\). Sea \(S_i(t)\) la
+menor energía que permite completar el mismo subproblema con esas cargas.
+El caso base vale \(S_1(t)=E_1(t)\) para \(t\in B_1\), e infinito en los
+demás casos. La transición suma la energía de las dos partes:
+\begin{equation}
+ S_i(t)=\min_{\substack{j\in B_i\\j\le t}}
+       \{S_{i-1}(t-j)+E_i(j)\}.
+ \label{eq:mec-energia}
+\end{equation}
+El filtro garantiza que cualquier reparto completo considerado en
+\eqref{eq:mec-energia} respeta el tiempo óptimo. Cada mejora guarda la carga
+elegida. Desde el estado \((n,Q)\), el algoritmo recupera esa carga y la
+resta del total pendiente antes de retroceder al cliente anterior. Con cargas
+distintas entre cero y \(Q\), cada recorrido visita \(n(Q+1)\) estados y
+examina hasta \(Q+1\) cargas por estado. El coste temporal en el peor caso
+es \(O(nQ^2)\) y las tablas requieren \(O(nQ)\) espacio para \(Q\ge1\).
+Si \(Q\) es inalcanzable, los costes infinitos permiten detectar el fallo:
+la tabla de decisiones inicializada a cero puede devolver un vector que
+incumple la conservación del trabajo.
+
+\paragraph{Ejemplo de dos clientes.}
+Considérense ocho tareas y \(A_1=A_2=\{0,\ldots,8\}\). Para una carga \(j\),
+los tiempos son \(P_1(j)=j\) y \(P_2(j)=3j\) segundos, y las energías
+son \(E_1(j)=5j\) y \(E_2(j)=2j\) julios. Si el segundo cliente recibe
+\(k\) tareas, el primero recibe \(8-k\). El tiempo es \(\max(8-k,3k)\):
+para \(k\le1\) el primero tarda al menos siete segundos y para \(k\ge3\)
+el segundo tarda al menos nueve. Con \(k=2\) ambos terminan en seis segundos.
+Este único reparto de tiempo mínimo consume \(5\cdot6+2\cdot2=34\) julios.
+La llamada a MEC comprobada en J32 devolvió, en ese orden, la asignación
+\((6,2)\), el tiempo de seis segundos y la energía de 34 julios.
+
+\paragraph{Alcance experimental.}
+MEC permite estudiar el efecto de distribuir el trabajo según la velocidad
+y el coste energético manteniendo fija la agregación. La optimalidad se
+refiere a los perfiles suministrados. En el piloto de J31, el tiempo virtual
+incluía un coste de comunicación para cada cliente activo y la energía se
+estimó únicamente para el cómputo. Una medición física podría producir
+otro orden entre repartos. Con datos no IID, favorecer de forma reiterada
+a ciertos clientes podría reducir la representación de clases concentradas
+en otros. Esta hipótesis requiere observar participación y precisión durante
+el entrenamiento: la duración óptima de una ronda, por sí sola, no determina
+la precisión del modelo global.
+
+\section{ECMTC}
+\label{sec:ecmtc}
+
+Cuando el servidor fija de antemano cuánto puede durar una ronda, cabe
+preguntarse qué reparto consume menos energía dentro del tiempo disponible.
+ECMTC (\emph{Minimal Energy Consumption and Makespan FL Schedule under Time
+Constraint}) responde a esta pregunta. Nunes et al.\ presentan MEC y ECMTC
+como dos políticas de planificación del trabajo local
+\citep{DBLP:conf/sbac-pad/NunesBDP24}. Según el resumen de los autores citado
+en la sección~\ref{sec:mec}, ECMTC da prioridad a la energía total y utiliza
+el tiempo de finalización para desempatar. El servidor puede aplicar después
+la misma regla de agregación a las actualizaciones obtenidas con cualquiera
+de los dos repartos.
+
+\paragraph{Plazo y factibilidad.}
+Con la notación de \eqref{eq:mec-objetivo}, sea \(D\) el plazo de la ronda.
+Para decidir si una carga es admisible se incluye el caso en que el cliente
+termina exactamente en \(D\). Si \(\mathcal{F}(D)\) denota el conjunto de
+repartos que cumplen el plazo y completan el trabajo, el problema es
+\begin{equation}
+ \begin{aligned}
+ \mathcal{F}(D)&=\left\{x:\ x_i\in A_i,\ P_i(x_i)\le D\
+    \text{ para todo }i,\ \sum_{i=1}^{n} x_i=Q\right\},\\
+ &\underset{x\in\mathcal{F}(D)}{\operatorname{min}_{\mathrm{lex}}}
+    \left(\sum_{i=1}^{n} E_i(x_i),\ \max_{1\le i\le n} P_i(x_i)\right).
+ \end{aligned}
+ \label{eq:ecmtc-objetivo}
+\end{equation}
+El valor \(D^\star\) calculado por MEC mediante \eqref{eq:mec-tiempo}
+permite interpretar esta restricción. Si existe algún reparto de las \(Q\)
+tareas, todos tardan al menos \(D^\star\) y al menos uno termina en ese
+tiempo. Por tanto, con idénticas capacidades y perfiles, ECMTC tiene solución
+exactamente cuando \(D\ge D^\star\). En el umbral, ambos métodos alcanzan
+los mismos costes óptimos, aunque puede haber varios repartos empatados.
+Por encima del umbral, el conjunto factible puede crecer y la energía mínima
+solo puede disminuir o mantenerse. El presupuesto global \(T\), cuando se
+aplica, limita el tiempo acumulado de varias rondas y queda fuera de
+\eqref{eq:ecmtc-objetivo}.
+
+\paragraph{Programación dinámica.}
+La recurrencia siguiente se ha verificado en \texttt{ecmtc.py} de MetaCS-FL
+v0.2.0. El módulo filtra primero las cargas de cada cliente y conserva
+\(B_i(D)=\{j\in A_i:j\le Q,\ P_i(j)\le D\}\). Que cada cliente conserve
+alguna carga es necesario, pero todavía debe existir una combinación que sume
+exactamente \(Q\). Para los primeros \(i\) clientes y un total parcial de
+\(t\) tareas, el estado \((U_i(t),V_i(t))\) guarda la menor energía y,
+entre los repartos con esa energía, el menor tiempo de finalización.
+Para el primer cliente, el estado vale \((E_1(t),P_1(t))\) si
+\(t\in B_1(D)\). Los estados inalcanzables conservan el par
+\((+\infty,+\infty)\). Para \(i>1\), la transición es
+\begin{equation}
+ (U_i(t),V_i(t))=
+ \min_{\substack{j\in B_i(D)\\ j\le t}}^{\mathrm{lex}}
+ \left(U_{i-1}(t-j)+E_i(j),\
+       \max\{V_{i-1}(t-j),P_i(j)\}\right).
+ \label{eq:ecmtc-estado}
+\end{equation}
+Asignar \(j\) tareas al cliente actual añade su energía al coste anterior;
+el tiempo lo determina la parte que termina más tarde. En cada comparación
+de \eqref{eq:ecmtc-estado}, el código consulta el tiempo como criterio de
+mejora solo si las energías son iguales en coma flotante. Si coinciden ambos
+costes, conserva la primera elección recorrida. Para recuperar un reparto
+factible, parte de \((n,Q)\), lee la carga guardada y la resta antes de pasar
+a la fila anterior. Con cargas distintas entre cero y \(Q\), cada uno de
+los \(n(Q+1)\) estados examina a lo sumo \(Q+1\) cargas. El coste temporal
+en el peor caso es \(O(nQ^2)\) y el espacio auxiliar es \(O(nQ)\) para
+\(Q\ge1\).
+% TODO: Cotejar las hipótesis, el pseudocódigo y la prueba con el artículo íntegro.
+
+\paragraph{Comparación con MEC.}
+En el ejemplo de ocho tareas de la sección~\ref{sec:mec}, asignar \(k\)
+al segundo cliente exige simultáneamente \(8-k\le D\) y \(3k\le D\).
+Cada tarea trasladada al segundo cliente ahorra tres julios, de modo que
+conviene elegir el mayor entero \(k\) que cumpla ambas desigualdades.
+La tabla~\ref{tab:ecmtc-plazos} recoge las soluciones contrastadas en J32.
+\begin{table}[htbp]
+ \centering
+ \caption{Repartos para ocho tareas con los mismos perfiles de coste.}
+ \label{tab:ecmtc-plazos}
+ \begin{tabular}{lrrrr}
+ \hline
+ Método & \(D\) (s) & Reparto & Duración (s) & Energía (J) \\
+ \hline
+ MEC   & --- & \((6,2)\) & 6 & 34 \\
+ ECMTC & 5   & Inviable  & --- & --- \\
+ ECMTC & 6   & \((6,2)\) & 6 & 34 \\
+ ECMTC & 9   & \((5,3)\) & 9 & 31 \\
+ ECMTC & 24  & \((0,8)\) & 24 & 16 \\
+ \hline
+ \end{tabular}
+\end{table}
+Con cinco segundos, el primer cliente exige \(k\ge3\) y el segundo exige
+\(k\le1\). La instancia carece de solución. En esa llamada, MetaCS-FL
+devolvió el vector \((0,0)\), seguido de energía y tiempo infinitos. Ese
+vector procede de la reconstrucción sobre la tabla inicializada a cero y
+deja las ocho tareas sin asignar. La integración debe comprobar la finitud
+de los costes y la validez del reparto antes de utilizarlo.
+
+\paragraph{Alcance experimental.}
+Comparar ambos métodos permite estudiar cuánto cambia la participación al
+relajar el plazo con una carga total fija. En el ejemplo, el plazo más
+holgado permite concentrar todo el trabajo en el cliente energéticamente
+más eficiente. El ahorro calculado depende de los perfiles: en J31 la energía
+era una estimación del cómputo, sin medición física del consumo. Si los datos
+se distribuyen de forma no IID, una participación más concentrada podría
+alterar la representación de ciertas clases. Para evaluar esa hipótesis
+habrá que observar qué clientes participan y cómo evolucionan las métricas
+del modelo. La optimización energética por ronda no establece por sí sola
+una mejora de precisión o de convergencia.
+% TODO: Evaluar la sensibilidad de los desempates a la precisión de los perfiles.
+
+\section{Oort adaptado de MetaCS-FL}
+
+\section{FedNova (candidato)}
+
+\section{FedBalancer (candidato)}
