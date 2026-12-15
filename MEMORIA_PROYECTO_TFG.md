@@ -154,8 +154,7 @@ Se seleccionó reutilizar algoritmos existentes. La [decisión registrada](resea
 
 ## Actualización del 15/12/2026 · V3.1
 
-Desde la jornada 32, el TFG sigue la orientación experimental avalada por el tutor. La [respuesta comunicada y las decisiones](research/decisions.md) distinguen el aval de la selección de métodos y del diseño pendientes. FedNova y FedBalancer se incorporan al plan como candidatos prioritarios y LNS queda como reserva. Ángel realizó el estudio conceptual y matemático de MEC y ECMTC y resolvió el ejercicio manual. A petición expresa de Ángel, Codex contrastó las implementaciones originales y redactó directamente ambos borradores iniciales. Siguen pendientes de revisión y validación personal. La responsabilidad científica corresponde a Ángel, que deberá declarar el uso de IA según las normas aplicables y las indicaciones del tutor. No consta autorización específica del tutor para este procedimiento. Los escenarios experimentales y la reestructuración del índice se concretarán más adelante.
-
+Desde la jornada 32, el TFG sigue la orientación experimental avalada por el tutor. La [respuesta comunicada y las decisiones](research/decisions.md) distinguen el aval de la selección de métodos y del diseño pendientes. FedNova y FedBalancer se incorporan al plan como candidatos prioritarios y LNS queda como reserva. 
 [J32](research/notes/semana7/semana_07_dia_02.md) cerrada el 15/12/2026. 32/121 jornadas cerradas (26,45 %), 96 horas nominales completadas y 89 jornadas (267 horas nominales) restantes. Fecha límite: 10/05/2027. Próxima jornada: J33, semana 7, día 3.
 
 La [nota sobre la plantilla LaTeX y el índice provisional](research/notes/semana7/plantilla_latex_e_indice_provisional.md) recoge el índice completo de la referencia, su organización técnica y la propuesta de estructura pendiente de revisión por el tutor.
