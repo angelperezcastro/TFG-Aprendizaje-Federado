@@ -224,6 +224,127 @@ una mejora de precisión o de convergencia.
 % TODO: Evaluar la sensibilidad de los desempates a la precisión de los perfiles.
 
 \section{Oort adaptado de MetaCS-FL}
+\label{sec:oort}
+
+Elegir siempre los clientes más rápidos puede acortar las rondas y dejar
+fuera datos relevantes para el aprendizaje. Lai et al.\ proponen Oort para
+reducir el tiempo de entrenamiento necesario para alcanzar una precisión
+objetivo \citep{273723}. Su selector de entrenamiento combina la información
+que aportan las pérdidas locales con una estimación del tiempo que tardaría
+cada participante. La decisión concierne a quién entrena en la siguiente
+ronda. En el piloto de este trabajo, la agregación posterior de las
+actualizaciones sigue la misma regla ponderada por ejemplos que en las demás
+políticas.
+
+\paragraph{Utilidad y selección en Oort original.}
+Sea \(n_i>0\) el número de ejemplos del cliente \(i\), y sea \(\ell_{ik}\)
+la pérdida del modelo sobre su ejemplo \(k\). El indicador de utilidad
+estadística \(U_i\) combina el volumen de datos con la media cuadrática de
+las pérdidas. La utilidad del sistema se incorpora mediante un factor
+\(p_i\) que depende de la duración estimada \(t_i\), de la duración preferida
+de ronda \(\tau>0\) y de un exponente de penalización \(\alpha\ge 0\):
+\begin{equation}
+ U_i=n_i\sqrt{\frac{1}{n_i}\sum_{k=1}^{n_i}\ell_{ik}^{\,2}},
+ \qquad
+ p_i=\begin{cases}
+ 1 & t_i\le\tau,\\
+ (\tau/t_i)^\alpha & t_i>\tau .
+ \end{cases}
+ \label{eq:oort-utilidad}
+\end{equation}
+Una pérdida individual elevada aumenta el indicador, incluso cuando los
+demás ejemplos del cliente presentan pérdidas pequeñas. La ganancia de
+precisión que produciría su actualización solo puede evaluarse durante el
+entrenamiento. La preferencia \(\tau\) admite participantes más lentos si
+su puntuación lo justifica. El plazo \(D\) de la sección~\ref{sec:ecmtc}
+determina la factibilidad de una ronda, mientras que el horizonte \(T\)
+limita el tiempo acumulado de la ejecución.
+
+En la ronda \(R\), el algoritmo~1 de Lai et al.\ distingue clientes ya
+observados y clientes por explorar. Para los primeros, con última ronda de
+participación \(L_i>0\), calcula el bono de incertidumbre
+\(b_i=\sqrt{0.1\log(R)/L_i}\) y puntúa mediante \((U_i+b_i)p_i\).
+La explotación reserva aproximadamente \((1-\varepsilon)K\) de las \(K\)
+plazas, donde \(\varepsilon\) es la fracción de exploración. El selector
+admite a clientes cuya puntuación supera una fracción del valor de corte
+(95\,\% por defecto) y muestrea dentro del grupo proporcionalmente a la
+puntuación. Las plazas de exploración permiten probar clientes nuevos
+favoreciendo a los rápidos. El \emph{pacer} compara la utilidad estadística
+acumulada en dos ventanas consecutivas. Si disminuye, suma un incremento
+fijo a \(\tau\) y atenúa la penalización de los clientes lentos.
+
+\paragraph{Adaptación de MetaCS-FL.}
+El modo \texttt{binary} de la versión 0.2.0\footnote{\href{https://github.com/alan-lira/metacs-fl/blob/ecab759c95549dac7ca767ee1bde3c3c223b7ebb/metacs_fl/client_selector/oort.py}{Implementación de Oort utilizada en el piloto.}} utiliza la pérdida media
+\(m_{ir}\) comunicada por el cliente en cada ronda observada \(r\), junto
+con la cantidad \(n_{ir}\) de ejemplos procesados. En las cinco últimas
+rondas suma los ejemplos disponibles, \(N_i=\sum_r n_{ir}\), y calcula
+\begin{equation}
+ H_i=N_i\sqrt{\frac{\sum_r n_{ir}m_{ir}^{\,2}}{N_i}},
+ \qquad
+ u_i=\frac{H_i-\min_j H_j}{\max(10^{-9},\,\max_j H_j-\min_j H_j)} .
+ \label{eq:oort-historial}
+\end{equation}
+Los extremos se toman sobre los candidatos y se usa \(H_i=1\) en ausencia
+de observaciones. Al elevar al cuadrado una media ya calculada se pierde
+la variación de las pérdidas dentro de la ronda. Además, la escala de
+\(u_i\) depende del conjunto de candidatos disponible.
+
+La adaptación toma como \(t_i\) el menor tiempo estimado entre las cargas
+positivas disponibles. Penaliza únicamente \(u_i\) y añade después el bono,
+con lo que la puntuación resulta
+\(u_ip_i+\sqrt{0.1\log(\max(2,R))/\max(1,R-L_i)}\), con \(L_i=0\) para
+un cliente nuevo. A ronda fija, el denominador crece con las rondas
+transcurridas desde la última preselección. También cambia el corte de
+explotación: entre \(m>0\) clientes conocidos se conservan las primeras
+\(\max(1,\lfloor0.95m\rfloor)\) posiciones de la lista ordenada. Se sortea
+dentro de ese grupo y se exploran clientes nuevos por orden de rapidez.
+
+La preselección parte de \(K\) igual al número de candidatos y añade clientes
+si la capacidad agregada resulta insuficiente. Antes de asignarles trabajo,
+el selector actualiza el historial de participación y suma sus puntuaciones.
+Si esa suma cae entre ventanas, el \emph{pacer} multiplica \(\tau\) por
+\(1+\delta\), donde \(\delta\) es el incremento relativo. A continuación,
+una programación dinámica busca el reparto de menor tiempo máximo para la
+carga solicitada, ajustada previamente a las capacidades disponibles. Si el
+subconjunto preseleccionado no alcanza el total exacto, puede producirse una
+asignación parcial. Solo los clientes con carga positiva pasan al plan de
+entrenamiento. Sus muestras se distribuyen aleatoriamente por clase según
+las existencias locales, sin imponer una composición equilibrada.
+
+\paragraph{Ejemplo de tres clientes.}
+La tabla~\ref{tab:oort-ejemplo} aísla el efecto de la utilidad estadística
+con cuatro muestras por cliente, \(\tau=2\) segundos, \(\alpha=2\) y bono
+cero. La columna original aplica \eqref{eq:oort-utilidad}. La adaptada usa
+una única ronda de historial en \eqref{eq:oort-historial}.
+\begin{table}[htbp]
+ \centering
+ \caption{Puntuaciones antes del muestreo de participantes.}
+ \label{tab:oort-ejemplo}
+ \begin{tabular}{lrrrrr}
+ \hline
+ Cliente & Pérdidas & \(t_i\) (s) & \(U_i p_i\) & \(u_i\) & \(u_i p_i\) \\
+ \hline
+ A & \(1,1,1,1\) & 1 & 4 & 0 & 0 \\
+ B & \(0,0,0,6\) & 4 & 3 & \(1/2\) & \(1/8\) \\
+ C & \(2,2,2,2\) & 3 & \(32/9\) & 1 & \(4/9\) \\
+ \hline
+ \end{tabular}
+\end{table}
+El cálculo manual da el orden A, C, B para Oort original. En la adaptación,
+las utilidades brutas son 4, 6 y 8: el cliente B tiene pérdida media 1,5,
+aunque una muestra alcance 6. Tras normalizar y penalizar, el orden pasa a
+C, B, A. La prueba de J33 ejecutó aisladamente las funciones de historial,
+penalización y bono de MetaCS-FL. Contrastó los valores normalizados y
+penalizados y un valor del bono por separado. Estas puntuaciones preceden
+a la formación del grupo y al sorteo que determinan la selección efectiva.
+
+\paragraph{Alcance experimental.}
+La comparación con MEC y ECMTC permite estudiar qué cambia al incorporar
+realimentación del entrenamiento al reparto de trabajo. Para interpretarla
+queda pendiente contrastar el reloj interno con el común, verificar las
+unidades de ancho de banda y registrar la carga solicitada y ejecutada por
+cliente. La participación por clase y la precisión deberán medirse para
+evaluar sus posibles diferencias entre particiones IID y no IID.
 
 \section{FedNova (candidato)}
 
