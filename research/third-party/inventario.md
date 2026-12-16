@@ -1,5 +1,7 @@
 # Inventario de código externo del piloto J31
 
+J38 incorpora al proyecto una copia operativa del ejecutor propio [piloto_j31.py](../../scripts/piloto_j31.py). Añade argumentos para rutas, comprobación del commit externo y escritura exclusiva de la traza. Los módulos de MetaCS-FL siguen en el clon externo y se mantienen los mismos estados y adaptaciones de la tabla.
+
 `smoke.py` importa directamente `flwr.common` y utiliza Flower también mediante el agregador de MetaCS-FL.
 
 En cada ejecución de `run`, `smoke.py` reasigna `default_rng` sin restaurar el valor original. Las llamadas afectadas comparten el generador y consumen su estado secuencialmente. Existe un riesgo aún no verificado de dependencia del orden y de reproducibilidad. J39 deberá comprobar el alcance del efecto, el aislamiento del RNG y la restauración del estado original.
