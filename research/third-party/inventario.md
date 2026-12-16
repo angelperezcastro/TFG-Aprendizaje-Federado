@@ -1,5 +1,11 @@
 # Inventario de código externo del piloto J31
 
+## Cambios locales de J39
+
+La tabla y la comparación inferior describen J31/J38. En [J39](../notes/semana8/semana_08_dia_04.md) el ejecutor convierte el caudal a bytes/s antes de entregarlo a Oort y al reloj común. Los 10 Mbit/s son la convención provisional de J39 ante la ambigüedad histórica del caudal. Limita la sustitución de `task_scheduler_util.default_rng` a cada simulación y restaura el estado de `random`. La entrada de `system_modeler_util` en `sys.modules` se sustituye solo durante la importación de Oort, que conserva las referencias a las funciones extraídas. La ruta del clon se añade a `sys.path` solo durante la carga. La inicialización exitosa se reutiliza para la misma pareja de rutas. Si se cambia de configuración o falla la carga, se necesita otro proceso. Las seis definiciones proceden del mismo commit de MetaCS-FL, sin cambios textuales. Se mantienen atribuciones y condiciones de redistribución descritas abajo.
+
+## Referencia histórica
+
 J38 incorpora al proyecto una copia operativa del ejecutor propio [piloto_j31.py](../../scripts/piloto_j31.py). Añade argumentos para rutas, comprobación del commit externo y escritura exclusiva de la traza. Los módulos de MetaCS-FL siguen en el clon externo y se mantienen los mismos estados y adaptaciones de la tabla.
 
 `smoke.py` importa directamente `flwr.common` y utiliza Flower también mediante el agregador de MetaCS-FL.

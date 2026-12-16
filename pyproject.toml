@@ -8,3 +8,16 @@ dependencies = [
     "flwr==1.21.0",
     "psutil==7.1.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "research/seguimiento"]
+pythonpath = ["."]
+
+[tool.ruff]
+include = ["scripts/**/*.py", "tests/**/*.py"]
