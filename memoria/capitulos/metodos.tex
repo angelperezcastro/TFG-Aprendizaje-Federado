@@ -443,3 +443,109 @@ fidelidad del normalizador, la licencia de los componentes reutilizados,
 las pruebas y el coste de integración.
 
 \section{FedBalancer (candidato)}
+\label{sec:fedbalancer}
+
+En una ronda con plazo común, dos clientes con el mismo volumen de datos
+pueden completar cantidades distintas de entrenamiento. Esperar al más
+lento prolonga la ronda, mientras que un plazo breve puede dejar fuera
+actualizaciones que ya han consumido recursos. Shin et al.\ proponen
+FedBalancer para reducir el tiempo necesario para alcanzar una calidad
+objetivo mediante dos decisiones acopladas: qué ejemplos utilizar en cada
+cliente y cuánto tiempo conceder a los participantes para devolver el
+modelo \citep{shinFedBalancerDataPace2022}. El servidor toma como entrada
+los clientes seleccionados para la ronda. Su composición afecta tanto a las
+pérdidas observadas como a los tiempos que orientan el siguiente plazo.
+
+\paragraph{Selección de muestras.}
+El cliente \(i\) mantiene una pérdida por ejemplo. Inicialmente evalúa el
+modelo sobre sus datos y después puede actualizar las entradas de los
+ejemplos utilizados. Así, dos pérdidas que se comparan en una ronda pueden
+proceder de versiones distintas del modelo. Con el umbral global
+\(\ell_r\) de la ronda \(r\), el cliente forma un estrato \(OT_i\) con los
+ejemplos cuya pérdida alcanza o supera el umbral y un estrato \(UT_i\) con
+los restantes. La distinción busca dedicar más trabajo a ejemplos que el
+modelo todavía resuelve con dificultad. Una pérdida grande también puede
+deberse a ruido, y el umbral por sí solo no mide la mejora que aportará
+entrenar con un ejemplo.
+
+Sea \(S_i\) la capacidad estimada en muestras para las épocas previstas,
+calculada a partir del tiempo disponible y de la latencia por minibatch.
+Si cabe el conjunto local completo, el cliente lo utiliza. En otro caso,
+el algoritmo~1 del artículo solicita \(L_i=\max(S_i,|OT_i|)\) ejemplos y
+destina una proporción \(p\) al estrato superior. El resto permite seguir
+entrenando con ejemplos de menor pérdida. Tomar el máximo tiene una
+consecuencia práctica: cuando el estrato superior supera la capacidad
+estimada, el conjunto elegido puede exigir más tiempo del disponible para
+completar todas las épocas. Considérense dos clientes con diez ejemplos cada uno, velocidades de cinco
+y dos muestras por segundo, dos épocas y un plazo de cuatro segundos sin
+comunicación. Sus capacidades son diez y cuatro ejemplos. El primer cliente
+puede completar ambas épocas en exactamente cuatro segundos. En esa igualdad,
+la comparación estricta \(>\) del simulador impide entrar en su primera rama
+de entrenamiento completo. Las pérdidas del segundo cliente van de \(0{,}1\)
+a \(1{,}0\) en incrementos de \(0{,}1\). Con umbral \(0{,}5\), seis ejemplos
+pertenecen al estrato superior y cuatro al inferior. Se solicitan seis. Para \(p=2/3\), el reparto previsto
+es de cuatro superiores y dos inferiores si ambos grupos disponen de ellos.
+
+La traducción de este parámetro al simulador requiere especial cuidado.
+En \texttt{fb\_sample\_selection}, el parámetro \texttt{fb\_p} fija la
+fracción del estrato inferior.\footnote{\href{https://github.com/jaemin-shin/FedBalancer/blob/1d187c88de9b5b43e28c988b2423e9f616c80610/models/fedbalancer.py}{Selector de muestras y controladores del simulador de los autores.}}
+El código trunca esa cuota a un entero, asigna el resto al estrato superior
+y reajusta los conteos según la disponibilidad antes de sortear sin
+reemplazo. En el ejemplo anterior corresponde usar \(1/3\). En general,
+el reparto efectivo depende también del tamaño de los grupos y del redondeo.
+
+\paragraph{Actualización del umbral.}
+Los clientes comunican resúmenes de sus pérdidas con ruido gaussiano. El
+servidor obtiene un extremo inferior \(l_l\) como mínimo de los mínimos
+reportados y un extremo superior \(l_h\) como media de los percentiles 80
+reportados. El algoritmo~2 sitúa el umbral siguiente entre ambos mediante
+un coeficiente de control \(\rho_l\in[0,1]\):
+\begin{equation}
+ \ell_{r+1}=l_l+(l_h-l_l)\rho_l .
+ \label{eq:fb-umbral}
+\end{equation}
+Con mínimos \((0{,}1;0{,}2;0{,}3)\) y percentiles 80
+\((0{,}8;1{,}0;1{,}2)\), los extremos son \(0{,}1\) y \(1{,}0\).
+Un coeficiente \(\rho_l=0{,}4\) da un
+umbral de \(0{,}46\). Su interpretación depende de los participantes que
+han podido reportar pérdidas en la ronda.
+
+\paragraph{Plazo y control adaptativo.}
+Sea \(\widehat C_i(e)\) el tiempo de finalización estimado del cliente \(i\)
+con \(e\) épocas, incluyendo cómputo y comunicación. Para cada segundo
+entero \(t>0\), el algoritmo~4 evalúa las finalizaciones por segundo entre
+los clientes seleccionados \(\mathcal S_r\):
+\begin{equation}
+ \mathrm{DDL\!-\!E}_e(t)=
+ \frac{\sum_{i\in\mathcal S_r}\mathbf{1}\{\widehat C_i(e)\le t\}}{t},
+ \qquad D_{r+1}=d_l+(d_h-d_l)\rho_d .
+ \label{eq:fb-plazo}
+\end{equation}
+Los extremos \(d_l\) y \(d_h\) son los tiempos que maximizan la razón para
+una época y para todas las épocas previstas, respectivamente. Para tiempos de una época de \((2,3,5,8)\) segundos y tiempos
+de todas las épocas de \((3,5,9,15)\) segundos, los máximos son \(2/3\)
+y \(2/5\) clientes por segundo. Con los correspondientes extremos
+de tres y cinco segundos y \(\rho_d=0{,}5\), la interpolación concede
+cuatro segundos. Este plazo \(D_{r+1}\) afecta a una ronda; el horizonte
+global \(T\) limitaría el tiempo acumulado de la ejecución.
+
+Para ajustar los coeficientes de \eqref{eq:fb-umbral} y \eqref{eq:fb-plazo},
+el algoritmo~3 compara dos ventanas consecutivas de rondas. Su indicador
+divide la pérdida media de las muestras reportadas por el plazo de la
+ronda. Cuando cae la media de este indicador, el controlador aumenta la
+posición relativa del umbral y reduce la del plazo. En el caso contrario
+invierte el sentido de los cambios. Ambos coeficientes se mantienen en el
+intervalo unidad. Una actualización local puede aceptarse con menos épocas
+si llega a tiempo. Para interpretar el resultado hay que registrar por
+separado las muestras elegidas, los pasos completados y las entregas
+aceptadas, además del coste de los clientes descartados.
+
+\paragraph{Encaje experimental.}
+MEC y ECMTC distribuyen una carga entre clientes. FedBalancer interviene
+además en la identidad de las muestras y en el plazo de aceptación.
+Con Oort adaptado habría que conciliar esa selección con las cuotas por
+clase, y con FedNova habría que comunicar los pasos realmente ejecutados
+para normalizar las actualizaciones. Su admisión en el estudio queda
+condicionada a reproducir la selección y el control temporal con pérdidas
+individuales, incorporar el coste de obtenerlas al reloj común y verificar
+el comportamiento de los componentes reutilizados en Windows/CPU.

@@ -239,6 +239,6 @@ El PDF V3.0 documenta la reorientación tras la tutoría del 11/12 y la selecci�
 | Candidato | Estudio | Intento de integración | Límite inicial |
 |---|---|---|---|
 | FedNova | [J34: contraste estático y ejercicios; admisión condicionada](notes/semana7/semana_07_dia_04.md) | J54 | 3 horas |
-| FedBalancer | J35 | J59 | 3 horas |
+| FedBalancer | [J35: estudio y contraste estático; admisión condicionada](notes/semana7/semana_07_dia_05.md) | J59 | 3 horas |
 
 Desde J32, Ángel comenzará a redactar personalmente las descripciones en LaTeX. Para cada método trabajará el artículo original, la formulación matemática, un ejemplo manual, la correspondencia artículo-código y las limitaciones. Codex apoyará el estudio, la verificación y la revisión. Esta decisión no cierra J32 ni altera los 31 cierres, las 121 jornadas, las 363 horas nominales o la fecha límite del 10/05/2027.

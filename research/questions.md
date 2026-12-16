@@ -2,6 +2,8 @@
 
 ## Pendientes vigentes desde la jornada 32 · V3.1
 
+- **Criterios de fidelidad de FedBalancer en J59.** Verificar pérdidas individuales, índices y antigüedad; reproducir cuotas OT/UT, redondeo y escasez con estratos vacíos y empates de pérdida. Contrastar igualdad en el plazo, primer máximo de DDL-E, límites de los ratios y aceptación de épocas parciales. Contabilizar inferencia, cómputo, comunicación y descarte en el reloj común. La [ficha J35](notes/semana7/semana_07_dia_05.md) recoge los casos de contraste.
+
 - **Criterio obligatorio de aceptación de FedNova en J54.** Con los mismos pesos y desplazamientos, la implementación deberá reproducir la actualización original con pasos locales desiguales: 9.872 y 4.971 en los [dos ejercicios de referencia](notes/semana7/semana_07_dia_04.md). Una prueba limitada a SGD con idéntico número de pasos positivos, pesos activos de suma uno y escala igual a los pasos comunes oculta la discrepancia: $c_i=p_i$ y el divisor adicional de Flower vale uno.
 
 - **FedNova en J54.** ¿Qué componente admite reutilización fiel y atribuida en Windows/CPU dentro de tres horas? Contrastar el contador de pasos de SGDClassifier por clasificador y los pesos de activos con el objetivo declarado antes de comparar MEC+FedAvg y MEC+FedNova con planificación idéntica. [Estudio J34](notes/semana7/semana_07_dia_04.md).

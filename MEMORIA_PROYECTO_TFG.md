@@ -162,3 +162,5 @@ La [nota sobre la plantilla LaTeX y el índice provisional](research/notes/seman
 [J33](research/notes/semana7/semana_07_dia_03.md) cerrada el 15/12/2026 tras estudiar Oort y documentar el borrador asistido pendiente de revisión personal. 33/121 jornadas cerradas (27,27 %), 99 horas nominales completadas y 88 jornadas (264 horas nominales) restantes. Fecha límite: 10/05/2027. Próxima jornada: J34, FedNova.
 
 [J34](research/notes/semana7/semana_07_dia_04.md) cerrada el 15/12/2026 con reauditoría favorable. FedNova sigue condicionado al contraste con pasos desiguales en J54. 34/121 jornadas cerradas (28,10 %), 102 horas nominales completadas y 87 jornadas (261 horas nominales) restantes. Fecha límite: 10/05/2027. Próxima jornada: J35, FedBalancer.
+
+[J35](research/notes/semana7/semana_07_dia_05.md) y semana 7 cerradas el 16/12/2026 tras reauditoría favorable. Puerta de decisión 1 pendiente del tutor. FedNova (J54) y FedBalancer (J59) siguen condicionados. 35/121 jornadas cerradas (28,93 %), 105 horas nominales completadas y 86 jornadas (258 horas nominales) restantes. Fecha límite: 10/05/2027. Próxima jornada: J36, semana 8, día 1.
