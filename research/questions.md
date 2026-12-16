@@ -1,5 +1,7 @@
 # Preguntas abiertas
 
+- J39: `smoke.py` reasigna `default_rng` en cada `run` sin restaurar el valor original. Las llamadas afectadas comparten el generador y consumen su estado secuencialmente. Queda por comprobar el riesgo de dependencia del orden y de reproducibilidad, el alcance del efecto, el aislamiento del RNG y la restauración del estado original.
+
 ## Pendientes vigentes desde la jornada 32 · V3.1
 
 - **Criterios de fidelidad de FedBalancer en J59.** Verificar pérdidas individuales, índices y antigüedad; reproducir cuotas OT/UT, redondeo y escasez con estratos vacíos y empates de pérdida. Contrastar igualdad en el plazo, primer máximo de DDL-E, límites de los ratios y aceptación de épocas parciales. Contabilizar inferencia, cómputo, comunicación y descarte en el reloj común. La [ficha J35](notes/semana7/semana_07_dia_05.md) recoge los casos de contraste.
