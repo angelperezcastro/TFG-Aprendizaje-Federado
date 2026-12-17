@@ -1,0 +1,10 @@
+IID FedAvg 3 {'round': 3, 'work': [16, 16, 0, 0], 'time': np.float64(4.634773333333333), 'accuracy': 0.435, 'loss': 1.77716863900904} 0.05
+IID MEC 8 {'round': 8, 'work': [14, 8, 4, 6], 'time': np.float64(4.80384), 'accuracy': 0.55, 'loss': 1.5705009044480431} 0.214
+IID ECMTC 2 {'round': 2, 'work': [0, 1, 15, 16], 'time': np.float64(3.95096), 'accuracy': 0.27, 'loss': 2.1066271812507233} 0.052
+IID Oort 4 {'round': 4, 'work': [0, 16, 0, 16], 'time': np.float64(4.235253333333333), 'accuracy': 0.48, 'loss': 1.7581732829743189} 0.078
+nonIID FedAvg 3 {'round': 3, 'work': [16, 16, 0, 0], 'time': np.float64(4.634773333333333), 'accuracy': 0.34, 'loss': 1.9672087148023496} 0.044
+nonIID MEC 8 {'round': 8, 'work': [14, 8, 4, 6], 'time': np.float64(4.80384), 'accuracy': 0.35, 'loss': 1.867812000591071} 0.212
+nonIID ECMTC 2 {'round': 2, 'work': [0, 1, 15, 16], 'time': np.float64(3.95096), 'accuracy': 0.27, 'loss': 2.507285240805536} 0.051
+nonIID Oort 4 {'round': 4, 'work': [0, 16, 0, 16], 'time': np.float64(4.235253333333333), 'accuracy': 0.26, 'loss': 1.9418217024800515} 0.072
+peak_MiB 139.19921875
+{"init_s": 4.743451299999833, "execution_s": 0.7735075999999026, "total_s": 5.516958899999736, "user_s": 4.625, "system_s": 0.59375, "peak_wset_MiB": 139.19921875}

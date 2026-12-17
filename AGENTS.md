@@ -1,5 +1,14 @@
 # TFG — Aprendizaje federado con heterogeneidad computacional
 
+## Prioridades permanentes del TFG
+
+1. Rigor científico y corrección matemática.
+2. Calidad del código y reproducibilidad.
+3. Trazabilidad y documentación.
+4. Eficiencia en el consumo de tokens.
+
+Este orden rige todas las jornadas. El ahorro de tokens nunca debe comprometer las tres primeras prioridades.
+
 ## Identidad y alcance
 - Universidad de Sevilla, ETSII, Grado en Ingeniería Informática - Ingeniería del Software.
 - Tutor: José María Moyano Murillo, departamento CCIA.

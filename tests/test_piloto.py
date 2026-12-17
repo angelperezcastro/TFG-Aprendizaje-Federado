@@ -6,6 +6,7 @@ import sys
 from collections import Counter
 from itertools import product
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -118,6 +119,11 @@ with patch.object(p, "aggregate_parameters_with_fed_avg", corrupt):
 with patch.object(p, "B", 0):
     with check.assertRaisesRegex(RuntimeError, "horizonte"):
         p.run("MEC", "IID")
+with patch.object(p, "B", 52), patch.object(
+    p, "T", np.where(p.caps > 0, np.array([2., 1., 1., 1.])[:, None], 0.)
+):
+    with check.assertRaisesRegex(RuntimeError, "Límite de rondas"):
+        p.run("FedAvg", "IID")
 """,
         optimized=True,
     )
@@ -330,6 +336,12 @@ def test_work(case, monkeypatch):
         (1, np.zeros(512)),
         (3, np.array([1, 2, 0, 4])),
         (3, np.ones(3)),
+        (3, np.array([])),
+        (3, np.array([1, 2, -1, 4])),
+        (3, np.array([1, 2, np.inf, 4])),
+        (4, np.tile(np.arange(-1, 16), (4, 1))),
+        (4, np.minimum(p.caps, 7)),
+        (0, np.full((512, 784), np.nan)),
         (3, np.array([1, 2, 3, np.nan])),
         (4, np.zeros((4, 17), dtype=int)),
         (4, np.ones((4, 17))),
@@ -349,3 +361,205 @@ def test_parameters():
         p.run("unknown", "IID")
     with pytest.raises(ValueError):
         p.run("MEC", "unknown")
+
+
+@pytest.mark.parametrize(
+    "weights",
+    [[], [0, 0], [16], [-1, 33], [np.nan, 16], [np.inf, 16], [15, 17], [16.0, 16]],
+)
+def test_invalid_replies(weights, monkeypatch):
+    def forbidden(*args):
+        pytest.fail("No debe llegarse a Flower")
+
+    monkeypatch.setattr(p, "aggregate_parameters_with_fed_avg", forbidden)
+    replies = [(i, SimpleNamespace(num_examples=n)) for i, n in enumerate(weights)]
+    with pytest.raises(ValueError, match="Contribuciones"):
+        p.aggregate_round(replies, [16, 16, 0, 0], ((1, 2), (1,)))
+
+
+def local_result(client, weight, coef, intercept, code=p.Code.OK):
+    tensors = [np.array([coef], dtype=float), np.array([intercept], dtype=float)]
+    return client, p.FitRes(
+        p.Status(code, ""), p.ndarrays_to_parameters(tensors), weight, {}
+    )
+
+
+def test_weighted_round():
+    replies = [
+        local_result(0, 4, [1, 7], 1),
+        local_result(2, 12, [5, 3], 3),
+        local_result(3, 16, [2, 6], 4),
+    ]
+    before = [(i, r.num_examples, tuple(r.parameters.tensors)) for i, r in replies]
+    coef, intercept = p.aggregate_round(replies, [4, 0, 12, 16], ((1, 2), (1,)))
+    np.testing.assert_array_equal(coef, [[3, 5]])
+    np.testing.assert_array_equal(intercept, [3.25])
+    assert before == [
+        (i, r.num_examples, tuple(r.parameters.tensors)) for i, r in replies
+    ]
+
+
+def test_equal_models_from_distinct_clients():
+    replies = [local_result(i, 16, [1, 7], 1) for i in (0, 1)]
+    coef, _ = p.aggregate_round(replies, [16, 16, 0, 0], ((1, 2), (1,)))
+    np.testing.assert_array_equal(coef, [[1, 7]])
+
+
+@pytest.mark.parametrize(
+    "fault,message",
+    [
+        ("duplicate", "Contribuciones"),
+        ("inactive", "Contribuciones"),
+        ("status", "Respuesta Flower"),
+        ("missing", "Número de tensores"),
+        ("extra", "Número de tensores"),
+        ("broadcast", "Tensor local"),
+        ("intercept", "Tensor local"),
+        ("nan", "Tensor local"),
+        ("inf", "Tensor local"),
+    ],
+)
+def test_reject_before_flower(monkeypatch, fault, message):
+    def forbidden(*args):
+        pytest.fail("Contribución defectuosa enviada a Flower")
+
+    monkeypatch.setattr(p, "aggregate_parameters_with_fed_avg", forbidden)
+    replies = [local_result(i, 16, [1, 7], 1) for i in (0, 1)]
+    first = replies[0][1]
+    if fault == "duplicate":
+        replies[1] = replies[0]
+    elif fault == "inactive":
+        replies[1] = (2, replies[1][1])
+    elif fault == "status":
+        first.status = p.Status(p.Code.FIT_NOT_IMPLEMENTED, "fallo")
+    elif fault == "missing":
+        first.parameters.tensors.pop()
+    elif fault == "extra":
+        first.parameters.tensors.append(first.parameters.tensors[-1])
+    else:
+        arrays = p.parameters_to_ndarrays(first.parameters)
+        if fault == "broadcast":
+            arrays[0] = arrays[0][:, :1]
+        elif fault == "intercept":
+            arrays[1] = arrays[1].reshape(1, 1)
+        elif fault == "nan":
+            arrays[0][0, 1] = np.nan
+        else:
+            arrays[1][0] = np.inf
+        first.parameters = p.ndarrays_to_parameters(arrays)
+    with pytest.raises(ValueError, match=message):
+        p.aggregate_round(replies, [16, 16, 0, 0], ((1, 2), (1,)))
+
+
+def test_no_selection(monkeypatch):
+    monkeypatch.setattr(p.Random, "run_client_selection_procedure", lambda *a, **kw: {})
+    with pytest.raises(ValueError, match="sumar 32"):
+        p.run("FedAvg", "IID")
+
+
+@pytest.mark.parametrize("quota", ["0=15", "0=8|0=8", "10=16", "0=-1|1=17"])
+def test_bad_quota(monkeypatch, quota):
+    plan = {
+        i: {
+            "client_num_samples_scheduled": 16,
+            "client_num_samples_per_class_scheduled": quota,
+        }
+        for i in range(2)
+    }
+    monkeypatch.setattr(p.Oort, "run_client_selection_procedure", lambda *a, **kw: plan)
+    with pytest.raises(ValueError, match="Cuotas"):
+        p.run("Oort", "IID")
+
+
+def test_ecmtc_infeasible(monkeypatch):
+    monkeypatch.setattr(p, "T", np.where(p.caps > 0, 2.101, 0.0))
+    with pytest.raises(ValueError, match="sin solución factible"):
+        p.run("ECMTC", "IID")
+
+
+def test_boundary(monkeypatch):
+    monkeypatch.setattr(p, "T", np.where(p.caps > 0, 1.0, 0.0))
+    monkeypatch.setattr(p, "B", 2.0)
+    assert [r["time"] for r in p.run("FedAvg", "IID")] == [1, 2]
+    monkeypatch.setattr(p, "B", np.nextafter(3.0, 0.0))
+    assert len(p.run("FedAvg", "IID")) == 2
+
+
+@pytest.mark.parametrize("budget", [0.5, 32.0])
+def test_horizon_failure(monkeypatch, budget):
+    monkeypatch.setattr(p, "T", np.where(p.caps > 0, 1.0, 0.0))
+    monkeypatch.setattr(p, "B", budget)
+    with pytest.raises(RuntimeError, match="horizonte"):
+        p.run("FedAvg", "IID")
+
+
+def test_no_progress(monkeypatch):
+    monkeypatch.setattr(p, "T", np.zeros_like(p.T))
+    with pytest.raises(RuntimeError, match="sin progreso"):
+        p.run("FedAvg", "IID")
+
+
+def test_nonfinite_metric(monkeypatch):
+    monkeypatch.setattr(p, "accuracy_score", lambda *a: np.nan)
+    with pytest.raises(RuntimeError, match="globales"):
+        p.run("FedAvg", "IID")
+
+
+@pytest.mark.parametrize("budget", [51, 52])
+def test_variable_round_limit(monkeypatch, budget):
+    durations = [2, 1, 1, 1]
+    reference = random.Random(42)
+    draws = [reference.sample(range(4), 2) for _ in range(32)]
+    assert draws[-2:] == [[0, 1], [2, 1]]
+    costs = [max(durations[i] for i in pair) for pair in draws]
+    assert sum(costs[:31]) == 51 and costs[-2:] == [2, 1]
+    monkeypatch.setattr(p, "T", np.where(p.caps > 0, np.array(durations)[:, None], 0.0))
+    monkeypatch.setattr(p, "B", budget)
+    selected, trained = [], []
+    select = p.Random.run_client_selection_procedure
+    fit = p.SGDClassifier.partial_fit
+
+    def observe_selection(self, **kwargs):
+        plan = select(self, **kwargs)
+        selected.append(set(plan))
+        return plan
+
+    def observe_fit(self, X, y, **kwargs):
+        if "sample_weight" not in kwargs:
+            trained.append(len(y))
+        return fit(self, X, y, **kwargs)
+
+    monkeypatch.setattr(p.Random, "run_client_selection_procedure", observe_selection)
+    monkeypatch.setattr(p.SGDClassifier, "partial_fit", observe_fit)
+    state = random.getstate()
+    if budget == 52:
+        with pytest.raises(RuntimeError, match="Límite de rondas"):
+            p.run("FedAvg", "IID")
+    else:
+        trace = p.run("FedAvg", "IID")
+        assert len(trace) == 31 and trace[-1]["time"] == 51
+    assert selected == [set(pair) for pair in draws[:31]]
+    assert trained == [16] * 62
+    assert random.getstate() == state
+
+
+def test_quota_exceeds_availability(monkeypatch):
+    labels = np.ones(512, dtype=np.uint8)
+    for shard in np.array_split(np.random.default_rng(42).permutation(512), 4):
+        labels[shard[:15]] = 0
+    monkeypatch.setattr(p, "y", labels)
+
+    def selection(self, **kwargs):
+        plan = {}
+        for i in (0, 1):
+            available = kwargs["candidate_clients"][i]["client_tasks_per_class_train"]
+            assert available["0"] == 15
+            plan[i] = {
+                "client_num_samples_scheduled": 16,
+                "client_num_samples_per_class_scheduled": "0=16",
+            }
+        return plan
+
+    monkeypatch.setattr(p.Oort, "run_client_selection_procedure", selection)
+    with pytest.raises(ValueError, match="Cuotas de Oort"):
+        p.run("Oort", "IID")

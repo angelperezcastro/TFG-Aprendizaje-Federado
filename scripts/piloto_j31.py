@@ -168,6 +168,32 @@ def validate(images, labels, n, speeds, capacities):
         raise ValueError("Capacidades inválidas")
 
 
+def aggregate_round(replies, work, expected_shapes):
+    """Validate local client indices and model tensors before calling Flower."""
+    active = [i for i, count in enumerate(work) if count > 0]
+    weights = [reply.num_examples for _, reply in replies]
+    if (
+        [i for i, _ in replies] != active
+        or any(type(k) is not int or k <= 0 for k in weights)
+        or weights != [work[i] for i in active]
+        or sum(weights) != 32
+    ):
+        raise ValueError("Contribuciones incompatibles con el trabajo asignado")
+    for _, reply in replies:
+        if reply.status.code != Code.OK:
+            raise ValueError("Respuesta Flower fallida")
+        if len(reply.parameters.tensors) != len(expected_shapes):
+            raise ValueError("Número de tensores inválido")
+        for tensor, shape in zip(
+            parameters_to_ndarrays(reply.parameters), expected_shapes
+        ):
+            if tensor.shape != shape or not np.isfinite(tensor).all():
+                raise ValueError("Tensor local inválido")
+    # The local simulator has no Flower ClientProxy.
+    results = [(None, reply) for _, reply in replies]
+    return parameters_to_ndarrays(aggregate_parameters_with_fed_avg(results, False))
+
+
 def run(method, part):
     if not _initialized:
         raise RuntimeError("El piloto requiere una inicialización completa")
@@ -178,6 +204,13 @@ def run(method, part):
         raise ValueError("Combinación desconocida")
     validate(X, y, 512, v, caps)
     validate(Xt, yt, 200, v, caps)
+    if (
+        not np.isfinite(B)
+        or B < 0
+        or not np.isfinite(E).all()
+        or not np.isfinite(T).all()
+    ):
+        raise ValueError("Presupuesto o costes inválidos")
     state = random.getstate()
     draws = np.random.default_rng(43)
     try:
@@ -256,6 +289,8 @@ def simulate(method, part):
     hist = {}
     trace = []
     for rnd in range(1, 32):
+        if elapsed == B:
+            break
         plan = None
         if method == "FedAvg":
             selected = rr.run_client_selection_procedure(
@@ -285,7 +320,9 @@ def simulate(method, part):
         elif method == "MEC":
             q = mec(4, 32, caps, T, E)[0]
         else:
-            q = ecmtc(4, 32, caps, T, E, 2.1)[0]
+            q, energy, duration = ecmtc(4, 32, caps, T, E, 2.1)
+            if not np.isfinite(energy) or not np.isfinite(duration) or duration > 2.1:
+                raise ValueError("ECMTC sin solución factible")
         if len(q) != 4 or any(
             type(a) is bool or not isinstance(a, (int, np.integer)) for a in q
         ):
@@ -295,7 +332,13 @@ def simulate(method, part):
             raise ValueError("La asignación debe sumar 32 ejemplos")
         if any(not 0 <= a <= 16 for a in q):
             raise ValueError("La asignación excede las capacidades")
+        if plan is not None and set(plan) != {i for i, k in enumerate(q) if k}:
+            raise ValueError("Selección de Oort incompatible con la asignación")
         cost = max(T[i, a] for i, a in enumerate(q))
+        if elapsed + cost <= elapsed:
+            raise RuntimeError("Ronda sin progreso temporal")
+        if method == "ECMTC" and cost > 2.1:
+            raise ValueError("ECMTC supera el plazo")
         if elapsed + cost > B:
             break
         replies = []
@@ -311,6 +354,16 @@ def simulate(method, part):
                         "|"
                     )
                 ]
+                available = candidates[i]["client_tasks_per_class_train"]
+                if (
+                    len({c for c, _ in counts}) != len(counts)
+                    or any(
+                        c not in available or not 0 <= int(n) <= available[c]
+                        for c, n in counts
+                    )
+                    or sum(int(n) for _, n in counts) != k
+                ):
+                    raise ValueError("Cuotas de Oort inválidas")
                 idx = np.concatenate(
                     [
                         rng.choice(
@@ -325,13 +378,15 @@ def simulate(method, part):
             if len(idx) != k:
                 raise RuntimeError("El muestreo no coincide con la asignación")
             loss = log_loss(y[idx], local.predict_proba(X[idx]), labels=np.arange(10))
+            if not np.isfinite(loss):
+                raise RuntimeError("Pérdida local no finita")
             local.partial_fit(X[idx], y[idx])
             feedback.append(
                 {i: dict(profiles[i]["train"][16], loss=loss, num_examples=k)}
             )
             replies.append(
                 (
-                    None,
+                    i,
                     FitRes(
                         Status(Code.OK, ""),
                         ndarrays_to_parameters([local.coef_, local.intercept_]),
@@ -341,10 +396,8 @@ def simulate(method, part):
                 )
             )
         hist[rnd] = {"train": {"clients_metrics_dicts": feedback}}
-        weights = parameters_to_ndarrays(
-            aggregate_parameters_with_fed_avg(replies, False)
-        )
         expected_shapes = (global_model.coef_.shape, global_model.intercept_.shape)
+        weights = aggregate_round(replies, q, expected_shapes)
         if (
             tuple(w.shape for w in weights) != expected_shapes
             or not all(np.isfinite(w).all() for w in weights)
@@ -364,7 +417,12 @@ def simulate(method, part):
                 ),
             }
         )
-    if len(trace) < 2 or not elapsed <= B < elapsed + cost:
+        if not np.isfinite([trace[-1]["accuracy"], trace[-1]["loss"]]).all():
+            raise RuntimeError("Métricas globales no finitas")
+    else:
+        if elapsed < B:
+            raise RuntimeError("Límite de rondas agotado antes del horizonte")
+    if len(trace) < 2 or elapsed > B:
         raise RuntimeError(
             "El piloto no completó las rondas esperadas para el horizonte"
         )

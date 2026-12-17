@@ -1,5 +1,14 @@
 # MEMORIA DE CONTINUIDAD — PROYECTO TFG
 
+## Prioridades permanentes del TFG
+
+1. Rigor científico y corrección matemática.
+2. Calidad del código y reproducibilidad.
+3. Trazabilidad y documentación.
+4. Eficiencia en el consumo de tokens.
+
+Este orden rige todas las jornadas. El ahorro de tokens nunca debe comprometer las tres primeras prioridades.
+
 Última actualización: 15 de diciembre de 2026. Este archivo es la referencia de continuidad del proyecto y se actualiza con evidencias y decisiones verificadas.
 
 ## Identidad
@@ -164,3 +173,5 @@ La [nota sobre la plantilla LaTeX y el índice provisional](research/notes/seman
 [J34](research/notes/semana7/semana_07_dia_04.md) cerrada el 15/12/2026 con reauditoría favorable. FedNova sigue condicionado al contraste con pasos desiguales en J54. 34/121 jornadas cerradas (28,10 %), 102 horas nominales completadas y 87 jornadas (261 horas nominales) restantes. Fecha límite: 10/05/2027. Próxima jornada: J35, FedBalancer.
 
 [J35](research/notes/semana7/semana_07_dia_05.md) y semana 7 cerradas el 16/12/2026 tras reauditoría favorable. Puerta de decisión 1 pendiente del tutor. FedNova (J54) y FedBalancer (J59) siguen condicionados. 35/121 jornadas cerradas (28,93 %), 105 horas nominales completadas y 86 jornadas (258 horas nominales) restantes. Fecha límite: 10/05/2027. Próxima jornada: J36, semana 8, día 1.
+
+J40 y semana 8 cerradas el 17/12/2026 tras reauditoría APTO PARA CIERRE. Hito técnico alcanzado. Reproducción autónoma y validación científica pendientes. 40/121 jornadas (33,06 %), 120 horas nominales y 81 jornadas (243 horas nominales) pendientes. 8/25 semanas completadas. Próxima jornada planificada J41.
